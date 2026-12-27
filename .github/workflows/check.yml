@@ -1,0 +1,19 @@
+# Checks every entry when a pull request is opened or updated.
+name: Check entries
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: pip install pyyaml
+      - run: python tools/padrl.py check

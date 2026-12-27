@@ -1,0 +1,37 @@
+# Rebuilds INDEX.md after every merge to main, and commits it only if it changed.
+name: Update index
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Run one at a time, so two quick merges cannot overwrite each other.
+concurrency:
+  group: update-index
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: pip install pyyaml
+      - run: python tools/padrl.py index
+      - name: Commit INDEX.md if it changed
+        run: |
+          git add INDEX.md
+          if git diff --cached --quiet; then
+            echo "INDEX.md is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update INDEX.md"
+          git push
