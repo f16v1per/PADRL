@@ -7,7 +7,7 @@ tags: [pushrod, clevis, servo, binding, clearance, skin, linkage]
 status: draft
 applies_when: Control linkages with a pushrod that runs close to the skin, especially with a recessed servo or a short servo arm
 sources: ["experience: PADRL maintainer", "calculated: drop of the servo arm's end, inputs shown under Why"]
-related: [RULE-CTRL-002, RULE-CTRL-003, RULE-SRV-001]                # IDs only
+related: [RULE-CTRL-002, RULE-CTRL-003, RULE-CTRL-008, RULE-SRV-001]                # IDs only
 updated: 2026-12-27
 strength: must
 ---
