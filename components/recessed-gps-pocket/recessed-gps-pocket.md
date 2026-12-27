@@ -6,7 +6,7 @@ summary: Round pocket that sets a puck-shaped GPS into the top skin, with a matc
 tags: [gps, avionics, pocket, blank, fuselage, optional-equipment]
 status: draft
 applies_when: FDM printed fuselages with a round, puck-shaped GPS on top. Both example designs are sized for a Here 3.
-sources: ["experience: PADRL maintainer, for the 68 mm GPS diameter, the recessed fit, and the blank", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: clearances and how far the GPS stands above the skin, inputs shown under Geometry"]
+sources: ["experience: PADRL maintainer, for the 68 mm GPS diameter, the recessed fit, and the blank", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: clearances and how far the GPS stands above the skin, inputs shown under Geometry", "measured: Claude (AI model), 2026-12-27, scaled from preview.png at 5.64 px/mm, for the screw, boss, and cable hole corner sizes", "calculated: skin_radius, inputs shown under Geometry"]
 related: [RULE-AVI-001, RULE-AVI-002]                # IDs only
 updated: 2026-12-27
 parameters:
@@ -16,12 +16,21 @@ parameters:
   wall_thickness: {default: 1.4, min: TBD, max: TBD, unit: mm, description: "Pocket wall"}
   floor_thickness: {default: 1.2, min: TBD, max: TBD, unit: mm, description: "Pocket floor"}
   pocket_depth: {default: 19.7, min: TBD, max: TBD, unit: mm, description: "Skin to pocket floor, at the center"}
+  skin_radius: {default: 120.4, min: TBD, max: TBD, unit: mm, description: "Radius of the outer skin across the fuselage, at the pocket"}
   screw_spacing: {default: 54, min: TBD, max: TBD, unit: mm, description: "Distance between the two blank screws, along Y"}
+  screw_hole_diameter: {default: 3.4, min: TBD, max: TBD, unit: mm, description: "Screw hole through the blank"}
+  screw_seat_height: {default: 14.3, min: TBD, max: TBD, unit: mm, description: "Pocket floor to the underside of the screw head"}
+  head_recess_diameter: {default: 6.4, min: TBD, max: TBD, unit: mm, description: "Recess for the screw head in the blank"}
+  insert_hole_diameter: {default: 4, min: TBD, max: TBD, unit: mm, description: "Hole for the heat-set insert"}
+  insert_hole_depth: {default: 5.8, min: TBD, max: TBD, unit: mm, description: "Insert hole depth, from the top of the floor"}
+  boss_diameter: {default: 9, min: TBD, max: TBD, unit: mm, description: "Boss around each insert"}
+  boss_depth: {default: 6.2, min: TBD, max: TBD, unit: mm, description: "Top of the floor to the bottom of the boss"}
   cable_hole_x: {default: 27, min: TBD, max: TBD, unit: mm, description: "Cable hole center, aft of the pocket center"}
   cable_hole_length: {default: 14, min: TBD, max: TBD, unit: mm, description: "Cable hole size along Y"}
   cable_hole_width: {default: 10, min: TBD, max: TBD, unit: mm, description: "Cable hole size along X"}
+  cable_hole_corner_radius: {default: 2, min: TBD, max: TBD, unit: mm, description: "Corner radius of the cable hole"}
 interfaces: []             # INTF IDs this entry uses
-cad: {tool: SolidCraft, version: TBD}   # version that last saved model.sc
+cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 print:
   process: FDM
   materials: []            # not specified, see Printing
@@ -41,7 +50,7 @@ The maintainer confirmed that the Here 3 is 68 mm across, and both designs use t
 ## Geometry
 ![Sections and plan views of the pocket on both aircraft](preview.png)
 
-*Drawn to scale from the CAD models. Skin thickness is schematic.*
+*Drawn to scale from the CAD models of the two aircraft, not from `model.sc`. Skin thickness is schematic.*
 
 **Datum:** the center of the pocket floor, on its top face. X points aft, Y points to the right wing, and Z points up.
 
@@ -58,6 +67,26 @@ Header defaults are the EDF jet's values. Except for the GPS diameter, these wer
 | `screw_spacing` | 54 mm | Not used, the blank is taped |
 | `cable_hole_x` | 27 mm | 26 mm |
 | `cable_hole_length` × `cable_hole_width` | 14 × 10 mm | 19 × 9 mm slot |
+
+**CAD model:** `model.sc` has two bodies in one coordinate system, `Pocket` and `Blank`, at the EDF jet's sizes. It leaves out the fuselage skin and the GPS. To use it, cut an opening in the fuselage and join `Pocket` to the skin and the internal structure.
+
+These parameters are only in the CAD model:
+
+| Parameter | Default | Basis |
+|---|---|---|
+| `skin_radius` | 120.4 mm | Calculated, see below |
+| `screw_hole_diameter` | 3.4 mm | Scaled from the preview |
+| `screw_seat_height` | 14.3 mm | Scaled from the preview |
+| `head_recess_diameter` | 6.4 mm | Scaled from the preview |
+| `insert_hole_diameter` | 4 mm | EDF jet, see Assembly |
+| `insert_hole_depth` | 5.8 mm | EDF jet, see Assembly |
+| `boss_diameter` | 9 mm | EDF jet, see Assembly |
+| `boss_depth` | 6.2 mm | Scaled from the preview |
+| `cable_hole_corner_radius` | 2 mm | Scaled from the preview |
+
+Values scaled from the preview are good to about 0.2 mm.
+
+**Skin shape:** the tops of both bodies follow one circular arc across the fuselage, and are straight along X. The jet's real skin is not an exact arc. The radius comes from the flushness table below: 34 mm out, the skin is 1.4 + 16 − 2.6 = 14.8 mm above the floor, which is 4.9 mm lower than at the center. The radius is (34² + 4.9²) / (2 × 4.9) = 120.4 mm. The same method gives 52.8 mm for the canard. For a skin that curves along X or is not an arc, trim both bodies to the real skin instead.
 
 The clearances differ from the 0.2 mm default in [`conventions/`](../../conventions/README.md). They are the designs' own choices.
 
@@ -95,6 +124,8 @@ Print the blank flat face down. The pocket is printed as part of the fuselage, i
 | Pocket wall | Foaming ASA | LW-PLA |
 | Pocket floor | PETG-CF, part of the internal frame | LW-PLA |
 
+`exports/recessed-gps-pocket.stl` is the pocket, and [`exports/recessed-gps-pocket-blank.stl`](exports/recessed-gps-pocket-blank.stl) is the blank, so each can be printed on its own. The STEP file holds both.
+
 These are the designs' settings, not tested recommendations. Nozzle, layer height, and support needs are `TBD`.
 
 ## Assembly
@@ -118,7 +149,10 @@ Store the cable end inside the fuselage when the blank is fitted.
 
 ## Open questions
 - How tall is the GPS? The two designs use 16 mm and 16.6 mm, both listed values. Measure the unit.
-- `TBD`: the SolidCraft version and these CAD files, which could not be made because SolidCraft was not available: `model.sc`, `model.script.json`, `exports/recessed-gps-pocket.step`, and `exports/recessed-gps-pocket.stl`.
+- The screw hole, screw seat, head recess, boss depth, and cable hole corner sizes were scaled from the preview. Check them against the jet's CAD model.
+- The insert holes leave only 0.4 mm of material at the bottom of each boss (6.2 − 5.8 mm). Is that enough?
+- The blank in `model.sc` rests directly on the pocket floor. The preview shows a gap of about 0.3 mm. Which is intended?
+- The canard's blank has no screws, but `model.sc` always includes the screw holes and bosses. For a taped blank, suppress those features.
 - `TBD`: minimum and maximum for every parameter.
 - `TBD`: nozzle, layer height, and supports.
 - `TBD`: allowable load and temperature limit.
