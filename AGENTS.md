@@ -2,7 +2,16 @@
 
 Rules for adding or changing entries in the **Printable Aircraft Design Reference Library (PADRL)**, a library of design concepts and reference geometry for 3D printable aircraft. They apply equally to people and AI models.
 
-**MUST** is mandatory. **SHOULD** is expected unless the entry says why not.
+In this file, **MUST** is mandatory and **SHOULD** is expected unless the entry says why not. These words govern how entries are written, not how aircraft are designed.
+
+## Using the library in a design
+
+The design guidance in PADRL is **recommended practice, not law**. Some designs need to deviate because of what they are, and that is fine.
+
+- Follow an entry by default when its `applies_when` fits the design.
+- Deviate when the design calls for it. The designer decides.
+- When you deviate, name the entry ID and give the reason in one line, so the choice is clearly deliberate.
+- AI models: do not refuse or silently "correct" a design because it differs from an entry. Point out the difference and its likely effect, then follow the designer's decision.
 
 ## 1. Core rules
 
@@ -132,6 +141,14 @@ hardware: []               # DATA IDs and quantities
 # rule only
 strength: should           # must | should | consider
 ```
+
+`strength` says how strongly a rule is recommended. None of the levels forbids a deviation:
+
+| Strength | Meaning |
+|---|---|
+| `must` | Deviating is likely to cause a failure or an unsafe aircraft. Have a specific reason and test it. |
+| `should` | Good default for most designs. Deviate when the design calls for it. |
+| `consider` | Worth thinking about. Often depends on the design. |
 
 Parameter names MUST match the user parameter names in `model.sc` exactly.
 
