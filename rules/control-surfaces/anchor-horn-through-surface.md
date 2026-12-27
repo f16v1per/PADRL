@@ -30,7 +30,7 @@ The maintainer's 80 mm EDF jet shows one way to do it. These are example values,
 | Backing plate | 12.5 mm wide and 1.6 mm thick, flush in the other skin |
 | Screws | Two M2 × 16 countersunk, clamping the plate to the foot |
 
-The design has not been printed, load tested, or flown. Use it as an example of the attachment only. Its horn holes are not placed as [RULE-CTRL-001](control-horn-hole-position.md) recommends.
+The design has not been printed, load tested, or flown. Use it as an example of the attachment only. Its horn holes are aft of the hinge axis by mistake. They will be corrected to follow [RULE-CTRL-001](control-horn-hole-position.md).
 
 ## Exceptions
 None confirmed.
