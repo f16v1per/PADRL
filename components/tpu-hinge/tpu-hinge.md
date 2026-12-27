@@ -30,7 +30,7 @@ print:
 hardware: []               # none
 ---
 ## Purpose
-Joins a control surface to a wing with one flexible part and no pins. Several hinges along the hinge line share the load. The maintainer has built the Scimitar, and reports that many others have flown it.
+Joins a control surface to a wing with one flexible part and no pins. Several hinges along the hinge line share the load. The maintainer printed and built the Scimitar around October 2026 but has not flown it. They report that many others have.
 
 Do not use it where the surface is too thin for the pocket, or where the surface has to come off without cutting the hinges.
 

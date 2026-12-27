@@ -23,7 +23,7 @@ interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 ---
 ## Purpose
-Joins the two halves of a control surface that is too long to print in one piece. The tongue lines the halves up while the glue sets. It also adds a mechanical connection, so the joint does not depend only on the shear strength of the CA glue. The maintainer has built the Scimitar, and reports that many others have flown it.
+Joins the two halves of a control surface that is too long to print in one piece. The tongue lines the halves up while the glue sets. It also adds a mechanical connection, so the joint does not depend only on the shear strength of the CA glue. The maintainer printed and built the Scimitar around October 2026 but has not flown it. They report that many others have.
 
 Do not use it where the halves must come apart again, or where the surface is too thin to leave walls around the socket.
 

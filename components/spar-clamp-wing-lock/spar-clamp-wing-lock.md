@@ -41,7 +41,7 @@ hardware: []               # one M3 screw and one M3 hex nut, no DATA rows yet
 ## Purpose
 Holds a removable wing on its spar. The spar passes through a C-shaped clamp in the wing root. Tightening one screw closes the C onto the spar, and loosening it lets the wing slide off.
 
-The maintainer reports that it clamps the spar very well and keeps the wing attached. The maintainer has built the Scimitar, and reports that many others have flown it.
+The maintainer reports that it clamps the spar very well and keeps the wing attached. The maintainer printed and built the Scimitar around October 2026 but has not flown it. They report that many others have.
 
 Do not use it on a spar that is not round, or on a thin-walled tube that the clamp could crush.
 
@@ -127,7 +127,7 @@ Screw length depends on the nut and head height: `TBD`.
 ## Open questions
 - What shape of dovetail or other mechanical lock would hold the clamp in the wing?
 - Which nut pocket size stops an M3 nut turning but still accepts nuts from different makers?
-- Which printer, material, and settings were used for the parts that flew, and in what conditions? No test record is written up yet.
+- Which printer, material, and settings did the maintainer use? No print or flight test record is written up yet.
 - `TBD`: minimum and maximum for every parameter.
 - `TBD`: nozzle size.
 - `TBD`: screw length, screw torque, allowable load, and temperature limit.
