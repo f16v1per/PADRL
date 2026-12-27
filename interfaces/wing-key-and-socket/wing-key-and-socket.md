@@ -56,7 +56,7 @@ These clearances differ from the 0.2 mm default in [`conventions/`](../../conven
 
 **Why the chamfers:** in the maintainer's experience, sharp corners on sliding parts cause fit problems.
 
-**Why the bolts are apart:** the maintainer asked for this and gave no reason.
+**Why the bolts are apart:** to spread tension and compression, to stop the wing rotating, and for redundancy if one bolt fails.
 
 ## Keep-out zones
 - The sockets, 35 mm deep on each side, and the full path of the wing tube through the fuselage.

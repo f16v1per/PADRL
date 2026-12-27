@@ -10,7 +10,7 @@ sources: ["experience: PADRL maintainer, for the 68 mm GPS diameter, the recesse
 related: []                # IDs only
 updated: 2026-12-27
 parameters:
-  gps_diameter: {default: 68, min: TBD, max: TBD, unit: mm, description: "Diameter of the GPS. Measure your unit"}
+  gps_diameter: {default: 68, min: TBD, max: TBD, unit: mm, description: "Diameter of the GPS. 68 mm is the Here 3"}
   pocket_clearance: {default: 1.0, min: TBD, max: TBD, unit: mm, description: "Total clearance between GPS and pocket"}
   blank_clearance: {default: 0.5, min: TBD, max: TBD, unit: mm, description: "Total clearance between blank and pocket"}
   wall_thickness: {default: 1.4, min: TBD, max: TBD, unit: mm, description: "Pocket wall"}
@@ -36,7 +36,7 @@ Sets a round GPS into the top skin so it sits mostly flush, and lets the same ai
 
 The maintainer wanted the GPS close to flush, and the blank for flying without it. Do not use the pocket where the fuselage top is too narrow or too tightly curved for the GPS (see the canard below).
 
-**Measure your GPS first.** The maintainer gives the Here 3 as 68 mm across, and both designs use that. A figure of 76 mm also came up while the canard was being designed, and nobody has settled the difference by measuring.
+The maintainer confirmed that the Here 3 is 68 mm across, and both designs use that. For any other GPS, measure the unit and change `gps_diameter`.
 
 ## Geometry
 ![Sections and plan views of the pocket on both aircraft](preview.png)
@@ -117,7 +117,7 @@ Store the cable end inside the fuselage when the blank is fitted.
 **Pass:** all five are true.
 
 ## Open questions
-- **Is the GPS 68 mm or 76 mm across?** Measure the unit, including its height.
+- How tall is the GPS? The two designs use 16 mm and 16.6 mm, both listed values. Measure the unit.
 - `TBD`: the SolidCraft version and these CAD files, which could not be made because SolidCraft was not available: `model.sc`, `model.script.json`, `exports/recessed-gps-pocket.step`, and `exports/recessed-gps-pocket.stl`.
 - `TBD`: minimum and maximum for every parameter.
 - `TBD`: nozzle, layer height, and supports.
