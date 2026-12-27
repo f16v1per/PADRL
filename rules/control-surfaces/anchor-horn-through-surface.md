@@ -7,7 +7,7 @@ tags: [control-horn, control-surface, backing-plate, attachment, linkage]
 status: draft
 applies_when: Printed control surfaces with a horn, especially those with foamed or thin skins
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
-related: [RULE-CTRL-001]                # IDs only
+related: [RULE-CTRL-001, RULE-CTRL-006]                # IDs only
 updated: 2026-12-27
 strength: should
 ---
