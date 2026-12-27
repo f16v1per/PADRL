@@ -19,7 +19,11 @@ When two bolts hold a wing panel, place one near the front spar and one near the
 *Illustration only. The sketch shows relative position, and its shapes and sizes are not design recommendations.*
 
 ## Why
-The maintainer asked for this layout, but did not record a reason. See Open questions.
+Spreading the bolts apart does three things:
+
+- **Shares the load.** The tension or compression at the wing root is spread over a wider area.
+- **Stops rotation.** Two bolts far apart resist the wing twisting about its spar better than two close together.
+- **Adds redundancy.** If one bolt fails or loosens, the other still holds the wing.
 
 Example: on the maintainer's 80 mm EDF jet, the two bolts on each wing are 137.5 mm apart along the chord, one ahead of the wing tube and one behind it. That wing has no rear spar at the root, so the rear bolt goes into the internal frame. The spacing is an example, not a recommendation. Nothing here has been printed, load tested, or flown.
 
@@ -32,5 +36,4 @@ Example: on the maintainer's 80 mm EDF jet, the two bolts on each wing are 137.5
 3. **Pass:** one bolt is near the front spar and one is near the rear, or the design documents which exception applies.
 
 ## Open questions
-- The maintainer has not confirmed the reason. The likely one is that spreading the bolts helps stop the wing twisting about its spar.
 - `TBD`: a minimum spacing, for example as a share of the root chord.

@@ -19,7 +19,9 @@ Connect the wing attachment box directly to the main internal members of the fus
 *Illustration only. The sketch shows relative position, and its shapes and sizes are not design recommendations.*
 
 ## Why
-The maintainer asked for this change on two separate aircraft, but did not record a reason. See Open questions.
+A direct connection spreads the wing loads through the internal structure. A printed skin is often a single, delicate layer. If the wing box is held only by the skin, the loads can rip it out through that layer.
+
+The maintainer asked for this on two separate aircraft:
 
 | Example | How the wing box is tied in |
 |---|---|
@@ -37,5 +39,4 @@ These are examples, not recommended layouts. Nothing here has been printed, load
 3. **Pass:** there is a direct connection on both sides of the fuselage, or the design documents which exception applies.
 
 ## Open questions
-- The maintainer has not confirmed the reason. The likely one is that wing loads otherwise pass through thin printed skin.
 - On the 80 mm EDF jet, a rough software estimate for the frame passed in flight but failed for a hard landing on one wheel. How much connection a landing load needs is not settled.
