@@ -6,7 +6,7 @@ summary: Two-piece mast that holds a 3DR pitot tube, with adjustable height, swe
 tags: [pitot, airspeed, air-data, 3dr, mast, standoff, parametric]
 status: draft
 applies_when: FDM printed aircraft that carry the 3DR pitot tube on an outside surface. For a nose or wing leading edge, use only the pocket
-sources: ["measured: Claude (AI model), 2026-12-27, from the standoff and probe models in EXMP-AIR-001", "calculated: probe clearance, wall thickness, and rebuild range, method under Geometry"]
+sources: ["measured: Claude (AI model), 2026-12-27, from the standoff and probe models in EXMP-AIR-001", "calculated: probe clearance, wall thickness, and rebuild range, method under Geometry", "experience: PADRL maintainer, for the probe model matching a real probe, the screw sizes, and CA glue to hold the probe"]
 related: [EXMP-AIR-001, DATA-AIR-001, RULE-PRN-001]                # IDs only
 updated: 2026-12-27
 parameters:
@@ -92,7 +92,7 @@ For a nose, a wing leading edge, or a mast of your own shape, do not use this ma
 | Tube exit, front and aft walls | Curved | Straight, within 0.6 mm of the original |
 | Tube exit, width | About 3.8 to 5.2 mm | 5.2 mm |
 
-**Where the other defaults come from:** `mast_height`, `mast_offset`, `duct_length`, the spigot, the pin holes, and `head_pin_x` match the standoff. The 1 mm wall is its measured wall. The 3.4 mm screw hole is the size used in COMP-AVI-001. An AI model chose the rest (flange, screw spacing, chamfer, mast tail, head length, and mast pin position). They are **examples, not recommendations**.
+**Where the other defaults come from:** `mast_height`, `mast_offset`, `duct_length`, the spigot, the pin holes, and `head_pin_x` match the standoff. The 1 mm wall is its measured wall. The 3.4 mm screw hole is the size used in COMP-AVI-001. An AI model chose the flange size and screw spacing, and the maintainer accepted the screw sizes. An AI model also chose the chamfer, mast tail, head length, and mast pin position. Those are **examples, not recommendations**.
 
 `model.sc` also has parameters marked "Derived". They follow from the ones above, so do not edit them.
 
@@ -101,7 +101,7 @@ For a nose, a wing leading edge, or a mast of your own shape, do not use this ma
 **Walls:** at the defaults, walls are about 0.8 mm or more, except at the pointed tail of the head. Strong sweep thins the front of the mast: at `mast_offset` 60 and `mast_height` 38 it is about 0.7 mm. Increase `wall_thickness` to compensate.
 
 ## Interfaces
-- **Probe:** DATA-AIR-001 slides in from the front until its domed end meets the stop rib.
+- **Probe:** DATA-AIR-001 slides in from the front until its domed end meets the stop rib. The rib stops it moving aft. Friction in the bore holds it from sliding forward, and a little CA glue can be added.
 - **Tubes:** both leave the barbs, turn down through the tube exit, and pass through the spigot.
 - **Airframe:** the flange sits on the skin and the spigot passes through it. At the defaults the spigot is 10.6 × 7 mm, so with the 0.2 mm default clearance the skin needs a 10.8 × 7.2 mm slot with round ends.
 - **Halves:** two pins locate them on the Y = 0 plane.
@@ -122,9 +122,10 @@ The barb chamber prints as an arch 6.6 mm wide. Material, nozzle, layer height, 
 1. Push a short piece of 1.75 mm filament into both pin holes of one half.
 2. Fit the tubes to the barbs, and mark which is total and which is static.
 3. Lay the probe in one half with its domed end against the stop rib. Turn it so the angled barb points down the mast.
-4. Run both tubes down the duct without kinks.
-5. Close and glue the halves. Keep glue away from the barbs and the probe's openings.
-6. Pass the tubes and spigot through the skin, and fasten the flange with four screws. Each half gets two. The holes suit M3 screws.
+4. If you want the probe fixed permanently, put a little CA glue between its body and the bore.
+5. Run both tubes down the duct without kinks.
+6. Close and glue the halves. Keep glue away from the barbs and the probe's openings.
+7. Pass the tubes and spigot through the skin, and fasten the flange with four screws. Each half gets two. The holes suit M3 screws.
 
 Adhesive and screw length: `TBD`.
 
@@ -141,10 +142,7 @@ Adhesive and screw length: `TBD`.
 **Pass:** all six are true.
 
 ## Open questions
-- What should hold the probe from sliding forward? The bore only grips it by friction, as in the original standoff.
-- Does the probe model match a real 3DR probe? Measure one before printing.
 - What size tubing is used, and does it fit beside the barbs and through the 5.2 mm wide duct?
-- Are four M3 screws suitable, or is glue enough? The original flange has no screw holes.
 - Should the mast root have a fillet?
 - `TBD`: minimum and maximum for most parameters.
 - `TBD`: material, nozzle, layer height, walls, infill, and supports.
