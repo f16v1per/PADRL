@@ -35,13 +35,12 @@ Example, for a horn on the upper surface, a hole 15 mm above the hinge axis, a l
 These dimensions only illustrate the effect. They are not recommended sizes.
 
 ## Exceptions
-None confirmed.
+**Intentional differential travel.** A designer may offset the hole from the hinge axis on purpose so the surface travels further one way than the other, such as ailerons that travel further up than down. Note that the offset is deliberate, and give the intended up and down travel.
 
 ## How to check
 1. View the surface from the side, at neutral.
 2. Draw a line through the hinge axis, perpendicular to the local chord line at the horn.
-3. **Pass:** the design places the center of the pushrod hole on that line.
+3. **Pass:** the design places the center of the pushrod hole on that line, or documents the offset as intentional differential.
 
 ## Open questions
-- Is intentional differential travel, such as on ailerons, an accepted exception?
 - What should the designer do when the pushrod is not parallel to the chord line? Equal travel depends on a 90° angle between the pushrod and the line from the hinge axis to the hole, so following this rule exactly would still give unequal travel.
