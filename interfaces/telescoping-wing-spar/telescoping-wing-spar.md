@@ -7,7 +7,7 @@ tags: [wing, wing-joint, spar, carbon-tube, removable, transport]
 status: draft
 applies_when: FDM printed aircraft with tube spars and outer wings that come off for transport. The example values come from a twin-pusher canard with an estimated mass of 3.1 kg.
 sources: ["experience: PADRL maintainer, for removable outer wings with their own spar and a center spar that ends at the joint", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: overlap and clearances, inputs shown under Mating geometry"]
-related: []                # IDs only
+related: [INTF-WING-001, RULE-GEAR-002, RULE-SPAR-001, RULE-SPAR-002]                # IDs only
 updated: 2026-12-27
 parameters:
   center_spar_od: {default: 14, min: TBD, max: TBD, unit: mm, description: "Center spar outside diameter"}

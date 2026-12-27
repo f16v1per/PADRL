@@ -7,7 +7,7 @@ tags: [bulkhead, fuselage, weight, screw-block]
 status: draft
 applies_when: Printed fuselages, hatches, and fairings with internal walls
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: []
+related: [RULE-PRN-001, RULE-SPAR-002]
 updated: 2026-12-27
 strength: should
 ---

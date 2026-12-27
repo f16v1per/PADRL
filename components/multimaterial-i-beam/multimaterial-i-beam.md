@@ -7,7 +7,7 @@ tags: [i-beam, spar, fillet, multimaterial, parametric]
 status: draft
 applies_when: FDM multimaterial printing, I-beams at least 5 mm high and 5 mm wide, in any filament
 sources: ["experience: PADRL maintainer, for the minimum sizes and fillet range", "measured: Claude (AI model), 2026-12-27, cross-sections of the mesh of the maintainer's existing wing spar design, for the default sizes", "calculated: fillet fit limit, inputs shown under Loads and limits"]
-related: [RULE-MM-001]     # IDs only
+related: [RULE-MM-001, RULE-MM-002]     # IDs only
 updated: 2026-12-27
 parameters:
   height: {default: 13.5, min: 5, max: TBD, unit: mm, description: "Overall I-beam height, outer flange face to outer flange face, without the skin strips"}

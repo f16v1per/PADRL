@@ -7,7 +7,7 @@ tags: [wing, wing-joint, key, socket, wing-tube, removable]
 status: draft
 applies_when: FDM printed aircraft with removable wing halves that slide on spanwise. The example values come from an aircraft with an 80 mm EDF and an estimated mass of about 4 kg.
 sources: ["experience: PADRL maintainer, for the bolt positions and the chamfers", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: clearances and spacings, inputs shown under Mating geometry"]
-related: []                # IDs only
+related: [INTF-WING-002, RULE-GEAR-002, RULE-HDW-001, RULE-PRN-002, RULE-SPAR-002, RULE-WING-001]                # IDs only
 updated: 2026-12-27
 parameters:
   key_width: {default: 22.8, min: TBD, max: TBD, unit: mm, description: "Key size along X"}

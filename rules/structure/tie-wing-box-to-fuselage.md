@@ -7,7 +7,7 @@ tags: [wing-box, longeron, keel, load-path, fuselage]
 status: draft
 applies_when: Printed fuselages with a thin skin and separate internal members such as longerons, keels, or frames
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: []
+related: [INTF-WING-001, INTF-WING-002, RULE-FUS-001, RULE-GEAR-003, RULE-PRN-004, RULE-SPAR-001, RULE-WING-001]
 updated: 2026-12-27
 strength: should
 ---

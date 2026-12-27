@@ -7,7 +7,7 @@ tags: [servo, pushrod, clevis, linkage, control-surface]
 status: draft
 applies_when: Pushrods made from a threaded rod with a clevis at each end, about M2 size
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: exposed rod length, inputs shown under Why"]
-related: []                # IDs only
+related: [RULE-CTRL-002, RULE-CTRL-004]                # IDs only
 updated: 2026-12-27
 strength: should
 ---

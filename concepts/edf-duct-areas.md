@@ -48,7 +48,7 @@ Against the full circle, the nozzle looks like a strong squeeze. Against the ope
 | Larger intake mouth | The air enters more slowly for the same flow, and the opening takes more room on the airframe |
 
 ## Related rules
-RULE-PROP-001 covers closing the gaps around the fan. No rule covers duct areas yet.
+RULE-PROP-001 covers closing the gaps around the fan. RULE-PROP-005 covers the length of the tail pipe. No rule covers duct areas yet.
 
 ## Open questions
 - What is the real hub diameter of the fan? The example uses a guess of 44 mm.

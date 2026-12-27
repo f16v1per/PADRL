@@ -7,7 +7,7 @@ tags: [multimaterial, skin, frame, rib, bonding, interlock]
 status: draft
 applies_when: Multimaterial parts with an internal frame in one material and a skin in another
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
-related: []
+related: [COMP-SPAR-001, RULE-MM-001]
 updated: 2026-12-27
 strength: should
 ---
