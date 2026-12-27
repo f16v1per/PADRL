@@ -7,7 +7,7 @@ tags: [control-horn, pushrod, hinge, linkage, control-surface]
 status: draft
 applies_when: Hinged control surfaces driven by a horn and pushrod
 sources: ["experience: PADRL maintainer", "calculated: horn geometry, inputs shown under Why and Exceptions"]
-related: []                # IDs only
+related: [RULE-CTRL-006]                # IDs only
 updated: 2026-12-27
 strength: should
 ---
