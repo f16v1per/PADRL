@@ -18,6 +18,10 @@ Keep the pushrod, clevises, and servo arm clear of the airframe through their fu
 
 *Illustration only. The proportions are invented. Shapes, depths, and angles are not design recommendations.*
 
+![Pushrod running over a tapered channel in the skin, seen from above](pushrod-clearance-top-view.png)
+
+*Illustration only. Simplified drawing, not to scale. Shapes and sizes are not design recommendations.*
+
 ## Why
 If a pushrod or clevis touches the skin, it can bind. The surface may then stop short, move unevenly, or stick, and the servo works harder and draws more current.
 
@@ -35,7 +39,7 @@ For a 12 mm arm that points straight out from the skin at neutral:
 
 The 12 mm arm is only an example. The clevis is also wider than the rod, so it usually touches first.
 
-On the aircraft in the photo, the servo sits well below the surface and has a short arm. Several millimeters of skin were removed under the pushrod. The channel tapers out toward the trailing edge, so skin is removed only where the linkage needs the room.
+The channel drawing is based on one printed aircraft. On it, the servo sits well below the surface and has a short arm. Several millimeters of skin were removed under the pushrod. The channel tapers out toward the trailing edge, so skin is removed only where the linkage needs the room.
 
 ## Exceptions
 **Pushrod guides.** A guide or sleeve may touch the pushrod on purpose if it lets the rod slide freely.
@@ -50,6 +54,6 @@ On the aircraft in the photo, the servo sits well below the surface and has a sh
 
 ## Open questions
 - `TBD`: the smallest gap to leave at full travel, allowing for flex and print variation.
-- `TBD`: the depth and length of the channel in the photo. "Several millimeters" is the maintainer's description, not a measurement.
+- `TBD`: the depth and length of the example channel. "Several millimeters" is the maintainer's description, not a measurement.
 - How thin can the skin under the channel be before it needs reinforcement?
-- Has the aircraft in the photo been flown? No test record is linked.
+- Has the example aircraft been flown? No test record is linked.

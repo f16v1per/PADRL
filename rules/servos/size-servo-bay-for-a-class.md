@@ -14,10 +14,14 @@ strength: should
 ## Rule
 Design the servo bay for a size class of servos, not for one model. Leave spare depth for a taller servo body, and spare width so the wire can leave from either side.
 
+![Servo in an oversized bay, with the spare depth, side room, and wire marked](size-servo-bay-for-a-class-top-view.png)
+
+*Illustration only. Simplified drawing, not to scale. Shapes and sizes are not design recommendations.*
+
 ## Why
 Servos sold as the same size still differ in body height, wire position, and lug shape. A bay that fits one model exactly can force a builder to buy that model, or to cut the airframe.
 
-What the bay in the photo allows for:
+The drawing is based on the servo bay of one printed aircraft. What that bay allows for:
 
 | Feature | What it allows |
 |---|---|
@@ -25,8 +29,6 @@ What the bay in the photo allows for:
 | Open space on both sides of the body | The wire can leave from either side, and bend without being pinched |
 | Room for adhesive around the body | The builder can glue the servo in instead of using screws |
 | Lugs resting on two ledges | The ledges set the servo's position, so the body does not have to fit the bay |
-
-The servo in the photo is an EMAX ES08MD II. It is an example, not a requirement.
 
 The cost is a larger hole in the wing, which removes material and may need a stronger edge around the bay.
 
@@ -41,7 +43,7 @@ The cost is a larger hole in the wing, which removes material and may need a str
 3. **Pass:** every listed servo fits without changing the airframe, its wire can leave without a sharp bend, and its arm still lines up with the pushrod. Otherwise, the design names the one servo it needs.
 
 ## Open questions
-- `TBD`: how much spare depth and width to leave for each servo size class. The bay in the photo has not been measured.
+- `TBD`: how much spare depth and width to leave for each servo size class. The example bay has not been measured.
 - `TBD`: which screw hole spacings the ledges should allow for.
 - Which adhesive holds the servo well but still lets it be removed?
-- Has the aircraft in the photo been flown? No test record is linked.
+- Has the example aircraft been flown? No test record is linked.
