@@ -19,7 +19,11 @@ With the gear down, point both main wheels straight ahead, parallel to the aircr
 *Illustration only. The toe-out angle is exaggerated, and the wheel sizes and spacing are not design recommendations.*
 
 ## Why
-The maintainer asked for toe-out to be removed from a design, but did not record a reason. A likely one is listed under Open questions.
+In the maintainer's experience, toe-out:
+
+- causes tracking problems on the ground
+- puts a side load on the landing gear
+- wears out the tires
 
 Example, from an 80 mm EDF jet with retractable gear: the main wheels had 3.5° of toe-out. The fix was to turn the retract mounts so that their pivot axis runs exactly spanwise. The mounts also had to move about 5 mm forward to make room. This design has not been printed, load tested, or flown.
 
@@ -32,6 +36,4 @@ None confirmed.
 3. **Pass:** both lines are parallel to the aircraft's centerline.
 
 ## Open questions
-- Is slight toe-in acceptable, or even preferred? The maintainer's request could be read either as "straight ahead" or as "slightly toe-in". This entry assumes straight ahead.
-- Why avoid toe-out? One likely reason is that toed-out wheels scrub and make the aircraft wander on the ground. This has not been sourced or tested.
 - Should the check be made with the gear loaded? Legs that flex could change the angle.

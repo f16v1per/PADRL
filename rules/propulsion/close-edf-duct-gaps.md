@@ -21,7 +21,7 @@ If the fan has to be removable, split the duct so that part of it comes out with
 *Illustration only. Shapes, proportions, and gap sizes are not design recommendations.*
 
 ## Why
-The maintainer asked for the gap between the intake duct and the fan to be closed, but did not record a reason. A likely one is listed under Open questions.
+The maintainer's reason is appearance: a continuous duct looks better than one with visible gaps. There may also be an airflow benefit, but it is not confirmed. See Open questions.
 
 Example, from an 80 mm EDF jet: cutting the fan hatch had also removed the lower half of the duct, which left gaps of about 9 mm ahead of the fan and 8 mm behind it. The fix was to make the lower half of the duct end and the front of the exhaust pipe part of the fan strap. The fan still drops out through the belly hatch, and the duct is complete when the strap is fitted. This design has not been printed, load tested, or flown.
 
@@ -35,5 +35,5 @@ None confirmed.
 4. **Pass:** the wall is continuous apart from closed joints, and no opening leads into the fuselage.
 
 ## Open questions
-- Why does the gap matter? One likely reason is that the fan would draw air from inside the fuselage and lose thrust. This has not been measured or sourced.
+- Does a gap also affect performance? The maintainer suspects that a pressure difference matters here. For example, the fan might draw air from inside the fuselage and lose thrust. This has not been measured or sourced.
 - How should the joint be sealed so that the fan can still be removed? The example design uses tape, which has not been tested.
