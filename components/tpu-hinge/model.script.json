@@ -1,0 +1,528 @@
+{
+  "about": {
+    "design": "model",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Hinge size across the hinge line, along X",
+        "expression": "16 mm",
+        "name": "hinge_chord",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Hinge size along the hinge line, along Y",
+        "expression": "19 mm",
+        "name": "hinge_span",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Hinge sheet thickness",
+        "expression": "0.8 mm",
+        "name": "hinge_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "45 degree corner cut on the hinge",
+        "expression": "6.5 mm",
+        "name": "hinge_corner",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Pocket depth from the hinge line, each side",
+        "expression": "8.8 mm",
+        "name": "pocket_depth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Pocket size along the hinge line",
+        "expression": "20.6 mm",
+        "name": "pocket_span",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Pocket height",
+        "expression": "1.2 mm",
+        "name": "pocket_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "45 degree corner cut on the pocket",
+        "expression": "6.7 mm",
+        "name": "pocket_corner",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 1,
+          "name": "Hinge outline",
+          "param_names": [
+            "d1"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-hinge_thickness / 2",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 8,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 1,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(hinge_chord) / 2 - hinge_corner",
+                  "y": "-(hinge_span) / 2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  1.5,
+                  -9.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(hinge_chord) / 2",
+                  "y": "-(hinge_span) / 2 + hinge_corner"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  8.0,
+                  -3.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(hinge_chord) / 2",
+                  "y": "(hinge_span) / 2 - hinge_corner"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  8.0,
+                  3.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(hinge_chord) / 2 - hinge_corner",
+                  "y": "(hinge_span) / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  1.5,
+                  9.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(hinge_chord) / 2 + hinge_corner",
+                  "y": "(hinge_span) / 2"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  -1.5,
+                  9.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(hinge_chord) / 2",
+                  "y": "(hinge_span) / 2 - hinge_corner"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -8.0,
+                  3.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(hinge_chord) / 2",
+                  "y": "-(hinge_span) / 2 + hinge_corner"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -8.0,
+                  -3.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(hinge_chord) / 2 + hinge_corner",
+                  "y": "-(hinge_span) / 2"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -1.5,
+                  -9.5
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Hinge"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "hinge_thickness"
+          },
+          "id": 2,
+          "name": "Hinge sheet",
+          "operation": "new_body",
+          "param_names": [
+            "d2"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Hinge"
+          ],
+          "sketch": 1,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 3,
+          "name": "Pocket outline",
+          "param_names": [
+            "d3"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-pocket_thickness / 2",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 8,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 1,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(2 * pocket_depth) / 2 - pocket_corner",
+                  "y": "-(pocket_span) / 2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  2.1000000000000005,
+                  -10.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(2 * pocket_depth) / 2",
+                  "y": "-(pocket_span) / 2 + pocket_corner"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  8.8,
+                  -3.6000000000000005
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(2 * pocket_depth) / 2",
+                  "y": "(pocket_span) / 2 - pocket_corner"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  8.8,
+                  3.6000000000000005
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(2 * pocket_depth) / 2 - pocket_corner",
+                  "y": "(pocket_span) / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  2.1000000000000005,
+                  10.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(2 * pocket_depth) / 2 + pocket_corner",
+                  "y": "(pocket_span) / 2"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  -2.1000000000000005,
+                  10.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(2 * pocket_depth) / 2",
+                  "y": "(pocket_span) / 2 - pocket_corner"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -8.8,
+                  3.6000000000000005
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(2 * pocket_depth) / 2",
+                  "y": "-(pocket_span) / 2 + pocket_corner"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -8.8,
+                  -3.6000000000000005
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(2 * pocket_depth) / 2 + pocket_corner",
+                  "y": "-(pocket_span) / 2"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -2.1000000000000005,
+                  -10.3
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Pocket cutter"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "pocket_thickness"
+          },
+          "id": 4,
+          "name": "Hinge pockets",
+          "operation": "new_body",
+          "param_names": [
+            "d4"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Pocket cutter"
+          ],
+          "sketch": 3,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    }
+  ]
+}

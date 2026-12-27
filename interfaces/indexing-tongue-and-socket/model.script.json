@@ -1,0 +1,465 @@
+{
+  "about": {
+    "design": "model",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tongue size along X, at its root",
+        "expression": "12.6 mm",
+        "name": "tongue_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Widest tongue size along Z, at its root",
+        "expression": "2.8 mm",
+        "name": "tongue_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tongue size along Z at the front end, at its root",
+        "expression": "0.9 mm",
+        "name": "tongue_nose_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Front end to the widest point",
+        "expression": "1.1 mm",
+        "name": "tongue_nose_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tongue size along Z at the aft end, at its root",
+        "expression": "0.95 mm",
+        "name": "tongue_tail_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tongue projection past the joint face",
+        "expression": "2.0 mm",
+        "name": "tongue_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Socket depth from the joint face",
+        "expression": "2.5 mm",
+        "name": "socket_depth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Total clearance between tongue and socket",
+        "expression": "0.2 mm",
+        "name": "fit_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Taper of every tongue and socket side",
+        "expression": "10 deg",
+        "name": "side_taper",
+        "unit": "deg"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 1,
+          "name": "Tongue root",
+          "param_names": [
+            "d1"
+          ],
+          "plane": {
+            "base": {
+              "name": "XZ",
+              "type": "origin"
+            },
+            "distance": "0",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 6,
+              "p": 6
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 1,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-0 * fit_clearance / 2",
+                  "y": "(tongue_nose_width + 0 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -0.0,
+                  0.45
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_nose_length",
+                  "y": "(tongue_width + 0 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  1.1,
+                  1.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_length + 0 * fit_clearance / 2",
+                  "y": "(tongue_tail_width + 0 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  12.6,
+                  0.475
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_length + 0 * fit_clearance / 2",
+                  "y": "-(tongue_tail_width + 0 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  12.6,
+                  -0.475
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_nose_length",
+                  "y": "-(tongue_width + 0 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  1.1,
+                  -1.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-0 * fit_clearance / 2",
+                  "y": "-(tongue_nose_width + 0 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -0.0,
+                  -0.45
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Tongue"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "tongue_height",
+            "taper": "-side_taper"
+          },
+          "id": 2,
+          "name": "Tongue taper",
+          "operation": "new_body",
+          "param_names": [
+            "d2",
+            "d3"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Tongue"
+          ],
+          "sketch": 1,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 3,
+          "name": "Socket mouth",
+          "param_names": [
+            "d4"
+          ],
+          "plane": {
+            "base": {
+              "name": "XZ",
+              "type": "origin"
+            },
+            "distance": "0",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 6,
+              "p": 6
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 1,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-1 * fit_clearance / 2",
+                  "y": "(tongue_nose_width + 1 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -0.1,
+                  0.55
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_nose_length",
+                  "y": "(tongue_width + 1 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  1.1,
+                  1.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_length + 1 * fit_clearance / 2",
+                  "y": "(tongue_tail_width + 1 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  12.7,
+                  0.575
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_length + 1 * fit_clearance / 2",
+                  "y": "-(tongue_tail_width + 1 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  12.7,
+                  -0.575
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "tongue_nose_length",
+                  "y": "-(tongue_width + 1 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  1.1,
+                  -1.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-1 * fit_clearance / 2",
+                  "y": "-(tongue_nose_width + 1 * fit_clearance) / 2"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -0.1,
+                  -0.55
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Socket cutter"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "socket_depth",
+            "taper": "-side_taper"
+          },
+          "id": 4,
+          "name": "Socket taper",
+          "operation": "new_body",
+          "param_names": [
+            "d5",
+            "d6"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Socket cutter"
+          ],
+          "sketch": 3,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    }
+  ]
+}

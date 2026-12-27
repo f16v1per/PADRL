@@ -1,0 +1,518 @@
+{
+  "about": {
+    "design": "model",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Clamping bore. Set to the measured spar diameter",
+        "expression": "8.0 mm",
+        "name": "spar_bore",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Slit through the jaws, how far they can close",
+        "expression": "2.0 mm",
+        "name": "slit_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Spar axis to the closed front end of the slit",
+        "expression": "11.2 mm",
+        "name": "slit_reach",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Spar axis to the front of the block",
+        "expression": "23 mm",
+        "name": "front_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Spar axis to the free end of the jaws",
+        "expression": "12 mm",
+        "name": "tail_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Spar axis to the top of the block",
+        "expression": "6.6 mm",
+        "name": "height_above",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Spar axis to the bottom of the block",
+        "expression": "5.7 mm",
+        "name": "height_below",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Block size along the spar",
+        "expression": "13 mm",
+        "name": "lock_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Spar axis to the screw, aft",
+        "expression": "7.2 mm",
+        "name": "screw_offset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Inboard face to the screw",
+        "expression": "5.0 mm",
+        "name": "screw_inset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Hole for the M3 clamp screw",
+        "expression": "3.2 mm",
+        "name": "screw_hole",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Recess for the screw head",
+        "expression": "6.0 mm",
+        "name": "head_recess",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Slit plane up to the seat under the screw head",
+        "expression": "3.2 mm",
+        "name": "head_seat",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Nut pocket, across the flats",
+        "expression": "5.8 mm",
+        "name": "nut_flats",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Slit plane down to the seat of the nut",
+        "expression": "3.4 mm",
+        "name": "nut_seat",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Radial size of the lead-in on the inboard end of the bore",
+        "expression": "0.6 mm",
+        "name": "lead_in_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Depth of the lead-in along the bore",
+        "expression": "1.2 mm",
+        "name": "lead_in_depth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Lock"
+          ],
+          "corner": [
+            "-front_length",
+            0.0,
+            "-height_below"
+          ],
+          "height": "height_above + height_below",
+          "id": 1,
+          "length": "front_length + tail_length",
+          "name": "Block",
+          "operation": "new_body",
+          "param_names": [
+            "d1",
+            "d2",
+            "d3"
+          ],
+          "requested_body_names": [
+            "Lock"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "lock_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": "lock_width",
+          "id": 2,
+          "name": "Spar bore",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d4",
+            "d5"
+          ],
+          "radius": "(spar_bore) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "height": "lead_in_depth",
+          "id": 3,
+          "name": "Bore lead-in",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d6",
+            "d7",
+            "d8"
+          ],
+          "radius": "spar_bore / 2 + lead_in_width",
+          "suppressed": false,
+          "top_radius": "spar_bore / 2",
+          "type": "cone"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-slit_reach",
+            0.0,
+            "-slit_width / 2"
+          ],
+          "height": "slit_width",
+          "id": 4,
+          "length": "slit_reach + tail_length",
+          "name": "Slit",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d9",
+            "d10",
+            "d11"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "lock_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "screw_offset",
+            "screw_inset",
+            "-height_below"
+          ],
+          "height": "height_above + height_below",
+          "id": 5,
+          "name": "Screw hole",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d12",
+            "d13"
+          ],
+          "radius": "(screw_hole) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "screw_offset",
+            "screw_inset",
+            "head_seat"
+          ],
+          "height": "height_above - head_seat",
+          "id": 6,
+          "name": "Screw head recess",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d14",
+            "d15"
+          ],
+          "radius": "(head_recess) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 7,
+          "name": "Nut outline",
+          "param_names": [
+            "d16"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-height_below",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 6,
+              "p": 6
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 1,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "screw_offset + 0 * nut_flats / 2",
+                  "y": "screw_inset + 1 * nut_flats / sqrt(3)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  7.2,
+                  8.348631561299829
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "screw_offset + 1 * nut_flats / 2",
+                  "y": "screw_inset + 0.5 * nut_flats / sqrt(3)"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  10.1,
+                  6.6743157806499145
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "screw_offset + 1 * nut_flats / 2",
+                  "y": "screw_inset + -0.5 * nut_flats / sqrt(3)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  10.1,
+                  3.3256842193500855
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "screw_offset + 0 * nut_flats / 2",
+                  "y": "screw_inset + -1 * nut_flats / sqrt(3)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  7.2,
+                  1.6513684387001706
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "screw_offset + -1 * nut_flats / 2",
+                  "y": "screw_inset + -0.5 * nut_flats / sqrt(3)"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  4.300000000000001,
+                  3.3256842193500855
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "screw_offset + -1 * nut_flats / 2",
+                  "y": "screw_inset + 0.5 * nut_flats / sqrt(3)"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  4.300000000000001,
+                  6.6743157806499145
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "height_below - nut_seat"
+          },
+          "id": 8,
+          "name": "Nut pocket",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d17"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 7,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    }
+  ]
+}
