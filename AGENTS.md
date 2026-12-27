@@ -6,7 +6,7 @@ Rules for adding or changing entries in the **Printable Aircraft Design Referenc
 
 ## 1. Core rules
 
-1. **Never invent a value.** Every dimension, load, or limit MUST have a source (section 7). If a value is unknown, write `TBD` and list it under Open questions.
+1. **Never invent a value.** Every dimension, load, or limit MUST have a source (section 7). If a value is unknown, write `TBD` and list it under Open questions. The one exception is an unspecified clearance or tolerance: use the default in `conventions/` and say that you did.
 2. **One concept per entry.** If the title needs "and", split it.
 3. **Store each value once.** Link to it by ID everywhere else.
 4. **`model.sc` is authoritative for geometry, but it is never the only record.** Any dimension needed to use a part MUST appear in text, never only in an image or CAD file.
@@ -137,6 +137,8 @@ Parameter names MUST match the user parameter names in `model.sc` exactly.
 
 ### 5.2 Body sections
 
+If a sketch only illustrates an idea, say so in a caption beneath it and in the image, and state which features are not design recommendations.
+
 Use these headings in this order. If a section does not apply, keep the heading and write `Not applicable:` with the reason.
 
 **Component**
@@ -167,6 +169,8 @@ Use these headings in this order. If a section does not apply, keep the heading 
 3. `## Exceptions`
 4. `## How to check`
 5. `## Open questions`
+
+A rule about a design principle, such as where one feature sits relative to another, MUST NOT include a manufacturing tolerance. Tolerances belong to components, interfaces, `conventions/`, or rules that are specifically about fit.
 
 **Concept**
 
