@@ -6,7 +6,7 @@ summary: Add a small hollow channel just behind the leading edge, so the slicer 
 tags: [wing, leading-edge, slicer, walls, stiffness, layer-adhesion, led, lighting]
 status: draft
 applies_when: FDM printed wings with thin skins and low infill, printed standing on end so the channel runs along the print direction
-sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the reinforcement, resistance to layer splitting, added twist stiffness, and LED use", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing L 2", "calculated: added plastic and share of twist stiffness, inputs shown under Why"]
+sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the wing panels standing on end in their slicer project, the reinforcement, resistance to layer splitting, added twist stiffness, and LED use", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing L 2", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings", "calculated: added plastic and share of twist stiffness, inputs shown under Why"]
 related: [RULE-PRN-003]                # IDs only
 updated: 2026-12-27
 strength: consider
@@ -37,6 +37,8 @@ Example, from the Scimitar's 225 mm outer wing panel:
 | Length around the channel | 13.1 mm | 19.2 mm |
 | Wall between channel and skin | 0.8 mm | 0.8 mm |
 
+**Print settings:** the designer prints this panel in PLA+ or PLA+CF, with 0.2 mm layers, 1 wall, and 5% gyroid infill. With one wall on the skin and one around the channel, the 0.8 mm between them is about two printed lines.
+
 **Added plastic:** about 1.6 cm³ for the whole panel. This is the average length around the channel, 16.2 mm, × an assumed 0.45 mm line width × 225 mm. It ignores the infill the channel replaces, so the real increase is smaller.
 
 **Twist stiffness:** the maintainer reports that the channel helps. By itself, the channel is too small to add much. The stiffness of a thin closed tube depends on its enclosed area squared, divided by the length around it. At a section 40 mm from the root:
@@ -63,6 +65,5 @@ With equal walls, the channel is about 0.2% of the skin's value. Any larger gain
 
 ## Open questions
 - How much does the channel improve impact strength and twist stiffness? No test with and without it is recorded.
-- Were the Scimitar's wings printed standing on end? The 3MF file does not show it.
 - Which line width suits the 0.8 mm wall? It has to fit whole lines, or the slicer may leave a gap.
 - `TBD`: size of LED string that fits, and whether its heat softens the filament.

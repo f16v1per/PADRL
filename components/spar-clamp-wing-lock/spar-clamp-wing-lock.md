@@ -6,7 +6,7 @@ summary: Split clamp in the wing root that grips the spar with one M3 screw, so 
 tags: [wing, wing-joint, spar, clamp, removable, split-clamp]
 status: draft
 applies_when: FDM printed wings that slide onto a round tube spar. The example values come from a small flying wing with an 8 mm spar.
-sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the clamp and fits working well, the 8 mm spar, the glued lock, the M3 hardware, and the loose nut pocket", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing Locks and Wing L 2", "calculated: clearances and grip length, inputs shown under Geometry"]
+sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the clamp and fits working well, the 8 mm spar, the glued lock, the M3 hardware, and the loose nut pocket", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing Locks and Wing L 2", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings and carbon tube sizes", "calculated: clearances and grip length, inputs shown under Geometry"]
 related: [INTF-WING-001, INTF-WING-002, RULE-HDW-001, RULE-SPAR-001]                # IDs only
 updated: 2026-12-27
 parameters:
@@ -31,11 +31,11 @@ interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 print:
   process: FDM
-  materials: []            # not recorded, see Open questions
+  materials: []            # PLA+ or PLA+CF, no DATA row yet
   nozzle: {value: TBD, unit: mm}
-  layer_height: {value: TBD, unit: mm}
+  layer_height: {value: 0.2, unit: mm}
   orientation: Outboard face on the bed, so the bore stands upright and each layer wraps around the spar
-  supports: TBD            # none | required, with location
+  supports: none           # none listed for this part on the designer's sheet
 hardware: []               # one M3 screw and one M3 hex nut, no DATA rows yet
 ---
 ## Purpose
@@ -74,7 +74,7 @@ Do not use it on a spar that is not round, or on a thin-walled tube that the cla
 **What `model.sc` leaves out:** the Scimitar's lock is 81 mm long. Its top and bottom follow the airfoil, and its front part is a frame that also holds the aileron servo. The model is only the clamp end, cut off where the servo opening starts, with flat faces. Extend it forward and trim it to the airfoil to suit the wing.
 
 ## Interfaces
-- **Spar:** enters from the inboard face. A lead-in at the mouth of the bore, 0.6 mm wide and 1.2 mm deep, guides it in.
+- **Spar:** an 8 mm carbon tube, 750 mm long on the Scimitar. It enters from the inboard face. A lead-in at the mouth of the bore, 0.6 mm wide and 1.2 mm deep, guides it in.
 - **Wing:** the lock sits in a notch in the root face, flush with the skins.
 - **Screw and nut:** the head sits in a recess on top and the nut in a hex pocket below, as RULE-HDW-001 recommends.
 
@@ -84,7 +84,7 @@ Do not use it on a spar that is not round, or on a thin-walled tube that the cla
 
 ## Loads and limits
 - **Pulling the wing off:** resisted only by friction between the clamp and the spar.
-- **Twist:** friction resists some. Do not rely on it alone. The Scimitar wing also has a second Ø6.3 mm bore 97 mm ahead of the spar.
+- **Twist:** friction resists some. Do not rely on it alone. The Scimitar also has a 6 mm carbon tube, 150 mm long, in a Ø6.3 mm bore 97 mm ahead of the spar in each wing. Two tubes set apart stop the wing twisting.
 - **Bending:** carried by the spar, not the lock.
 
 Likely failures are the glue between lock and wing letting go, slipping if the screw loosens, cracking at the closed end of the slit, and crushing the spar if the screw is too tight. Creep in warm plastic could also reduce the grip.
@@ -94,7 +94,17 @@ Allowable load, screw torque, and temperature limit: `TBD`.
 ## Printing
 Print with the outboard face on the bed. The bore then stands upright, and the layers run around the C instead of splitting it. This follows the layout in the Scimitar's 3MF file.
 
-The screw hole and its recesses are then horizontal. Walls, infill, material, nozzle, and layer height are `TBD`.
+The designer's settings for this part:
+
+| Setting | Value |
+|---|---|
+| Material | PLA+ or PLA+CF |
+| Layer height | 0.2 mm |
+| Walls | 5 |
+| Infill | 100% |
+| Top and bottom layers | 5 |
+
+The part is solid, unlike the wing around it, because it carries the clamping load. The screw hole and its recesses are horizontal in this orientation. The sheet lists no supports for this part. Nozzle size is `TBD`.
 
 ## Assembly
 1. Fit the servo first if the lock also holds it.
@@ -117,7 +127,7 @@ Screw length depends on the nut and head height: `TBD`.
 ## Open questions
 - What shape of dovetail or other mechanical lock would hold the clamp in the wing?
 - Which nut pocket size stops an M3 nut turning but still accepts nuts from different makers?
-- What material, print settings, and flight conditions were used? The aircraft has flown, but no test record is written up yet.
+- Which printer, material, and settings were used for the parts that flew, and in what conditions? No test record is written up yet.
 - `TBD`: minimum and maximum for every parameter.
-- `TBD`: material, nozzle, layer height, and supports.
+- `TBD`: nozzle size.
 - `TBD`: screw length, screw torque, allowable load, and temperature limit.

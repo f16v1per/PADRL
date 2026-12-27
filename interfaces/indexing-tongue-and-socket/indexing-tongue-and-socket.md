@@ -6,7 +6,7 @@ summary: Small tapered tongue and socket that line up two halves of a control su
 tags: [control-surface, aileron, joint, tongue, socket, alignment, ca-glue]
 status: draft
 applies_when: FDM printed control surfaces made in two or more pieces and glued end to end. The example values fit an aileron about 6 mm thick at the joint.
-sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the purpose of the joint and the fit working well", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing Ailerons", "calculated: clearances and tongue root area, inputs shown under Mating geometry and Loads and limits"]
+sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the purpose of the joint and the fit working well", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing Ailerons", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings", "calculated: clearances and tongue root area, inputs shown under Mating geometry and Loads and limits"]
 related: [RULE-PRN-002]                # IDs only
 updated: 2026-12-27
 parameters:
@@ -47,6 +47,8 @@ Do not use it where the halves must come apart again, or where the surface is to
 
 **Taper:** every side slopes 10 degrees, so the tongue finds the socket easily and wedges into line. The shape is wide at the front and narrow at the back, like the airfoil, so it cannot be fitted back to front. It is the same above and below its center plane, so it does not stop a half being fitted upside down.
 
+**Print settings:** the designer prints the ailerons standing on end in PLA+ or PLA+CF, with 0.2 mm layers, 1 wall, 6% gyroid infill, and 12 bottom layers. Those layers make the first 2.4 mm solid (12 × 0.2 mm), which surrounds almost all of the 2.5 mm deep socket.
+
 **CAD model:** join `Tongue` to one half and cut `Socket cutter` from the other. The cutter already includes the clearance.
 
 ## Keep-out zones
@@ -56,7 +58,7 @@ Do not use it where the halves must come apart again, or where the surface is to
 ## Loads and limits
 The joint carries bending and twist between the control horn on one half and the air load on the other. The tongue resists the halves sliding past each other. The glue holds them together along the span.
 
-**Size of the effect:** the tongue's root area is about 24 mm², from (0.9 + 2.8) / 2 × 1.1 + (2.8 + 0.95) / 2 × 11.5. If the parts are printed standing on end, the layers cross the tongue at its root, which is its weakest direction. The tongue supports the glue and does not replace it.
+**Size of the effect:** the tongue's root area is about 24 mm², from (0.9 + 2.8) / 2 × 1.1 + (2.8 + 0.95) / 2 × 11.5. Because the parts are printed standing on end, the layers cross the tongue at its root, which is its weakest direction. The tongue supports the glue and does not replace it.
 
 Allowable load and temperature limit: `TBD`.
 

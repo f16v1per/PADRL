@@ -6,7 +6,7 @@ summary: Flat eight-sided TPU hinge that is glued into matching pockets in a win
 tags: [hinge, tpu, control-surface, aileron, ca-glue]
 status: draft
 applies_when: FDM printed wings and control surfaces thick enough for a 1.2 mm pocket on the hinge line. The example values come from a small flying wing.
-sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the TPU material, the CA glue, the gluing order, and the fits working well", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Hinges TPU, Wing L 2, and Wing Ailerons", "calculated: clearances, inputs shown under Geometry"]
+sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the TPU material, the CA glue, the gluing order, and the fits working well", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Hinges TPU, Wing L 2, and Wing Ailerons", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings", "calculated: clearances, inputs shown under Geometry"]
 related: [RULE-CTRL-009]                # IDs only
 updated: 2026-12-27
 parameters:
@@ -24,7 +24,7 @@ print:
   process: FDM
   materials: []            # TPU, grade not recorded, no DATA row yet
   nozzle: {value: TBD, unit: mm}
-  layer_height: {value: TBD, unit: mm}
+  layer_height: {value: 0.2, unit: mm}
   orientation: Flat on the bed, so the layers bend together instead of peeling apart
   supports: none           # none | required, with location
 hardware: []               # none
@@ -72,7 +72,7 @@ Allowable load, travel, number of bending cycles, and temperature limit: `TBD`.
 ## Printing
 Print flat on the bed, without supports. The Scimitar prints nine at once, joined by thin strips that are cut away afterwards.
 
-`exports/tpu-hinge.stl` holds one hinge. The STEP file also holds the pocket cutter. TPU grade, nozzle, and layer height are `TBD`.
+`exports/tpu-hinge.stl` holds one hinge. The STEP file also holds the pocket cutter. The designer's settings are 0.2 mm layers, 2 walls, 4 top and bottom layers, and 100% infill. TPU grade and nozzle size are `TBD`.
 
 ## Assembly
 1. Cut the hinges apart and check that each one slides fully into its pockets.
@@ -92,5 +92,5 @@ Print flat on the bed, without supports. The Scimitar prints nine at once, joine
 - How many hinges does a surface need? The Scimitar uses three on an aileron about 225 mm long.
 - `TBD`: gap between the wing and the control surface.
 - `TBD`: minimum and maximum for every parameter.
-- `TBD`: TPU grade, nozzle, and layer height.
+- `TBD`: TPU grade and nozzle size.
 - `TBD`: allowable load, travel, number of bending cycles, and temperature limit.
