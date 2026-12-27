@@ -1,0 +1,985 @@
+{
+  "about": {
+    "design": "model",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Carbon rod, nominal diameter",
+        "expression": "3 mm",
+        "name": "rod_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Total clearance between rod and bore, same in the wing and the surface",
+        "expression": "0.3 mm",
+        "name": "bore_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Rounded front of the control surface, from the hinge axis",
+        "expression": "3.6 mm",
+        "name": "nose_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Gap between the nose and the cove, on one side, not a total",
+        "expression": "0.55 mm",
+        "name": "skin_gap",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Center support size along the hinge axis",
+        "expression": "5 mm",
+        "name": "lug_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "How much larger the rounded end of the center support is than nose_radius",
+        "expression": "0.4 mm",
+        "name": "lug_overhang",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Total clearance between the center support and its notch, along the hinge axis",
+        "expression": "1 mm",
+        "name": "lug_side_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Gap between the aft end of the center support and the notch floor",
+        "expression": "0.55 mm",
+        "name": "notch_gap",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Slope of the upper and lower skins to the chord line",
+        "expression": "4.5 deg",
+        "name": "skin_slope",
+        "unit": "deg"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Length of the modeled sample along the hinge axis",
+        "expression": "30 mm",
+        "name": "sample_span",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Modeled wing ahead of the hinge axis",
+        "expression": "16 mm",
+        "name": "sample_wing_chord",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Modeled control surface behind the hinge axis",
+        "expression": "22 mm",
+        "name": "sample_surface_chord",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 1,
+          "name": "Control surface profile",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 0,
+                "id": "k1",
+                "p": 3,
+                "type": "point_on_curve"
+              },
+              {
+                "id": "k2",
+                "p": 0,
+                "q": 4,
+                "type": "coincident"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 2,
+              "l": 3,
+              "p": 7
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "c": 4,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope)",
+                  "y": "nose_radius*cos(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  0.2824527446202418,
+                  3.5889024014392605
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope)",
+                  "y": "-(nose_radius*cos(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  0.2824527446202418,
+                  -3.5889024014392605
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-nose_radius"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -3.6,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope)",
+                  "y": "nose_radius*cos(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  0.2824527446202418,
+                  3.5889024014392605
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "sample_surface_chord",
+                  "y": "nose_radius/cos(skin_slope) - sample_surface_chord*tan(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  22.0,
+                  1.879694364396566
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "sample_surface_chord",
+                  "y": "-(nose_radius/cos(skin_slope) - sample_surface_chord*tan(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  22.0,
+                  -1.879694364396566
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope)",
+                  "y": "-(nose_radius*cos(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  0.2824527446202418,
+                  -3.5889024014392605
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Control surface"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "sample_span"
+          },
+          "id": 2,
+          "name": "Control surface",
+          "operation": "new_body",
+          "param_names": [
+            "d1"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Control surface"
+          ],
+          "sketch": 1,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 3,
+          "name": "Wing profile",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 0,
+                "id": "k1",
+                "p": 3,
+                "type": "point_on_curve"
+              },
+              {
+                "id": "k2",
+                "p": 0,
+                "q": 4,
+                "type": "coincident"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 2,
+              "l": 3,
+              "p": 7
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "c": 4,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) - sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "nose_radius*cos(skin_slope) + sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*sin(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -1.775765119429478,
+                  3.750887660356894
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) - sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "-(nose_radius*cos(skin_slope) + sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*sin(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -1.775765119429478,
+                  -3.750887660356894
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(nose_radius + skin_gap)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -4.15,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) - sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "nose_radius*cos(skin_slope) + sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*sin(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  -1.775765119429478,
+                  3.750887660356894
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-sample_wing_chord",
+                  "y": "nose_radius/cos(skin_slope) + sample_wing_chord*tan(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  -16.0,
+                  4.870359223732066
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-sample_wing_chord",
+                  "y": "-(nose_radius/cos(skin_slope) + sample_wing_chord*tan(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -16.0,
+                  -4.870359223732066
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) - sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "-(nose_radius*cos(skin_slope) + sqrt((nose_radius + skin_gap)*(nose_radius + skin_gap) - nose_radius*nose_radius)*sin(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -1.775765119429478,
+                  -3.750887660356894
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Wing"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "sample_span"
+          },
+          "id": 4,
+          "name": "Wing",
+          "operation": "new_body",
+          "param_names": [
+            "d2"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Wing"
+          ],
+          "sketch": 3,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 5,
+          "name": "Notch profile",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-2*nose_radius",
+                  "y": "-2*nose_radius"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -7.2,
+                  -7.2
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(nose_radius + lug_overhang) + notch_gap",
+                  "y": "-2*nose_radius"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  4.55,
+                  -7.2
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(nose_radius + lug_overhang) + notch_gap",
+                  "y": "2*nose_radius"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  4.55,
+                  7.2
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-2*nose_radius",
+                  "y": "2*nose_radius"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  -7.2,
+                  7.2
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "lug_length + lug_side_clearance"
+          },
+          "id": 6,
+          "name": "Notch for center support",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d3"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 5,
+          "suppressed": false,
+          "targets": [
+            "Control surface"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 7,
+          "name": "Center support profile",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 0,
+                "id": "k1",
+                "p": 3,
+                "type": "point_on_curve"
+              },
+              {
+                "id": "k2",
+                "p": 0,
+                "q": 4,
+                "type": "coincident"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 2,
+              "l": 3,
+              "p": 7
+            },
+            "curves": [
+              {
+                "a": 2,
+                "b": 1,
+                "c": 4,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) + sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "nose_radius*cos(skin_slope) - sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*sin(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  2.020637509742928,
+                  3.4521042936475568
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) + sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "-(nose_radius*cos(skin_slope) - sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*sin(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  2.020637509742928,
+                  -3.4521042936475568
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(nose_radius + lug_overhang)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  4.0,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) + sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "nose_radius*cos(skin_slope) - sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*sin(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  2.020637509742928,
+                  3.4521042936475568
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-sample_wing_chord",
+                  "y": "nose_radius/cos(skin_slope) + sample_wing_chord*tan(skin_slope)"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  -16.0,
+                  4.870359223732066
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-sample_wing_chord",
+                  "y": "-(nose_radius/cos(skin_slope) + sample_wing_chord*tan(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  -16.0,
+                  -4.870359223732066
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "nose_radius*sin(skin_slope) + sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*cos(skin_slope)",
+                  "y": "-(nose_radius*cos(skin_slope) - sqrt((nose_radius + lug_overhang)*(nose_radius + lug_overhang) - nose_radius*nose_radius)*sin(skin_slope))"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  2.020637509742928,
+                  -3.4521042936475568
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "lug_length"
+          },
+          "id": 8,
+          "name": "Center support",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d4"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 7,
+          "suppressed": false,
+          "targets": [
+            "Wing"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 9,
+          "name": "Bore circle",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "id": "k1",
+                "p": 0,
+                "q": 1,
+                "type": "coincident"
+              },
+              {
+                "c": 0,
+                "id": "k2",
+                "param": "d5",
+                "type": "diameter",
+                "value": 3.3
+              }
+            ],
+            "counters": {
+              "c": 1,
+              "k": 2
+            },
+            "curves": [
+              {
+                "c": 1,
+                "construction": false,
+                "id": "c1",
+                "r": 1.65,
+                "type": "circle"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "c1.center",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        },
+        "params": [
+          {
+            "expression": "rod_diameter + bore_clearance",
+            "name": "d5",
+            "unit": "mm"
+          }
+        ]
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "2*sample_span"
+          },
+          "id": 10,
+          "name": "Rod bore",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d6"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 9,
+          "suppressed": false,
+          "targets": [
+            "Control surface",
+            "Wing"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            0.0,
+            "-(sample_span + 10 mm)/2",
+            0.0
+          ],
+          "body_names": [
+            "Rod"
+          ],
+          "height": "sample_span + 10 mm",
+          "id": 11,
+          "name": "Rod",
+          "operation": "new_body",
+          "param_names": [
+            "d7",
+            "d8"
+          ],
+          "radius": "(rod_diameter) / 2",
+          "requested_body_names": [
+            "Rod"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@ tags: [hinge, tpu, control-surface, aileron, ca-glue]
 status: draft
 applies_when: FDM printed wings and control surfaces thick enough for a 1.2 mm pocket on the hinge line. The example values come from a small flying wing.
 sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the TPU material, the CA glue, the gluing order, and the fits working well", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Hinges TPU, Wing L 2, and Wing Ailerons", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings", "calculated: clearances, inputs shown under Geometry"]
-related: [RULE-CTRL-009]                # IDs only
+related: [RULE-CTRL-009, INTF-CTRL-002, RULE-CTRL-010]                # IDs only
 updated: 2026-12-27
 parameters:
   hinge_chord: {default: 16, min: TBD, max: TBD, unit: mm, description: "Hinge size across the hinge line, along X"}
