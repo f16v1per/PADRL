@@ -6,7 +6,7 @@ summary: Place the control horn near the middle of a control surface's span, esp
 tags: [control-horn, control-surface, flap, aileron, twist, stiffness]
 status: draft
 applies_when: Hinged control surfaces driven by one control horn, especially flaps and other highly loaded surfaces
-sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: twist of a uniform surface under an even load, method shown under Why"]
+sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD models of the maintainer's 80 mm EDF jet and twin-pusher canard designs", "calculated: twist of a uniform surface under an even load, method shown under Why"]
 related: [RULE-CTRL-001, RULE-CTRL-005]                # IDs only
 updated: 2026-12-27
 strength: should
@@ -35,14 +35,16 @@ With the horn at one end, the full load passes through one side of the attachmen
 - `t`, `G`, and `J` are the same in all three cases, so they cancel out of the comparison.
 - Real surfaces taper, and the hinges add friction, so use this as a comparison and not as a prediction.
 
-Examples, from the maintainer's 80 mm EDF jet. These are values from one design, not recommendations:
+Examples, from the maintainer's 80 mm EDF jet and twin-pusher canard. These are values from two designs, not recommendations:
 
 | Surface | Horn position along the hinge |
 |---|---|
-| Flap | 207 mm from the inner end and 101 mm from the outer end, about two-thirds along |
-| Aileron | About 5 mm from the inner end |
+| Jet flap | 207 mm from the inner end and 101 mm from the outer end, about two-thirds along |
+| Jet aileron | About 5 mm from the inner end |
+| Canard aircraft, wing control surface | 73 mm from the inner end and 260 mm from the outer end, about one-fifth along |
+| Canard aircraft, elevator | 3 mm from the inner end and 340 mm from the outer end |
 
-The flap's horn is well away from both ends. The aileron's horn is at one end, so that aileron depends on being rigid enough. Its twist has not been calculated or tested. The design has not been printed, load tested, or flown.
+The jet flap's horn is well away from both ends. The jet's aileron and the canard's elevator have their horns at one end, so they depend on being rigid enough. The canard's wing surface is in between. Their twist has not been calculated or tested. Neither design has been printed, load tested, or flown.
 
 ## Exceptions
 **Rigid surfaces.** A horn near one end is acceptable if the surface is stiff enough that its far end follows the horn under load.
@@ -59,4 +61,4 @@ The flap's horn is well away from both ends. The aileron's horn is at one end, s
 ## Open questions
 - `TBD`: how much twist is acceptable at the end of a flap or aileron.
 - `TBD`: how far from the middle a horn can be on a highly loaded surface.
-- Is the jet's aileron rigid enough with its horn at the inner end?
+- Are the jet's aileron and the canard's elevator rigid enough with their horns at the inner end?
