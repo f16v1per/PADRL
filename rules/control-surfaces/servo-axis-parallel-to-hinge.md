@@ -7,7 +7,7 @@ tags: [servo, pushrod, hinge, linkage, control-surface]
 status: draft
 applies_when: Control surfaces driven by a servo arm, pushrod, and horn, including swept hinge lines
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: sideways arm movement, inputs shown under Why"]
-related: [RULE-CTRL-001, RULE-CTRL-003, RULE-CTRL-004]                # IDs only
+related: [RULE-CTRL-001, RULE-CTRL-003, RULE-CTRL-004, RULE-CTRL-007, RULE-SRV-001]                # IDs only
 updated: 2026-12-27
 strength: should
 ---

@@ -7,7 +7,7 @@ tags: [gps, pocket, plug, blank, modular, optional-equipment]
 status: draft
 applies_when: Aircraft with a pocket or opening in the outer skin for equipment that is not always fitted
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: [COMP-AVI-001, RULE-AVI-001]                # IDs only
+related: [COMP-AVI-001, RULE-AVI-001, RULE-SRV-001]                # IDs only
 updated: 2026-12-27
 strength: should
 ---
