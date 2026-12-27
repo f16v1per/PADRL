@@ -7,7 +7,7 @@ tags: [fillet, stress-concentration, crack, corner]
 status: draft
 applies_when: Loaded printed parts with internal corners, such as cradles, bulkhead edges, blocks, and brackets. Not for the corners between the web and flanges of an I-beam, which have their own guidance
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: []
+related: [RULE-PRN-004]
 updated: 2026-12-27
 strength: should
 ---
