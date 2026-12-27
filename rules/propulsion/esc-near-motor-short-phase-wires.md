@@ -7,14 +7,14 @@ tags: [esc, motor, wiring, phase-wires, cooling, pod]
 status: draft
 applies_when: Electric aircraft whose motor and ESC phase wires are short and whose battery wires are long
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: [RULE-GEAR-002]                # IDs only
+related: [RULE-GEAR-002, RULE-PROP-003]                # IDs only
 updated: 2026-12-27
 strength: should
 ---
 ## Rule
 When the three phase wires are short and the battery wires are long, mount the ESC close enough to the motor for the phase wires to reach without being extended. Run the longer battery wires through the airframe instead.
 
-Give an enclosed ESC its own cooling air inlet and outlet.
+If the ESC is enclosed, cool it as described in [RULE-PROP-003](cooling-air-exit.md).
 
 ![Top view of an ESC beside its motor, with short phase wires and long battery wires](esc-near-motor-short-phase-wires-top-view.png)
 
@@ -35,8 +35,7 @@ Example, from a twin-pusher canard: each ESC sits in the motor pod, with its cen
 ## How to check
 1. Measure the free length of the phase wires on the motor and ESC you will use.
 2. Compare it with the routed distance between them in the design.
-3. **Pass:** the phase wires reach without extensions, the ESC has a cooling inlet and outlet, and the balance was checked with the ESC in its final position. Otherwise, the design documents which exception applies.
+3. **Pass:** the phase wires reach without extensions, and the balance was checked with the ESC in its final position. Otherwise, the design documents which exception applies.
 
 ## Open questions
 - How long can the battery wires be before the ESC needs extra protection? Adding a low-ESR capacitor at the ESC is a common suggestion, but no source has been recorded here.
-- How large should the cooling inlet and outlet be? The airflow in the example has not been tested or simulated.
