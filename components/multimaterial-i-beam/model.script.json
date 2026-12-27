@@ -1,0 +1,542 @@
+{
+  "about": {
+    "design": "multimaterial-i-beam",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Overall I-beam height, outer flange face to outer flange face",
+        "expression": "13.5 mm",
+        "name": "height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Width of both flanges and both skin strips",
+        "expression": "10 mm",
+        "name": "flange_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Thickness of each flange",
+        "expression": "0.9 mm",
+        "name": "flange_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Thickness of the web",
+        "expression": "1.4 mm",
+        "name": "web_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Radius of the four web-to-flange fillets",
+        "expression": "1.5 mm",
+        "name": "fillet_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Length along the span",
+        "expression": "95 mm",
+        "name": "length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Thickness of each skin strip",
+        "expression": "0.9 mm",
+        "name": "skin_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 1,
+          "name": "I-beam section",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 12,
+              "p": 12
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 9,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              },
+              {
+                "a": 9,
+                "b": 10,
+                "construction": false,
+                "id": "l9",
+                "type": "line"
+              },
+              {
+                "a": 10,
+                "b": 11,
+                "construction": false,
+                "id": "l10",
+                "type": "line"
+              },
+              {
+                "a": 11,
+                "b": 12,
+                "construction": false,
+                "id": "l11",
+                "type": "line"
+              },
+              {
+                "a": 12,
+                "b": 1,
+                "construction": false,
+                "id": "l12",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(flange_width/2)",
+                  "y": "-(height/2)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -5.0,
+                  -6.75
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_width/2",
+                  "y": "-(height/2)"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  5.0,
+                  -6.75
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_width/2",
+                  "y": "-(height/2 - flange_thickness)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  5.0,
+                  -5.85
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "web_thickness/2",
+                  "y": "-(height/2 - flange_thickness)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  0.7,
+                  -5.85
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "web_thickness/2",
+                  "y": "height/2 - flange_thickness"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  0.7,
+                  5.85
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_width/2",
+                  "y": "height/2 - flange_thickness"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  5.0,
+                  5.85
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_width/2",
+                  "y": "height/2"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  5.0,
+                  6.75
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(flange_width/2)",
+                  "y": "height/2"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -5.0,
+                  6.75
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(flange_width/2)",
+                  "y": "height/2 - flange_thickness"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  -5.0,
+                  5.85
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(web_thickness/2)",
+                  "y": "height/2 - flange_thickness"
+                },
+                "fixed": true,
+                "id": "p10",
+                "pos": [
+                  -0.7,
+                  5.85
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(web_thickness/2)",
+                  "y": "-(height/2 - flange_thickness)"
+                },
+                "fixed": true,
+                "id": "p11",
+                "pos": [
+                  -0.7,
+                  -5.85
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-(flange_width/2)",
+                  "y": "-(height/2 - flange_thickness)"
+                },
+                "fixed": true,
+                "id": "p12",
+                "pos": [
+                  -5.0,
+                  -5.85
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "I-beam"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "length"
+          },
+          "id": 2,
+          "name": "I-beam extrude",
+          "operation": "new_body",
+          "param_names": [
+            "d1"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "I-beam"
+          ],
+          "sketch": 1,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F2:side:l3|F2:side:l4",
+            "F2:side:l4|F2:side:l5",
+            "F2:side:l10|F2:side:l11",
+            "F2:side:l10|F2:side:l9"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                5.0,
+                95.0,
+                6.75
+              ],
+              "min": [
+                -5.0,
+                0.0,
+                -6.75
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                5.0,
+                95.0,
+                6.75
+              ],
+              "min": [
+                -5.0,
+                0.0,
+                -6.75
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                5.0,
+                95.0,
+                6.75
+              ],
+              "min": [
+                -5.0,
+                0.0,
+                -6.75
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                5.0,
+                95.0,
+                6.75
+              ],
+              "min": [
+                -5.0,
+                0.0,
+                -6.75
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.7,
+              47.5,
+              5.85
+            ],
+            [
+              0.7,
+              47.5,
+              -5.85
+            ],
+            [
+              -0.7,
+              47.5,
+              5.85
+            ],
+            [
+              -0.7,
+              47.5,
+              -5.85
+            ]
+          ],
+          "id": 3,
+          "name": "Web-to-flange fillets",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d2"
+          ],
+          "radius": "fillet_radius",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Upper skin strip"
+          ],
+          "corner": [
+            "-flange_width/2",
+            0.0,
+            "height/2"
+          ],
+          "height": "skin_thickness",
+          "id": 4,
+          "length": "flange_width",
+          "name": "Upper skin strip",
+          "operation": "new_body",
+          "param_names": [
+            "d3",
+            "d4",
+            "d5"
+          ],
+          "requested_body_names": [
+            "Upper skin strip"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "length"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Lower skin strip"
+          ],
+          "corner": [
+            "-flange_width/2",
+            0.0,
+            "-height/2 - skin_thickness"
+          ],
+          "height": "skin_thickness",
+          "id": 5,
+          "length": "flange_width",
+          "name": "Lower skin strip",
+          "operation": "new_body",
+          "param_names": [
+            "d6",
+            "d7",
+            "d8"
+          ],
+          "requested_body_names": [
+            "Lower skin strip"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "length"
+        }
+      }
+    }
+  ]
+}
