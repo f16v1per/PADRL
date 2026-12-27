@@ -7,7 +7,7 @@ tags: [gps, avionics, pocket, blank, fuselage, optional-equipment]
 status: draft
 applies_when: FDM printed fuselages with a round, puck-shaped GPS on top. Both example designs are sized for a Here 3.
 sources: ["experience: PADRL maintainer, for the 68 mm GPS diameter, the recessed fit, and the blank", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: clearances and how far the GPS stands above the skin, inputs shown under Geometry"]
-related: []                # IDs only
+related: [RULE-AVI-001, RULE-AVI-002]                # IDs only
 updated: 2026-12-27
 parameters:
   gps_diameter: {default: 68, min: TBD, max: TBD, unit: mm, description: "Diameter of the GPS. 68 mm is the Here 3"}

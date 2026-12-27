@@ -7,7 +7,7 @@ tags: [slicer, walls, infill, reinforcement, compression, control-horn, control-
 status: draft
 applies_when: FDM parts printed with few walls and low infill that are squeezed or loaded in one area, such as between control horn plates
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: share of the area that is plastic, inputs shown under Why"]
-related: []                # IDs only
+related: [RULE-CTRL-005, RULE-CTRL-006]                # IDs only
 updated: 2026-12-27
 strength: should
 ---

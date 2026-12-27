@@ -7,7 +7,7 @@ tags: [edf, duct, intake, stringer, stiffener, suction]
 status: draft
 applies_when: Printed intake and exhaust ducts with thin walls, especially ahead of an electric ducted fan
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: bending stiffness of the duct wall, inputs shown under Why"]
-related: [RULE-PROP-001]                # IDs only
+related: [RULE-PROP-001, RULE-PROP-005]                # IDs only
 updated: 2026-12-27
 strength: should
 ---

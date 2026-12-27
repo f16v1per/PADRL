@@ -7,7 +7,7 @@ tags: [bolt, nut, fastener, safety, wing-bolt]
 status: draft
 applies_when: Bolts that pass vertically, or nearly so, through a joint and are held by a nut
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
-related: []
+related: [INTF-WING-001, RULE-GEAR-002, RULE-WING-001]
 updated: 2026-12-27
 strength: should
 ---

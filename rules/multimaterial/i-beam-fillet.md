@@ -7,7 +7,7 @@ tags: [i-beam, fillet, stress-concentration, spar, web, flange]
 status: draft
 applies_when: FDM printed I-beams that support a skin, with web-to-flange corners of 60° to 120°, in any filament
 sources: ["experience: PADRL maintainer", "calculated: largest fillet that fits, inputs shown under Exceptions"]
-related: [COMP-SPAR-001]   # IDs only
+related: [COMP-SPAR-001, RULE-MM-002, RULE-PRN-001]   # IDs only
 updated: 2026-12-27
 strength: should
 ---

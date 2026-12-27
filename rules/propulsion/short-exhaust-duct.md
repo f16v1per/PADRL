@@ -7,7 +7,7 @@ tags: [edf, exhaust, tail-pipe, thrust-tube, friction, thrust]
 status: draft
 applies_when: Aircraft with an electric ducted fan that exhausts through a duct
 sources: ["experience: PADRL maintainer", "reference: Richard Dierking, EDF Rocketry thread, The Rocketry Forum, page 2, https://www.rocketryforum.com/threads/edf-rocketry.168878/page-2", "reference: Vu et al., Aerodynamic Characteristics of Ducted Propulsion Fan Using Secondary Air Intake, Eng 7(6) 295, 2026, section 1", "reference: Flite Test, EDF Thrust Tubes, https://www.flitetest.com/articles/edf-thrust-tubes-flite-tip", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: Darcy-Weisbach wall friction, inputs shown under Why"]
-related: [RULE-PROP-001, CONC-PROP-001]                # IDs only
+related: [CONC-PROP-001, RULE-PROP-001, RULE-PROP-004]                # IDs only
 updated: 2026-12-27
 strength: should
 ---

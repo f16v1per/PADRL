@@ -7,7 +7,7 @@ tags: [landing-gear, retract, main-spar, rib, load-path, center-of-gravity, rota
 status: draft
 applies_when: Main landing gear mounted in or under a wing that has a main spar
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: tail force and wing twist, inputs shown under Why"]
-related: [RULE-GEAR-001, RULE-GEAR-002]                # IDs only
+related: [RULE-GEAR-001, RULE-GEAR-002, RULE-SPAR-001, RULE-SPAR-002]                # IDs only
 updated: 2026-12-27
 strength: should
 ---

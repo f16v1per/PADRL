@@ -7,7 +7,7 @@ tags: [wing, bolt, removable-wing, wing-root]
 status: draft
 applies_when: Removable wing panels held on by two or more bolts per side
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
-related: []
+related: [INTF-WING-001, RULE-HDW-001, RULE-PRN-002, RULE-SPAR-002]
 updated: 2026-12-27
 strength: should
 ---
