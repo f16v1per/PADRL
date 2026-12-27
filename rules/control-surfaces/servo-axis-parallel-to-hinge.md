@@ -7,7 +7,7 @@ tags: [servo, pushrod, hinge, linkage, control-surface]
 status: draft
 applies_when: Control surfaces driven by a servo arm, pushrod, and horn, including swept hinge lines
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: sideways arm movement, inputs shown under Why"]
-related: [RULE-CTRL-001, RULE-CTRL-003, RULE-CTRL-004]                # IDs only
+related: [RULE-CTRL-001, RULE-CTRL-003, RULE-CTRL-004, RULE-CTRL-007, RULE-CTRL-008, RULE-SRV-001]                # IDs only
 updated: 2026-12-27
 strength: should
 ---
@@ -33,7 +33,7 @@ Sideways movement = arm length × sin(arm swing) × sin(shaft angle).
 On swept surfaces, line the servo up with the hinge axis, not with the direction of flight. The maintainer's 80 mm EDF jet does this for its flap, aileron, and tail servos, which sit parallel to swept hinge lines. That design has not been printed, load tested, or flown.
 
 ## Exceptions
-None confirmed.
+**Angled linkages.** If the linkage cannot be square to the hinge, use ball links as described in RULE-CTRL-008.
 
 ## How to check
 1. Look straight along the hinge axis.
