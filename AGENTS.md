@@ -303,6 +303,7 @@ Each `tests.md` record MUST give: test number, date, person, parameter values, p
 ```
 
 - If an image changes later in the same pull request, update the link to the new commit.
+- Read the saved description back to confirm the images are intact. Some AI tools cannot embed images in a pull request. In that case, do not work around it: add a plain link to each image, and give the person the image line to paste in.
 
 ## 11. Checklist before finishing
 
