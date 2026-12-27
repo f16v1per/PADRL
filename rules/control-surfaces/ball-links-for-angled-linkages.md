@@ -59,7 +59,7 @@ The 12 mm and 30° are example inputs, not recommendations.
 **Lock the pushrod's length.** With a ball link at both ends, the pushrod can spin. Use a lock nut at each threaded end so it cannot unscrew and change length.
 
 **Two ways to handle a swept hinge:**
-- One printed aircraft has a horn printed as part of the surface, lined up with the pushrod instead of square to the hinge. It uses clevises, and this rule recommends ball links for it.
+- One printed aircraft has a horn printed as part of the surface, lined up with the pushrod instead of square to the hinge. Its pushrod is close to square to the servo shaft. It uses clevises at both ends, and this rule recommends a ball link at the horn end.
 - The maintainer's 80 mm EDF jet has hinges swept 24° on its wing. Its horns and servos are turned to stay square to the hinge, so clevises suit it. That design has not been printed, load tested, or flown.
 
 ## Exceptions
