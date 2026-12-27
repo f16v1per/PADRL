@@ -47,7 +47,7 @@ A new part often needs several entries. For example, a servo mount could need a 
 
 - Files and folders: lowercase `kebab-case`, letters, digits, and hyphens only. Describe the item, not its version: `pitot-mount`, not `pitot-mount-v2-final`.
 - The folder, main Markdown file, and exports MUST share the same name.
-- IDs: `<PREFIX>-<AREA>-<NNN>`, for example `COMP-SRV-001`. Use the next free number in `INDEX.md`. Never reuse or change an ID.
+- IDs: `<PREFIX>-<AREA>-<NNN>`, for example `COMP-SRV-001`. Use the next free number after those in `INDEX.md` and in open pull requests. Never reuse or change an ID.
 
 | Area | Covers | Area | Covers |
 |---|---|---|---|
@@ -288,7 +288,7 @@ Each `tests.md` record MUST give: test number, date, person, parameter values, p
 5. Copy the matching file from `templates/`, then fill in the header and all body sections.
 6. If the type needs CAD, build `model.sc`, then generate the script, exports, and preview.
 7. Add the new ID to `related` in each linked entry.
-8. Rebuild the index with `python tools/padrl.py index`. Do not edit `INDEX.md` by hand.
+8. Leave `INDEX.md` out of the pull request. GitHub rebuilds it after every merge to `main`.
 9. Complete the checklist below.
 10. Report the files created, every `TBD`, and any rule you could not meet.
 
@@ -309,7 +309,7 @@ Each `tests.md` record MUST give: test number, date, person, parameter values, p
 
 ## 11. Checklist before finishing
 
-Run `python tools/padrl.py check` and fix every error. It checks structure, not engineering, so confirm the other items by hand. Never claim a check you did not perform.
+Run `python tools/padrl.py check` and fix every error. GitHub also runs it on every pull request. A warning that `INDEX.md` is out of date is expected. The checker covers structure, not engineering, so confirm the other items by hand. Never claim a check you did not perform.
 
 - [ ] Correct type, location, name, and unique ID
 - [ ] All required files present, or missing CAD listed under Open questions
@@ -328,6 +328,6 @@ For entries with CAD:
 
 For every entry:
 
-- [ ] `INDEX.md` updated
+- [ ] `INDEX.md` not changed
 - [ ] `status` is `draft`, unless a person approved a higher one
 - [ ] Pull request description shows every added or changed illustration

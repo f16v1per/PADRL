@@ -69,13 +69,14 @@ Read [`AGENTS.md`](AGENTS.md) before adding anything. It applies to people and A
 
 The most important rule: **never invent a value.** If you don't know a number, write `TBD`.
 
-To check your entries and rebuild the index (needs Python 3):
+To check your entries (needs Python 3):
 
 ```text
 pip install pyyaml
-python tools/padrl.py index
 python tools/padrl.py check
 ```
+
+GitHub runs the same check on every pull request, and rebuilds `INDEX.md` after every merge. Leave `INDEX.md` out of your changes.
 
 ## License
 
