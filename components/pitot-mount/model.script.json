@@ -1,0 +1,4190 @@
+{
+  "about": {
+    "design": "pitot-mount",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: bore for the 4.0 mm probe body",
+        "expression": "4.1 mm",
+        "name": "bore_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: length of the bore ahead of the barb chamber",
+        "expression": "17.2 mm",
+        "name": "bore_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: barb chamber",
+        "expression": "6.6 mm",
+        "name": "chamber_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: chamber step to the start of the end taper",
+        "expression": "20.8 mm",
+        "name": "chamber_taper_start",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: chamber step to the end of the chamber",
+        "expression": "30.3 mm",
+        "name": "chamber_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: chamber diameter at its aft end",
+        "expression": "4.6 mm",
+        "name": "chamber_end_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: chamber step to the front of the stop rib",
+        "expression": "1.4 mm",
+        "name": "stop_start",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: stop rib, along X",
+        "expression": "1.2 mm",
+        "name": "stop_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: probe axis to the underside of the stop rib",
+        "expression": "1.3 mm",
+        "name": "stop_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: probe axis down to where the tube exit starts",
+        "expression": "2 mm",
+        "name": "exit_top",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: probe axis down to the bottom of the tube exit",
+        "expression": "8.5 mm",
+        "name": "exit_depth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: front of the tube exit at its top",
+        "expression": "2.5 mm",
+        "name": "exit_front_top",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: front of the tube exit at its bottom",
+        "expression": "10.8 mm",
+        "name": "exit_front_bottom",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: aft end of the tube exit at its top",
+        "expression": "25 mm",
+        "name": "exit_aft_top",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "POCKET: aft end of the tube exit at its bottom",
+        "expression": "30 mm",
+        "name": "exit_aft_bottom",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Width of the tube duct, along Y",
+        "expression": "5.2 mm",
+        "name": "duct_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Wall around the pocket and duct",
+        "expression": "1 mm",
+        "name": "wall_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Chamber step to the tail tip of the head",
+        "expression": "46 mm",
+        "name": "head_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Probe axis to the airframe skin, at the duct center",
+        "expression": "38 mm",
+        "name": "mast_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Chamber step to the duct center at the skin, aft is positive. Sets the sweep",
+        "expression": "32.5 mm",
+        "name": "mast_offset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Length of the tapered tail behind the duct",
+        "expression": "16 mm",
+        "name": "mast_tail",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Thickness of the mast trailing edge",
+        "expression": "1.6 mm",
+        "name": "trailing_edge_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tilt of the skin relative to the probe axis. Positive when the skin drops toward the tail",
+        "expression": "0 deg",
+        "name": "base_pitch",
+        "unit": "deg"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Radius of the skin across the base. 5000 is flat for practical purposes",
+        "expression": "5000 mm",
+        "name": "skin_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Base flange, along X",
+        "expression": "44 mm",
+        "name": "flange_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Base flange, along Y",
+        "expression": "22 mm",
+        "name": "flange_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Base flange",
+        "expression": "2 mm",
+        "name": "flange_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Base flange corners",
+        "expression": "4 mm",
+        "name": "flange_corner_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Screw spacing along X",
+        "expression": "32 mm",
+        "name": "screw_spacing_x",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Screw spacing along Y",
+        "expression": "14 mm",
+        "name": "screw_spacing_y",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Screw holes",
+        "expression": "3.4 mm",
+        "name": "screw_hole_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Length of the duct along X where it passes through the skin",
+        "expression": "8.8 mm",
+        "name": "duct_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Depth of the tube spigot below the skin",
+        "expression": "20 mm",
+        "name": "spigot_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Wall of the tube spigot",
+        "expression": "0.9 mm",
+        "name": "spigot_wall",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Holes for 1.75 mm filament locating pins",
+        "expression": "1.9 mm",
+        "name": "pin_hole_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Pin hole depth in each half",
+        "expression": "1.35 mm",
+        "name": "pin_hole_depth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Chamber step to the pin in the head",
+        "expression": "36.3 mm",
+        "name": "head_pin_x",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Duct center to the pin in the mast",
+        "expression": "6 mm",
+        "name": "mast_pin_offset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Skin to the pin in the mast",
+        "expression": "6 mm",
+        "name": "mast_pin_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived",
+        "expression": "duct_width / 2 + wall_thickness",
+        "name": "mast_half_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived",
+        "expression": "chamber_diameter / 2 + wall_thickness",
+        "name": "head_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived: tail arc, tangent to the head",
+        "expression": "((head_length - chamber_taper_start)^2 + head_radius^2) / (2 * head_radius)",
+        "name": "tail_arc_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived",
+        "expression": "asin((head_length - chamber_taper_start) / tail_arc_radius)",
+        "name": "tail_arc_angle",
+        "unit": "deg"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived: centers the flange under the mast",
+        "expression": "mast_offset + (mast_tail - duct_length / 2 + (duct_length - duct_width) / 2 - 1.2 * wall_thickness) / 2",
+        "name": "flange_center",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived: how far the skin falls away at the flange edge",
+        "expression": "skin_radius - sqrt(skin_radius^2 - (flange_width / 2)^2)",
+        "name": "skin_drop",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Chamfer where the mast meets the flange",
+        "expression": "2 mm",
+        "name": "root_chamfer",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived: how far up the lower mast the chamfer ends",
+        "expression": "(flange_thickness + root_chamfer) / (mast_height - exit_depth)",
+        "name": "root_blend",
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived: how far up the lower mast the pin sits",
+        "expression": "mast_pin_height / (mast_height - exit_depth)",
+        "name": "mast_pin_blend",
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived: center of the duct's round aft end at the skin, X",
+        "expression": "mast_offset + (duct_length - duct_width) / 2 * cos(base_pitch)",
+        "name": "duct_aft_x",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Derived: center of the duct's round aft end at the skin, Z",
+        "expression": "-mast_height - (duct_length - duct_width) / 2 * sin(base_pitch)",
+        "name": "duct_aft_z",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 7,
+          "name": "Skin plane",
+          "param_names": [
+            "d1"
+          ],
+          "plane": {
+            "angle": "base_pitch",
+            "axis_dir": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "axis_origin": [
+              "mast_offset",
+              0.0,
+              "-mast_height"
+            ],
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "through_axis": true,
+            "type": "at_angle"
+          },
+          "suppressed": false,
+          "type": "construction_plane"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 8,
+          "name": "Head profile",
+          "plane": {
+            "plane": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x_dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y_dir": [
+                -0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "type": "custom"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 4,
+                "id": "k1",
+                "p": 8,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 1,
+              "l": 4,
+              "p": 8
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 6,
+                "c": 9,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "head_length",
+                  "y": "0 * head_length"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  46.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-bore_length",
+                  "y": "0 * bore_length"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -17.2,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-bore_length",
+                  "y": "bore_diameter / 2 + wall_thickness"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -17.2,
+                  3.05
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "0 * bore_length",
+                  "y": "head_radius"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  0.0,
+                  4.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "chamber_taper_start",
+                  "y": "head_radius"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  20.8,
+                  4.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "chamber_taper_start",
+                  "y": "head_radius"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  20.8,
+                  4.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "head_length",
+                  "y": "0 * head_length"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  46.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "chamber_taper_start + tail_arc_radius * sin(tail_arc_angle / 2)",
+                  "y": "head_radius - tail_arc_radius + tail_arc_radius * cos(tail_arc_angle / 2)"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  33.58211641317666,
+                  3.217286886523638
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  20.799999999999926,
+                  -71.69186046511669
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "angle": "360 deg",
+          "axis": {
+            "axis": "X",
+            "type": "world"
+          },
+          "body_names": [
+            "Right half"
+          ],
+          "convention": "sketch_normal",
+          "id": 9,
+          "join_profile_arcs": true,
+          "join_profile_curves": true,
+          "name": "Head",
+          "operation": "new_body",
+          "param_names": [
+            "d2"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Right half"
+          ],
+          "sketch": 8,
+          "suppressed": false,
+          "type": "revolve"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 10,
+          "name": "Mast top",
+          "param_names": [
+            "d3"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-exit_top",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 5,
+                "id": "k1",
+                "p": 9,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 1,
+              "l": 5,
+              "p": 9
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 7,
+                "c": 10,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_top - 1.6 * wall_thickness + mast_half_width",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  4.5,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_top - duct_width / 2",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  22.4,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_top - duct_width / 2 + mast_tail",
+                  "y": "trailing_edge_width / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  38.4,
+                  0.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_top - duct_width / 2 + mast_tail",
+                  "y": "-trailing_edge_width / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  38.4,
+                  -0.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_top - duct_width / 2",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  22.4,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_top - 1.6 * wall_thickness + mast_half_width",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  4.5,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_top - 1.6 * wall_thickness + mast_half_width",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  4.5,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_top - 1.6 * wall_thickness + mast_half_width",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  4.5,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_top - 1.6 * wall_thickness",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  0.8999999999999999,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  4.5,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 11,
+          "name": "Mast middle",
+          "param_names": [
+            "d4"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-exit_depth",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 5,
+                "id": "k1",
+                "p": 9,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 1,
+              "l": 5,
+              "p": 9
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 7,
+                "c": 10,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_bottom - 1.6 * wall_thickness + mast_half_width",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  12.8,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_bottom - duct_width / 2",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  27.4,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_bottom - duct_width / 2 + mast_tail",
+                  "y": "trailing_edge_width / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  43.4,
+                  0.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_bottom - duct_width / 2 + mast_tail",
+                  "y": "-trailing_edge_width / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  43.4,
+                  -0.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_bottom - duct_width / 2",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  27.4,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_bottom - 1.6 * wall_thickness + mast_half_width",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  12.8,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_bottom - 1.6 * wall_thickness + mast_half_width",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  12.8,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_bottom - 1.6 * wall_thickness + mast_half_width",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  12.8,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_bottom - 1.6 * wall_thickness",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  9.200000000000001,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  12.8,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 12,
+          "name": "Mast bottom",
+          "plane": {
+            "feature": 7,
+            "type": "construction"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 5,
+                "id": "k1",
+                "p": 9,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 1,
+              "l": 5,
+              "p": 9
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 7,
+                "c": 10,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset - duct_length / 2 - 1.2 * wall_thickness + mast_half_width",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  30.500000000000004,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset + duct_length / 2 - duct_width / 2",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  34.3,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset + duct_length / 2 - duct_width / 2 + mast_tail",
+                  "y": "trailing_edge_width / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  50.3,
+                  0.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset + duct_length / 2 - duct_width / 2 + mast_tail",
+                  "y": "-trailing_edge_width / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  50.3,
+                  -0.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset + duct_length / 2 - duct_width / 2",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  34.3,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset - duct_length / 2 - 1.2 * wall_thickness + mast_half_width",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  30.500000000000004,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset - duct_length / 2 - 1.2 * wall_thickness + mast_half_width",
+                  "y": "-mast_half_width"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  30.500000000000004,
+                  -3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset - duct_length / 2 - 1.2 * wall_thickness + mast_half_width",
+                  "y": "mast_half_width"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  30.500000000000004,
+                  3.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset - duct_length / 2 - 1.2 * wall_thickness",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  26.900000000000002,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  30.500000000000004,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "connectors": [
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                }
+              ]
+            }
+          ],
+          "id": 13,
+          "measured_ends": true,
+          "measured_spacing": true,
+          "name": "Upper mast",
+          "name_kept_by": [],
+          "operation": "join",
+          "sections": [
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 10
+            },
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 11
+            }
+          ],
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "loft"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "connectors": [
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                }
+              ]
+            }
+          ],
+          "id": 14,
+          "measured_ends": true,
+          "measured_spacing": true,
+          "name": "Lower mast",
+          "name_kept_by": [],
+          "operation": "join",
+          "sections": [
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 11
+            },
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 12
+            }
+          ],
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "loft"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 15,
+          "name": "Flange outline",
+          "plane": {
+            "feature": 7,
+            "type": "construction"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "id": "k1",
+                "l": 0,
+                "type": "horizontal"
+              },
+              {
+                "id": "k2",
+                "l": 2,
+                "type": "horizontal"
+              },
+              {
+                "id": "k3",
+                "l": 1,
+                "type": "vertical"
+              },
+              {
+                "id": "k4",
+                "l": 3,
+                "type": "vertical"
+              }
+            ],
+            "counters": {
+              "k": 4,
+              "l": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_center - flange_length / 2",
+                  "y": "-flange_width / 2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  16.6,
+                  -11.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p2",
+                "pos": [
+                  60.6,
+                  -11.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_center + flange_length / 2",
+                  "y": "flange_width / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  60.6,
+                  11.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p4",
+                "pos": [
+                  16.6,
+                  11.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Flange"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "skin_drop + flange_thickness",
+            "start_offset": "-skin_drop"
+          },
+          "id": 16,
+          "name": "Flange",
+          "operation": "new_body",
+          "param_names": [
+            "d5",
+            "d6"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Flange"
+          ],
+          "sketch": 15,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "Flange",
+          "edge_names": [
+            "F16:side:l1|F16:side:l4",
+            "F16:side:l1|F16:side:l2",
+            "F16:side:l3|F16:side:l4",
+            "F16:side:l2|F16:side:l3"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                60.6,
+                11.0,
+                -36.0
+              ],
+              "min": [
+                16.6,
+                -11.0,
+                -38.012100014640964
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                60.6,
+                11.0,
+                -36.0
+              ],
+              "min": [
+                16.6,
+                -11.0,
+                -38.012100014640964
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                60.6,
+                11.0,
+                -36.0
+              ],
+              "min": [
+                16.6,
+                -11.0,
+                -38.012100014640964
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                60.6,
+                11.0,
+                -36.0
+              ],
+              "min": [
+                16.6,
+                -11.0,
+                -38.012100014640964
+              ]
+            }
+          ],
+          "edges": [
+            [
+              16.6,
+              -11.0,
+              -37.0
+            ],
+            [
+              60.6,
+              -11.0,
+              -37.0
+            ],
+            [
+              16.6,
+              11.0,
+              -37.0
+            ],
+            [
+              60.6,
+              11.0,
+              -37.0
+            ]
+          ],
+          "id": 17,
+          "name": "Flange corners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d7"
+          ],
+          "radius": "flange_corner_radius",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            "cos(base_pitch)",
+            0.0,
+            "-sin(base_pitch)"
+          ],
+          "base": [
+            "mast_offset - 100 * cos(base_pitch) * 1 mm - skin_radius * sin(base_pitch)",
+            0.0,
+            "-mast_height + 100 * sin(base_pitch) * 1 mm - skin_radius * cos(base_pitch)"
+          ],
+          "height": "300",
+          "id": 18,
+          "name": "Flange top curve",
+          "operation": "intersect",
+          "param_names": [
+            "d8",
+            "d9"
+          ],
+          "participants": [
+            "Flange"
+          ],
+          "radius": "skin_radius + flange_thickness",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            "cos(base_pitch)",
+            0.0,
+            "-sin(base_pitch)"
+          ],
+          "base": [
+            "mast_offset - 100 * cos(base_pitch) * 1 mm - skin_radius * sin(base_pitch)",
+            0.0,
+            "-mast_height + 100 * sin(base_pitch) * 1 mm - skin_radius * cos(base_pitch)"
+          ],
+          "height": "300",
+          "id": 19,
+          "name": "Skin curve",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d10",
+            "d11"
+          ],
+          "participants": [
+            "Flange"
+          ],
+          "radius": "skin_radius",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 20,
+          "keep_tools": false,
+          "name": "Join flange",
+          "name_kept_by": [],
+          "operation": "join",
+          "suppressed": false,
+          "target": "Right half",
+          "tools": [
+            "Flange"
+          ],
+          "type": "combine"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 42,
+          "name": "Root bottom",
+          "param_names": [
+            "d35"
+          ],
+          "plane": {
+            "base": {
+              "feature": 7,
+              "type": "construction"
+            },
+            "distance": "flange_thickness / 2",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 5,
+                "id": "k1",
+                "p": 9,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 1,
+              "l": 5,
+              "p": 9
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 7,
+                "c": 10,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  30.5,
+                  5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2",
+                  "y": "(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  34.3,
+                  5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2 + mast_tail + root_chamfer",
+                  "y": "(trailing_edge_width / 2 + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  52.3,
+                  2.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2 + mast_tail + root_chamfer",
+                  "y": "-(trailing_edge_width / 2 + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  52.3,
+                  -2.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2",
+                  "y": "-(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  34.3,
+                  -5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "-(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  30.5,
+                  -5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "-(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  30.5,
+                  -5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  30.5,
+                  5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  24.900000000000002,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  30.500000000000004,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 43,
+          "name": "Root at flange",
+          "param_names": [
+            "d36"
+          ],
+          "plane": {
+            "base": {
+              "feature": 7,
+              "type": "construction"
+            },
+            "distance": "flange_thickness",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 5,
+                "id": "k1",
+                "p": 9,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 1,
+              "l": 5,
+              "p": 9
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 7,
+                "c": 10,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  30.5,
+                  5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2",
+                  "y": "(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  34.3,
+                  5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2 + mast_tail + root_chamfer",
+                  "y": "(trailing_edge_width / 2 + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  52.3,
+                  2.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2 + mast_tail + root_chamfer",
+                  "y": "-(trailing_edge_width / 2 + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  52.3,
+                  -2.8
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset + duct_length / 2) - duct_width / 2",
+                  "y": "-(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  34.3,
+                  -5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "-(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  30.5,
+                  -5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "-(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  30.5,
+                  -5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer + (mast_half_width + root_chamfer)",
+                  "y": "(mast_half_width + root_chamfer)"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  30.5,
+                  5.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "(mast_offset - duct_length / 2 - 1.2 * wall_thickness) - root_chamfer",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  24.900000000000002,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  30.500000000000004,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 44,
+          "name": "Root top",
+          "param_names": [
+            "d37"
+          ],
+          "plane": {
+            "base": {
+              "feature": 7,
+              "type": "construction"
+            },
+            "distance": "flange_thickness + root_chamfer",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 5,
+                "id": "k1",
+                "p": 9,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 1,
+              "k": 1,
+              "l": 5,
+              "p": 9
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 7,
+                "c": 10,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset - duct_length / 2 - 1.2 * wall_thickness) + ((exit_front_bottom - 1.6 * wall_thickness) - (mast_offset - duct_length / 2 - 1.2 * wall_thickness)) * root_blend) - (-0.1 * root_chamfer) + (mast_half_width + (-0.1 * root_chamfer))",
+                  "y": "(mast_half_width + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  28.099999999999998,
+                  3.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset + duct_length / 2) + (exit_aft_bottom - (mast_offset + duct_length / 2)) * root_blend) - duct_width / 2",
+                  "y": "(mast_half_width + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  33.36440677966102,
+                  3.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset + duct_length / 2) + (exit_aft_bottom - (mast_offset + duct_length / 2)) * root_blend) - duct_width / 2 + mast_tail + (-0.1 * root_chamfer)",
+                  "y": "(trailing_edge_width / 2 + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  49.164406779661014,
+                  0.6000000000000001
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset + duct_length / 2) + (exit_aft_bottom - (mast_offset + duct_length / 2)) * root_blend) - duct_width / 2 + mast_tail + (-0.1 * root_chamfer)",
+                  "y": "-(trailing_edge_width / 2 + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  49.164406779661014,
+                  -0.6000000000000001
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset + duct_length / 2) + (exit_aft_bottom - (mast_offset + duct_length / 2)) * root_blend) - duct_width / 2",
+                  "y": "-(mast_half_width + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  33.36440677966102,
+                  -3.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset - duct_length / 2 - 1.2 * wall_thickness) + ((exit_front_bottom - 1.6 * wall_thickness) - (mast_offset - duct_length / 2 - 1.2 * wall_thickness)) * root_blend) - (-0.1 * root_chamfer) + (mast_half_width + (-0.1 * root_chamfer))",
+                  "y": "-(mast_half_width + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  28.099999999999998,
+                  -3.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset - duct_length / 2 - 1.2 * wall_thickness) + ((exit_front_bottom - 1.6 * wall_thickness) - (mast_offset - duct_length / 2 - 1.2 * wall_thickness)) * root_blend) - (-0.1 * root_chamfer) + (mast_half_width + (-0.1 * root_chamfer))",
+                  "y": "-(mast_half_width + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  28.099999999999998,
+                  -3.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset - duct_length / 2 - 1.2 * wall_thickness) + ((exit_front_bottom - 1.6 * wall_thickness) - (mast_offset - duct_length / 2 - 1.2 * wall_thickness)) * root_blend) - (-0.1 * root_chamfer) + (mast_half_width + (-0.1 * root_chamfer))",
+                  "y": "(mast_half_width + (-0.1 * root_chamfer))"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  28.099999999999998,
+                  3.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "((mast_offset - duct_length / 2 - 1.2 * wall_thickness) + ((exit_front_bottom - 1.6 * wall_thickness) - (mast_offset - duct_length / 2 - 1.2 * wall_thickness)) * root_blend) - (-0.1 * root_chamfer)",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  24.7,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  28.099999999999998,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "connectors": [
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                }
+              ]
+            }
+          ],
+          "id": 45,
+          "measured_ends": true,
+          "measured_spacing": true,
+          "name": "Root base",
+          "name_kept_by": [],
+          "operation": "join",
+          "sections": [
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 42
+            },
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 43
+            }
+          ],
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "loft"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "connectors": [
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l1"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l2"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 0.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l4"
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                },
+                {
+                  "at": 1.0,
+                  "curve": "l5"
+                }
+              ]
+            }
+          ],
+          "id": 46,
+          "measured_ends": true,
+          "measured_spacing": true,
+          "name": "Root chamfer",
+          "name_kept_by": [],
+          "operation": "join",
+          "sections": [
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 43
+            },
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 44
+            }
+          ],
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "loft"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 21,
+          "name": "Spigot outline",
+          "plane": {
+            "feature": 7,
+            "type": "construction"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "a": 0,
+                "b": 1,
+                "id": "k1",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 1,
+                "id": "k2",
+                "type": "tangent"
+              },
+              {
+                "a": 0,
+                "b": 3,
+                "id": "k3",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "id": "k4",
+                "type": "tangent"
+              },
+              {
+                "a": 3,
+                "b": 1,
+                "id": "k5",
+                "type": "equal"
+              },
+              {
+                "id": "k6",
+                "l": 4,
+                "p": 7,
+                "type": "midpoint"
+              },
+              {
+                "c": 1,
+                "id": "k7",
+                "param": "d12",
+                "type": "diameter",
+                "value": 7.0
+              }
+            ],
+            "counters": {
+              "a": 2,
+              "k": 7,
+              "l": 3,
+              "p": 5
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "c": 5,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "c": 6,
+                "construction": false,
+                "id": "a2",
+                "type": "arc"
+              },
+              {
+                "a": 6,
+                "b": 5,
+                "construction": true,
+                "id": "l3",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p1",
+                "pos": [
+                  30.700000000000003,
+                  -3.5
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p2",
+                "pos": [
+                  34.3,
+                  -3.5
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p3",
+                "pos": [
+                  34.3,
+                  3.5
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p4",
+                "pos": [
+                  30.700000000000003,
+                  3.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset + duct_length / 2 + spigot_wall - (duct_width + 2 * spigot_wall) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a1.center",
+                "pos": [
+                  34.3,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset - duct_length / 2 - spigot_wall + (duct_width + 2 * spigot_wall) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a2.center",
+                "pos": [
+                  30.700000000000003,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p5",
+                "pos": [
+                  32.5,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        },
+        "params": [
+          {
+            "expression": "duct_width + 2 * spigot_wall",
+            "name": "d12",
+            "unit": "mm"
+          }
+        ]
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "-(spigot_length + flange_thickness / 2)",
+            "start_offset": "flange_thickness / 2"
+          },
+          "id": 22,
+          "name": "Spigot",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d13",
+            "d14"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 21,
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 23,
+          "name": "Pocket profile",
+          "plane": {
+            "plane": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x_dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y_dir": [
+                -0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "type": "custom"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 7,
+              "p": 7
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 5,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 1,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-bore_length - 5 mm",
+                  "y": "0 * bore_length"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -22.2,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-bore_length - 5 mm",
+                  "y": "bore_diameter / 2"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -22.2,
+                  2.05
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "0 * bore_length",
+                  "y": "bore_diameter / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  0.0,
+                  2.05
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "0 * bore_length",
+                  "y": "chamber_diameter / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  0.0,
+                  3.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "chamber_taper_start",
+                  "y": "chamber_diameter / 2"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  20.8,
+                  3.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "chamber_length",
+                  "y": "chamber_end_diameter / 2"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  30.3,
+                  2.3
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "chamber_length",
+                  "y": "0 * bore_length"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  30.3,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "angle": "360 deg",
+          "axis": {
+            "axis": "X",
+            "type": "world"
+          },
+          "body_names": [
+            "Pocket"
+          ],
+          "convention": "sketch_normal",
+          "id": 24,
+          "join_profile_arcs": true,
+          "join_profile_curves": true,
+          "name": "Bore and barb chamber",
+          "operation": "new_body",
+          "param_names": [
+            "d15"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Pocket"
+          ],
+          "sketch": 23,
+          "suppressed": false,
+          "type": "revolve"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 25,
+          "name": "Exit top",
+          "param_names": [
+            "d16"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-exit_top",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "a": 0,
+                "b": 1,
+                "id": "k1",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 1,
+                "id": "k2",
+                "type": "tangent"
+              },
+              {
+                "a": 0,
+                "b": 3,
+                "id": "k3",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "id": "k4",
+                "type": "tangent"
+              },
+              {
+                "a": 3,
+                "b": 1,
+                "id": "k5",
+                "type": "equal"
+              },
+              {
+                "id": "k6",
+                "l": 4,
+                "p": 7,
+                "type": "midpoint"
+              },
+              {
+                "c": 1,
+                "id": "k7",
+                "param": "d17",
+                "type": "diameter",
+                "value": 5.2
+              }
+            ],
+            "counters": {
+              "a": 2,
+              "k": 7,
+              "l": 3,
+              "p": 5
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "c": 5,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "c": 6,
+                "construction": false,
+                "id": "a2",
+                "type": "arc"
+              },
+              {
+                "a": 6,
+                "b": 5,
+                "construction": true,
+                "id": "l3",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p1",
+                "pos": [
+                  5.1,
+                  -2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p2",
+                "pos": [
+                  22.4,
+                  -2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p3",
+                "pos": [
+                  22.4,
+                  2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p4",
+                "pos": [
+                  5.1,
+                  2.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_top - (duct_width) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a1.center",
+                "pos": [
+                  22.4,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_top + (duct_width) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a2.center",
+                "pos": [
+                  5.1,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p5",
+                "pos": [
+                  13.75,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        },
+        "params": [
+          {
+            "expression": "duct_width",
+            "name": "d17",
+            "unit": "mm"
+          }
+        ]
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 26,
+          "name": "Exit bottom",
+          "param_names": [
+            "d18"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-exit_depth",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "a": 0,
+                "b": 1,
+                "id": "k1",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 1,
+                "id": "k2",
+                "type": "tangent"
+              },
+              {
+                "a": 0,
+                "b": 3,
+                "id": "k3",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "id": "k4",
+                "type": "tangent"
+              },
+              {
+                "a": 3,
+                "b": 1,
+                "id": "k5",
+                "type": "equal"
+              },
+              {
+                "id": "k6",
+                "l": 4,
+                "p": 7,
+                "type": "midpoint"
+              },
+              {
+                "c": 1,
+                "id": "k7",
+                "param": "d19",
+                "type": "diameter",
+                "value": 5.2
+              }
+            ],
+            "counters": {
+              "a": 2,
+              "k": 7,
+              "l": 3,
+              "p": 5
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "c": 5,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "c": 6,
+                "construction": false,
+                "id": "a2",
+                "type": "arc"
+              },
+              {
+                "a": 6,
+                "b": 5,
+                "construction": true,
+                "id": "l3",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p1",
+                "pos": [
+                  13.4,
+                  -2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p2",
+                "pos": [
+                  27.4,
+                  -2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p3",
+                "pos": [
+                  27.4,
+                  2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p4",
+                "pos": [
+                  13.4,
+                  2.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_aft_bottom - (duct_width) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a1.center",
+                "pos": [
+                  27.4,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "exit_front_bottom + (duct_width) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a2.center",
+                "pos": [
+                  13.4,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p5",
+                "pos": [
+                  20.4,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        },
+        "params": [
+          {
+            "expression": "duct_width",
+            "name": "d19",
+            "unit": "mm"
+          }
+        ]
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 27,
+          "measured_ends": true,
+          "measured_spacing": true,
+          "name": "Tube exit",
+          "name_kept_by": [],
+          "operation": "join",
+          "sections": [
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 25
+            },
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 26
+            }
+          ],
+          "suppressed": false,
+          "targets": [
+            "Pocket"
+          ],
+          "type": "loft"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "stop_start",
+            "-chamber_diameter",
+            "stop_height"
+          ],
+          "height": "chamber_diameter",
+          "id": 28,
+          "length": "stop_thickness",
+          "name": "Stop rib",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d20",
+            "d21",
+            "d22"
+          ],
+          "participants": [
+            "Pocket"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "2 * chamber_diameter"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 29,
+          "keep_tools": true,
+          "name": "Cut pocket",
+          "name_kept_by": [],
+          "operation": "cut",
+          "suppressed": false,
+          "target": "Right half",
+          "tools": [
+            "Pocket"
+          ],
+          "type": "combine"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 30,
+          "name": "Duct at skin",
+          "plane": {
+            "feature": 7,
+            "type": "construction"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "a": 0,
+                "b": 1,
+                "id": "k1",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 1,
+                "id": "k2",
+                "type": "tangent"
+              },
+              {
+                "a": 0,
+                "b": 3,
+                "id": "k3",
+                "type": "tangent"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "id": "k4",
+                "type": "tangent"
+              },
+              {
+                "a": 3,
+                "b": 1,
+                "id": "k5",
+                "type": "equal"
+              },
+              {
+                "id": "k6",
+                "l": 4,
+                "p": 7,
+                "type": "midpoint"
+              },
+              {
+                "c": 1,
+                "id": "k7",
+                "param": "d23",
+                "type": "diameter",
+                "value": 5.2
+              }
+            ],
+            "counters": {
+              "a": 2,
+              "k": 7,
+              "l": 3,
+              "p": 5
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "c": 5,
+                "construction": false,
+                "id": "a1",
+                "type": "arc"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "c": 6,
+                "construction": false,
+                "id": "a2",
+                "type": "arc"
+              },
+              {
+                "a": 6,
+                "b": 5,
+                "construction": true,
+                "id": "l3",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p1",
+                "pos": [
+                  30.700000000000003,
+                  -2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p2",
+                "pos": [
+                  34.3,
+                  -2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p3",
+                "pos": [
+                  34.3,
+                  2.6
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p4",
+                "pos": [
+                  30.700000000000003,
+                  2.6
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset + duct_length / 2 - (duct_width) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a1.center",
+                "pos": [
+                  34.3,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "mast_offset - duct_length / 2 + (duct_width) / 2",
+                  "y": "0 * mast_tail"
+                },
+                "fixed": true,
+                "id": "a2.center",
+                "pos": [
+                  30.700000000000003,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p5",
+                "pos": [
+                  32.5,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        },
+        "params": [
+          {
+            "expression": "duct_width",
+            "name": "d23",
+            "unit": "mm"
+          }
+        ]
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 31,
+          "measured_ends": true,
+          "measured_spacing": true,
+          "name": "Mast duct",
+          "name_kept_by": [],
+          "operation": "cut",
+          "sections": [
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 26
+            },
+            {
+              "profiles": {
+                "type": "all"
+              },
+              "sketch": 30
+            }
+          ],
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "loft"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "-(spigot_length + 1 mm)"
+          },
+          "id": 32,
+          "name": "Spigot bore",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d24"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 30,
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "head_pin_x",
+            "-pin_hole_depth",
+            0.0
+          ],
+          "height": "2 * pin_hole_depth",
+          "id": 33,
+          "name": "Head pin hole",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d25",
+            "d26"
+          ],
+          "participants": [
+            "Right half"
+          ],
+          "radius": "(pin_hole_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "duct_aft_x + (exit_aft_bottom - duct_width / 2 - duct_aft_x) * mast_pin_blend + mast_pin_offset",
+            "-pin_hole_depth",
+            "duct_aft_z + (-exit_depth - duct_aft_z) * mast_pin_blend"
+          ],
+          "height": "2 * pin_hole_depth",
+          "id": 34,
+          "name": "Mast pin hole",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d27",
+            "d28"
+          ],
+          "participants": [
+            "Right half"
+          ],
+          "radius": "(pin_hole_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 35,
+          "name": "Screw positions",
+          "plane": {
+            "feature": 7,
+            "type": "construction"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 0,
+                "id": "k1",
+                "param": "d29",
+                "type": "radius",
+                "value": 1.7
+              },
+              {
+                "c": 1,
+                "id": "k2",
+                "param": "d30",
+                "type": "radius",
+                "value": 1.7
+              },
+              {
+                "c": 2,
+                "id": "k3",
+                "param": "d31",
+                "type": "radius",
+                "value": 1.7
+              },
+              {
+                "c": 3,
+                "id": "k4",
+                "param": "d32",
+                "type": "radius",
+                "value": 1.7
+              }
+            ],
+            "counters": {
+              "c": 4,
+              "k": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "c": 1,
+                "construction": false,
+                "id": "c1",
+                "r": 1.7,
+                "type": "circle"
+              },
+              {
+                "c": 2,
+                "construction": false,
+                "id": "c2",
+                "r": 1.7,
+                "type": "circle"
+              },
+              {
+                "c": 3,
+                "construction": false,
+                "id": "c3",
+                "r": 1.7,
+                "type": "circle"
+              },
+              {
+                "c": 4,
+                "construction": false,
+                "id": "c4",
+                "r": 1.7,
+                "type": "circle"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_center - screw_spacing_x / 2",
+                  "y": "-screw_spacing_y / 2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  22.6,
+                  -7.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_center - screw_spacing_x / 2",
+                  "y": "screw_spacing_y / 2"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  22.6,
+                  7.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_center + screw_spacing_x / 2",
+                  "y": "-screw_spacing_y / 2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  54.6,
+                  -7.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "flange_center + screw_spacing_x / 2",
+                  "y": "screw_spacing_y / 2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  54.6,
+                  7.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        },
+        "params": [
+          {
+            "expression": "screw_hole_diameter / 2",
+            "name": "d29",
+            "unit": "mm"
+          },
+          {
+            "expression": "screw_hole_diameter / 2",
+            "name": "d30",
+            "unit": "mm"
+          },
+          {
+            "expression": "screw_hole_diameter / 2",
+            "name": "d31",
+            "unit": "mm"
+          },
+          {
+            "expression": "screw_hole_diameter / 2",
+            "name": "d32",
+            "unit": "mm"
+          }
+        ]
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "skin_drop + flange_thickness + 2 mm",
+            "start_offset": "-skin_drop - 1 mm"
+          },
+          "id": 36,
+          "name": "Screw holes",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d33",
+            "d34"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 35,
+          "suppressed": false,
+          "targets": [
+            "Right half"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "Right half",
+          "body_names": [
+            "Left half"
+          ],
+          "id": 47,
+          "keep_name_at": [
+            20.0,
+            3.9,
+            0.0
+          ],
+          "name": "Split into halves",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "requested_body_names": [
+            "Left half"
+          ],
+          "suppressed": false,
+          "type": "split"
+        }
+      }
+    }
+  ]
+}

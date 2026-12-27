@@ -1,0 +1,2 @@
+id,name,manufacturer,part_number,source,verified,updated,length_mm,body_diameter_mm,total_barb_length_mm,total_barb_diameter_mm,static_barb_diameter_mm,static_barb_angle_deg,notes
+DATA-AIR-001,3DR pitot tube,3DR,,"measured: Claude (AI model), 2026-12-27, from examples/3dr-pitot-standoff/pitot-tube.stl",unverified,2026-12-27,94.0,4.0,16.0,1.6,1.6,22,"Measured from an STL model, not from a real probe. Barb length is from the end of the straight body to the barb tip. Static barb angle is from the probe axis"
