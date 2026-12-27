@@ -7,7 +7,7 @@ tags: [edf, duct, intake, nozzle, fan-area]
 status: draft
 applies_when: Aircraft with an electric ducted fan and a shaped intake or exhaust duct
 sources: ["measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: areas from the duct section outlines and the fan's open ring, inputs shown under How it works"]
-related: [RULE-PROP-001]                # IDs only
+related: [RULE-PROP-001, RULE-PROP-005]                # IDs only
 updated: 2026-12-27
 ---
 ## Summary

@@ -7,7 +7,7 @@ tags: [landing-gear, skid, bolt-on, replaceable, repair, modular]
 status: draft
 applies_when: Landing gear, skids, pylons, and other parts likely to be damaged or redesigned
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: []                # IDs only
+related: [RULE-GEAR-003]                # IDs only
 updated: 2026-12-27
 strength: should
 ---
