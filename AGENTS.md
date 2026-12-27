@@ -292,6 +292,21 @@ Each `tests.md` record MUST give: test number, date, person, parameter values, p
 9. Complete the checklist below.
 10. Report the files created, every `TBD`, and any rule you could not meet.
 
+### Pull requests
+
+- Every illustration, sketch, or preview that a pull request adds or changes MUST be shown in its description, so reviewers can see it without opening files.
+- Give each image a short caption saying what it shows and which entry it belongs to.
+- Either method is acceptable, as long as the image is included:
+  - **Upload it** to the pull request description as a GitHub attachment.
+  - **Embed it from the repository.** Link by commit, not by branch, so it still loads after the branch is deleted:
+
+    ```text
+    ![Short description](https://github.com/<owner>/<repo>/blob/<commit>/<path>.png?raw=true)
+    ```
+
+- If an image changes later in the same pull request, replace it in the description too.
+- Read the saved description back to confirm the images are there. If your tools cannot include an image, add a plain link for now and ask a person to add the image before merging.
+
 ## 11. Checklist before finishing
 
 Run `python tools/padrl.py check` and fix every error. It checks structure, not engineering, so confirm the other items by hand. Never claim a check you did not perform.
@@ -315,3 +330,4 @@ For every entry:
 
 - [ ] `INDEX.md` updated
 - [ ] `status` is `draft`, unless a person approved a higher one
+- [ ] Pull request description shows every added or changed illustration
