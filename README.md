@@ -1,2 +1,81 @@
-# PADRL
-Printable Aircraft Design Reference Library
+# Printable Aircraft Design Reference Library (PADRL)
+
+Design rules and reference geometry for 3D printable aircraft, readable by humans and AI.
+
+> **Status: early setup.** The structure, templates, and contribution rules are in place. Content is still to come.
+
+## What this is
+
+PADRL collects reusable knowledge for designing 3D printable aircraft: how parts should connect, how they should be printed, and why. It is meant to be used by a person at a CAD workstation or by an AI model designing a part.
+
+Planned topics include:
+
+- Pitot tube geometry and mounting
+- Wing connections
+- Servo and battery mounting
+- Control surfaces, hinges, and linkages
+- Multimaterial printing practices
+
+It is a reference for designing aircraft, not a collection of finished planes to download.
+
+## What's inside
+
+| Folder | Contains |
+|---|---|
+| `conventions/` | Units, axes, datums, and tolerances used everywhere |
+| `rules/` | Single design guidelines, each with a way to check it |
+| `concepts/` | Explanations of how things work and their trade-offs |
+| `components/` | Reusable parametric geometry |
+| `interfaces/` | Mating standards that let separately designed parts fit together |
+| `data/` | Dimensions and specs for servos, batteries, materials, and hardware |
+| `procedures/` | Step-by-step design tasks |
+| `examples/` | Complete worked designs, including failures |
+| `templates/` | Blank forms for new entries |
+| `tools/` | Script that checks entries and rebuilds the index |
+
+## How to use it
+
+**Designing a part yourself:** start with `INDEX.md`, which lists every entry by ID, title, and tags. Open the entry you need and follow its related links.
+
+**Designing with an AI model:** give the model access to this repository and have it read `AGENTS.md`, then `INDEX.md`. Ask it to cite the IDs of the entries it used, so you can check its work.
+
+## How far to trust an entry
+
+Every written entry has a status:
+
+| Status | Meaning |
+|---|---|
+| `draft` | Complete layout, but unchecked. Values may be missing. |
+| `reviewed` | Checked by a person. |
+| `print-tested` | Printed and fit-checked, with records. |
+| `flight-tested` | Flown, with conditions and results recorded. |
+| `deprecated` | Do not use. Links to a replacement. |
+
+AI models can only create drafts. A person must approve anything higher.
+
+Even a flight-tested entry was tested only under its recorded conditions. Check that it suits your aircraft, materials, and printer, and ground test before you fly.
+
+## CAD files
+
+[SolidCraft](https://solidcraft.io) is the master CAD format. Each part also includes a STEP file for other CAD tools, such as Fusion and SolidWorks, and an STL for slicing. Multimaterial parts include a 3MF.
+
+## Contributing
+
+Read [`AGENTS.md`](AGENTS.md) before adding anything. It applies to people and AI models alike, and covers entry types, required files, naming, sources, and the final checklist.
+
+The most important rule: **never invent a value.** If you don't know a number, write `TBD`.
+
+To check your entries and rebuild the index (needs Python 3):
+
+```text
+pip install pyyaml
+python tools/padrl.py index
+python tools/padrl.py check
+```
+
+## License
+
+- Documentation, data, and CAD files: [CC BY 4.0](LICENSE)
+- Scripts in `tools/`: [MIT](tools/LICENSE)
+
+You may use, adapt, and sell designs based on this library if you credit "Printable Aircraft Design Reference Library (PADRL)", link to the license, and note any changes. By contributing, you agree to license your work under the same terms.

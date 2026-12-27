@@ -1,0 +1,296 @@
+# AGENTS.md
+
+Rules for adding or changing entries in the **Printable Aircraft Design Reference Library (PADRL)**, a library of design concepts and reference geometry for 3D printable aircraft. They apply equally to people and AI models.
+
+**MUST** is mandatory. **SHOULD** is expected unless the entry says why not.
+
+## 1. Core rules
+
+1. **Never invent a value.** Every dimension, load, or limit MUST have a source (section 7). If a value is unknown, write `TBD` and list it under Open questions.
+2. **One concept per entry.** If the title needs "and", split it.
+3. **Store each value once.** Link to it by ID everywhere else.
+4. **`model.sc` is authoritative for geometry, but it is never the only record.** Any dimension needed to use a part MUST appear in text, never only in an image or CAD file.
+5. **Never edit exports by hand.** Change `model.sc` and regenerate.
+6. **AI models MUST NOT raise an entry's `status` above `draft`.** Only a person can.
+7. **Search before creating.** Check `INDEX.md` for an entry to extend or link to.
+
+## 2. Choose the entry type
+
+Use the first row that fits.
+
+| If you are adding... | Type | Location | ID prefix |
+|---|---|---|---|
+| Measured or datasheet facts about a purchased item or material | `data` | `data/<category>.csv` | `DATA` |
+| A mating standard that two or more parts must share | `interface` | `interfaces/<name>/` | `INTF` |
+| Reusable geometry | `component` | `components/<name>/` | `COMP` |
+| A single design guideline or limit | `rule` | `rules/<topic>/<name>.md` | `RULE` |
+| An explanation of how something works, or its trade-offs | `concept` | `concepts/<name>.md` | `CONC` |
+| Ordered steps for a design task | `procedure` | `procedures/<name>.md` | `PROC` |
+| A complete worked design, or a documented failure | `example` | `examples/<name>/` | `EXMP` |
+
+`concept`, `rule`, and `procedure` entries do not need CAD.
+
+**Concept or rule?** A rule says what to do and can be checked. A concept explains why, and MUST NOT contain requirements of its own. If a concept needs one, write it as a `rule` and link to it.
+
+A new part often needs several entries. For example, a servo mount could need a `data` row for the servo, an `interface` for the bolt pattern, and a `component` for the mount.
+
+## 3. Names and IDs
+
+- Files and folders: lowercase `kebab-case`, letters, digits, and hyphens only. Describe the item, not its version: `pitot-mount`, not `pitot-mount-v2-final`.
+- The folder, main Markdown file, and exports MUST share the same name.
+- IDs: `<PREFIX>-<AREA>-<NNN>`, for example `COMP-SRV-001`. Use the next free number in `INDEX.md`. Never reuse or change an ID.
+
+| Area | Covers | Area | Covers |
+|---|---|---|---|
+| `AERO` | Aerodynamics | `BAT` | Batteries and power |
+| `WING` | Wings and wing joints | `PROP` | Motors and propulsion |
+| `TAIL` | Tail surfaces | `AIR` | Pitot and air data |
+| `FUS` | Fuselage | `AVI` | Avionics and wiring |
+| `SPAR` | Spars and internal structure | `PRN` | Printing, general |
+| `CTRL` | Control surfaces and linkages | `MM` | Multimaterial printing |
+| `SRV` | Servos | `MAT` | Materials |
+| `GEAR` | Landing gear | `HDW` | Fasteners and hardware |
+
+To add an area, add it to this table in the same change.
+
+## 4. Required files
+
+### Components and interfaces
+
+```text
+components/<name>/
+├── <name>.md            # Documentation
+├── model.sc             # SolidCraft design, the master geometry
+├── model.script.json    # Command script exported from model.sc
+├── preview.png          # Dimensioned view, datum and axes shown
+├── exports/
+│   ├── <name>.step
+│   ├── <name>.stl
+│   └── <name>.3mf       # Multimaterial parts only
+└── tests.md             # Print, load, and flight test records
+```
+
+| File | Component | Interface |
+|---|---|---|
+| `<name>.md` | Required | Required |
+| `model.sc` | Required | Required if it defines 3D geometry |
+| `model.script.json` | Required | Required if `model.sc` exists |
+| `preview.png` | Required | Required |
+| `exports/<name>.step` | Required | Required if `model.sc` exists |
+| `exports/<name>.stl` | Required | Optional |
+| `exports/<name>.3mf` | Required if multimaterial | Optional |
+| `tests.md` | Required from `print-tested` up | Required from `print-tested` up |
+
+Do not add other files unless the main Markdown file links to them and says what they are for.
+
+### Other types
+
+- `rule`, `concept`, `procedure`: one Markdown file. Put images beside it, named `<name>-<description>.png`.
+- `example`: `<name>.md`, plus the CAD source and exports if geometry is included.
+- `data`: one row in the category's CSV (section 6).
+
+## 5. Required documentation
+
+### 5.1 Header
+
+Every Markdown entry MUST start with this header. Keep the field order. Use `[]` for an empty list.
+
+```yaml
+---
+id: COMP-XXX-000
+title: Short descriptive name
+type: component            # rule | concept | component | interface | procedure | example
+summary: One sentence saying what this is and when to use it.
+tags: []
+status: draft              # see section 8
+applies_when: Aircraft scale, materials, process, and other limits on use
+sources: []                # see section 7
+related: []                # IDs only
+updated: YYYY-MM-DD
+---
+```
+
+Add these fields by type:
+
+```yaml
+# component and interface
+parameters:
+  parameter_name: {default: TBD, min: TBD, max: TBD, unit: mm, description: What it controls}
+interfaces: []             # INTF IDs this entry uses
+cad: {tool: SolidCraft, version: TBD}   # version that last saved model.sc
+
+# component only
+print:
+  process: FDM
+  materials: []            # DATA IDs, one per material region
+  nozzle: {value: TBD, unit: mm}
+  layer_height: {value: TBD, unit: mm}
+  orientation: Which face sits on the bed, and why
+  supports: none           # none | required, with location
+hardware: []               # DATA IDs and quantities
+
+# rule only
+strength: should           # must | should | consider
+```
+
+Parameter names MUST match the user parameter names in `model.sc` exactly.
+
+### 5.2 Body sections
+
+Use these headings in this order. If a section does not apply, keep the heading and write `Not applicable:` with the reason.
+
+**Component**
+
+1. `## Purpose`: the problem it solves, and when not to use it.
+2. `## Geometry`: key dimensions, datum, and clearances. Embed `preview.png`.
+3. `## Interfaces`: what it connects to, and how it is located and retained.
+4. `## Loads and limits`: loads, directions, temperature, and known failure modes.
+5. `## Printing`: orientation, walls, infill, supports, and material boundaries.
+6. `## Assembly`: order, hardware, adhesive, and tool access.
+7. `## How to check`: pass or fail checks for a design that uses this part.
+8. `## Open questions`: every `TBD` and untested assumption.
+
+**Interface**
+
+1. `## Purpose`
+2. `## Mating geometry`: datum, dimensions, and tolerances for **both** sides.
+3. `## Keep-out zones`: space that other parts must leave clear.
+4. `## Loads and limits`
+5. `## Compatibility`: which parts and versions fit.
+6. `## How to check`
+7. `## Open questions`
+
+**Rule**
+
+1. `## Rule`: one or two sentences, with numbers and units.
+2. `## Why`: the physical or manufacturing reason.
+3. `## Exceptions`
+4. `## How to check`
+5. `## Open questions`
+
+**Concept**
+
+1. `## Summary`: the idea in two or three sentences.
+2. `## How it works`: the explanation, with a sketch if position or shape matters.
+3. `## Trade-offs`: what improves and what gets worse with each choice.
+4. `## Related rules`: IDs of the rules that apply this concept.
+5. `## Open questions`
+
+**Procedure**
+
+1. `## Goal`
+2. `## Inputs`
+3. `## Steps`: numbered, each linking the IDs it relies on.
+4. `## Done when`
+5. `## Open questions`
+
+**Example**
+
+1. `## Requirements`
+2. `## Entries used`: IDs, and any deviations from them.
+3. `## Design`
+4. `## Results`: what was measured, including failures.
+5. `## Lessons`
+6. `## Open questions`
+
+## 6. Data tables
+
+Each category has one CSV in `data/`, for example `servos.csv`.
+
+- Every table MUST include: `id, name, manufacturer, part_number, source, verified, updated`.
+- `verified` is `datasheet`, `measured`, or `unverified`.
+- Put units in column names: `body_length_mm`, `mass_g`, `stall_torque_nmm`.
+- Leave unknown cells blank. Never estimate one.
+- If a measurement differs from the datasheet, use the measurement and explain it in a `notes` column.
+
+## 7. Sources
+
+Give each source as one of these forms:
+
+- `datasheet: <manufacturer, document, revision or URL>`
+- `reference: <author, title, page or section>`
+- `measured: <who, date, method>`
+- `test: <path to tests.md and test number>`
+- `calculated: <method, with inputs shown in the entry>`
+- `experience: <who>` for a rule of thumb without test evidence
+
+If sources support different values, say in the body which value each one supports. An AI model's general knowledge is not a source. Mark such values `TBD` and put the suggestion under Open questions.
+
+## 8. Status
+
+| Status | Requirement |
+|---|---|
+| `draft` | Complete layout. Values may still be `TBD`. |
+| `reviewed` | A person has checked it. No `TBD` in parameters. |
+| `print-tested` | Printed and fit-checked, recorded in `tests.md`. |
+| `flight-tested` | Flown, with conditions and result in `tests.md`. |
+| `deprecated` | Do not use. The first line of the body links the replacement. |
+
+Concepts use only `draft`, `reviewed`, and `deprecated`.
+
+Rules, procedures, and examples without a `tests.md` MUST link to the test record that supports a tested status.
+
+If a change affects fit, strength, or material, a person MUST decide whether the status still holds. Until then, return it to `draft`.
+
+Each `tests.md` record MUST give: test number, date, person, parameter values, printer, material, settings, method, result, and photos if available.
+
+## 9. CAD source
+
+**SolidCraft** is the master CAD format.
+
+| File | Role |
+|---|---|
+| `model.sc` | Master. All geometry changes are made here. |
+| `model.script.json` | Readable build steps, for AI models and Git comparison. Never edit it by hand. |
+| `exports/` | Finished shapes for other CAD tools and slicers. |
+
+- Units are millimetres, grams, and degrees.
+- Every dimension that a user may change MUST be a named user parameter. Do not type unexplained numbers into features.
+- Defaults MUST match the documented defaults and produce a valid, closed solid with no timeline errors.
+- Give sketches, features, and bodies descriptive names.
+- For multimaterial parts, model each material as a separate named body in one shared coordinate system, and export 3MF.
+- Place the origin at the part's functional datum, such as a mating face or hole centre, and describe it under Geometry.
+- Until `conventions/` says otherwise: X points aft, Y points to the right wing, Z points up.
+- After every change to `model.sc`, regenerate the script and all exports in the same change.
+- The script can omit items such as appearances and some configurations. If it reports omissions that affect geometry, list them under Open questions.
+
+**Without SolidCraft access:** do not write or edit `model.sc` or its script as text. Complete the documentation, list the missing CAD files under Open questions, and keep the entry at `draft`.
+
+**Parts from Fusion or SolidWorks:** import a STEP file into SolidCraft and save it as `model.sc`. If the original feature history is lost, say so under Open questions. The native file may be kept beside it, linked from the main Markdown file.
+
+## 10. Workflow for adding an entry
+
+1. Search `INDEX.md` for overlap.
+2. Choose the type and list every entry needed.
+3. Ask the requester for missing critical facts. If they cannot be answered, use `TBD`.
+4. Create `data` first, then `interface`, then `component`, then any concepts, rules, or procedures.
+5. Copy the matching file from `templates/`, then fill in the header and all body sections.
+6. If the type needs CAD, build `model.sc`, then generate the script, exports, and preview.
+7. Add the new ID to `related` in each linked entry.
+8. Rebuild the index with `python tools/padrl.py index`. Do not edit `INDEX.md` by hand.
+9. Complete the checklist below.
+10. Report the files created, every `TBD`, and any rule you could not meet.
+
+## 11. Checklist before finishing
+
+Run `python tools/padrl.py check` and fix every error. It checks structure, not engineering, so confirm the other items by hand. Never claim a check you did not perform.
+
+- [ ] Correct type, location, name, and unique ID
+- [ ] All required files present, or missing CAD listed under Open questions
+- [ ] Header complete, body headings present and in order
+- [ ] Every value has a unit and a source, or is `TBD`
+- [ ] Every `TBD` is listed under Open questions
+- [ ] Every linked ID exists
+- [ ] Concepts contain no requirements
+
+For entries with CAD:
+
+- [ ] Parameters match between the Markdown and `model.sc`
+- [ ] `model.sc` rebuilds without errors
+- [ ] Script and exports match the current `model.sc`
+- [ ] Preview shows the datum, axes, and key dimensions
+
+For every entry:
+
+- [ ] `INDEX.md` updated
+- [ ] `status` is `draft`, unless a person approved a higher one
