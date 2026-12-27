@@ -14,6 +14,8 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 | RULE-CTRL-004 | [Place the servo so the critical load pulls the pushrod](rules/control-surfaces/servo-pulls-under-critical-load.md) | When one direction of control matters most, place the servo so moving the surface that way pulls on the pushrod. | servo, pushrod, tension, canard, control-surface | draft |
 | RULE-CTRL-005 | [Anchor the control horn through the surface](rules/control-surfaces/anchor-horn-through-surface.md) | Attach a control horn through the full thickness of the control surface instead of to one skin. | control-horn, control-surface, backing-plate, attachment, linkage | draft |
 | RULE-CTRL-006 | [Center the control horn along the surface](rules/control-surfaces/center-horn-on-surface.md) | Place the control horn near the middle of a control surface's span, especially on highly loaded surfaces such as flaps, so the surface twists less. | control-horn, control-surface, flap, aileron, twist, stiffness | draft |
+| RULE-CTRL-007 | [Keep pushrods clear through their full travel](rules/control-surfaces/pushrod-clearance.md) | Make sure a pushrod and its clevises cannot touch the airframe anywhere in their travel, by removing skin under them if needed. | pushrod, clevis, servo, binding, clearance, skin, linkage | draft |
+| RULE-CTRL-008 | [Use a ball link when the linkage is not square to the hinge](rules/control-surfaces/ball-links-for-angled-linkages.md) | Connect the pushrod with a ball link instead of a clevis at any end where the linkage is not perpendicular to the hinge axis or the servo shaft. | ball-link, clevis, pushrod, control-horn, hinge, swept-hinge, linkage | draft |
 | RULE-FUS-001 | [Keep bulkheads thin and thicken them only locally](rules/structure/thin-bulkheads-local-blocks.md) | Make bulkheads thin, and add a small block only where a screw or other point load needs material. | bulkhead, fuselage, weight, screw-block | draft |
 | RULE-GEAR-001 | [Point the main wheels straight ahead](rules/landing-gear/main-wheels-straight-ahead.md) | Mount the main landing gear so that both wheels roll straight ahead with the gear down. | landing-gear, main-wheels, toe, alignment | draft |
 | RULE-GEAR-002 | [Make parts that may be damaged or redesigned bolt on](rules/landing-gear/bolt-on-replaceable-parts.md) | Attach landing gear and similar parts with screws and a shared pattern so they can be replaced without rebuilding the airframe. | landing-gear, skid, bolt-on, replaceable, repair, modular | draft |
@@ -32,6 +34,7 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 | RULE-PROP-005 | [Keep the EDF tail pipe short](rules/propulsion/short-exhaust-duct.md) | Keep the exhaust duct behind an electric ducted fan as short as the design allows, because air rubbing on its walls costs thrust. | edf, exhaust, tail-pipe, thrust-tube, friction, thrust | draft |
 | RULE-SPAR-001 | [Run the center spar through the fuselage](rules/structure/continuous-center-spar.md) | Use one unbroken spar across the fuselage instead of two spars that stop at a center block. | spar, wing-box, center-section, carbon-tube | draft |
 | RULE-SPAR-002 | [Tie the wing box into the fuselage structure](rules/structure/tie-wing-box-to-fuselage.md) | Connect the wing attachment box directly to the fuselage's main internal members, not only to its skin. | wing-box, longeron, keel, load-path, fuselage | draft |
+| RULE-SRV-001 | [Size the servo bay for a class of servos](rules/servos/size-servo-bay-for-a-class.md) | Leave spare room around the servo so builders can fit different servos of the same size class, route the wire from either side, and glue it in if they choose. | servo, servo-bay, mounting, wiring, glue, compatibility | draft |
 | RULE-WING-001 | [Spread wing bolts fore and aft](rules/structure/wing-bolts-fore-and-aft.md) | Hold each removable wing with one bolt near the front spar and one near the rear, not side by side. | wing, bolt, removable-wing, wing-root | draft |
 
 ## Concepts
@@ -44,6 +47,7 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 
 | ID | Title | Summary | Tags | Status |
 |---|---|---|---|---|
+| COMP-AIR-001 | [Parametric pitot mount](components/pitot-mount/pitot-mount.md) | Two-piece mast that holds a 3DR pitot tube, with adjustable height, sweep, tilt, and skin curvature around a fixed barb pocket. | pitot, airspeed, air-data, 3dr, mast, standoff, parametric | draft |
 | COMP-AVI-001 | [Recessed GPS pocket with a flush blank](components/recessed-gps-pocket/recessed-gps-pocket.md) | Round pocket that sets a puck-shaped GPS into the top skin, with a matching blank that fills the pocket when no GPS is fitted. | gps, avionics, pocket, blank, fuselage, optional-equipment | draft |
 | COMP-SPAR-001 | [Multimaterial I-beam](components/multimaterial-i-beam/multimaterial-i-beam.md) | Adjustable I-beam in one material with a skin strip in a second material on each flange, for use as example spar geometry. | i-beam, spar, fillet, multimaterial, parametric | draft |
 
@@ -60,8 +64,12 @@ No entries yet.
 
 ## Examples
 
-No entries yet.
+| ID | Title | Summary | Tags | Status |
+|---|---|---|---|---|
+| EXMP-AIR-001 | [3DR pitot tube and example standoff](examples/3dr-pitot-standoff/3dr-pitot-standoff.md) | Reference geometry of the 3DR pitot tube and a two-piece standoff that holds it, for designing or checking a pitot mount. | pitot, airspeed, air-data, 3dr, standoff, reference-geometry | draft |
 
 ## Data
 
-No entries yet.
+| ID | Name | Table | Verified |
+|---|---|---|---|
+| DATA-AIR-001 | 3DR pitot tube | [air-data.csv](data/air-data.csv) | unverified |
