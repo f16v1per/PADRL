@@ -39,6 +39,10 @@ It is a reference for designing aircraft, not a collection of finished planes to
 
 **Designing with an AI model:** give the model access to this repository and have it read `AGENTS.md`, then `INDEX.md`. Ask it to cite the IDs of the entries it used, so you can check its work.
 
+## Recommended practice, not law
+
+The guidance here is a good starting point, not a set of requirements. Some designs need to do things differently because of what they are, and that is fine. If you deviate, note which entry and why, so the next person knows it was deliberate.
+
 ## How far to trust an entry
 
 Every written entry has a status:
