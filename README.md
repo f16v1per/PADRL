@@ -2,7 +2,7 @@
 
 Design rules and reference geometry for 3D printable aircraft, readable by humans and AI.
 
-> **Status: early setup.** The structure, templates, and contribution rules are in place. Content is still to come.
+> **Status: early setup.** The structure, templates, and contribution rules are in place. The first entries are being added.
 
 ## What this is
 
