@@ -6,7 +6,7 @@ summary: Place the pushrod hole directly above or below the hinge axis, perpendi
 tags: [control-horn, pushrod, hinge, linkage, control-surface]
 status: draft
 applies_when: Hinged control surfaces driven by a horn and pushrod
-sources: ["experience: PADRL maintainer", "calculated: horn geometry, inputs shown under Why"]
+sources: ["experience: PADRL maintainer", "calculated: horn geometry, inputs shown under Why and Exceptions"]
 related: []                # IDs only
 updated: 2026-12-27
 strength: should
@@ -35,13 +35,18 @@ Example, for a horn on the upper surface, a hole 15 mm above the hinge axis, a l
 These dimensions only illustrate the effect. They are not recommended sizes.
 
 ## Exceptions
-None confirmed.
+**Intentional differential travel.** A designer may offset the hole from the hinge axis on purpose so the surface travels further one way than the other, such as ailerons that travel further up than down. Note that the offset is deliberate, and give the intended up and down travel.
+
+**Angled pushrod.** If the pushrod is not parallel to the chord line, the hole may be moved so that the line from the hinge axis to the hole is at 90° to the pushrod at neutral. Equal travel depends on that 90° angle. When the pushrod is parallel to the chord line, this gives the same position as the rule.
+
+![Three side views comparing pushrod angle, hole position, and travel](control-horn-hole-position-angled-pushrod.png)
+
+*The sketch shows relative position only. Shapes and sizes are not design recommendations. Travel is calculated for a hole 15 mm from the hinge axis, a long pushrod at 0° or 20° to the chord line, and 5 mm of pushrod travel each way.*
 
 ## How to check
 1. View the surface from the side, at neutral.
 2. Draw a line through the hinge axis, perpendicular to the local chord line at the horn.
-3. **Pass:** the design places the center of the pushrod hole on that line.
+3. **Pass:** the design places the center of the pushrod hole on that line, or documents which exception applies.
 
 ## Open questions
-- Is intentional differential travel, such as on ailerons, an accepted exception?
-- What should the designer do when the pushrod is not parallel to the chord line? Equal travel depends on a 90° angle between the pushrod and the line from the hinge axis to the hole, so following this rule exactly would still give unequal travel.
+None.
