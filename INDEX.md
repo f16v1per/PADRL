@@ -16,6 +16,7 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 | RULE-CTRL-006 | [Center the control horn along the surface](rules/control-surfaces/center-horn-on-surface.md) | Place the control horn near the middle of a control surface's span, especially on highly loaded surfaces such as flaps, so the surface twists less. | control-horn, control-surface, flap, aileron, twist, stiffness | draft |
 | RULE-CTRL-007 | [Keep pushrods clear through their full travel](rules/control-surfaces/pushrod-clearance.md) | Make sure a pushrod and its clevises cannot touch the airframe anywhere in their travel, by removing skin under them if needed. | pushrod, clevis, servo, binding, clearance, skin, linkage | draft |
 | RULE-CTRL-008 | [Use a ball link when the linkage is not square to the hinge](rules/control-surfaces/ball-links-for-angled-linkages.md) | Connect the pushrod with a ball link instead of a clevis at any end where the linkage is not perpendicular to the hinge axis or the servo shaft. | ball-link, clevis, pushrod, control-horn, hinge, swept-hinge, linkage | draft |
+| RULE-CTRL-009 | [Add glue holes over hinge pockets](rules/control-surfaces/glue-holes-over-hinge-pockets.md) | Put a small hole in the skin over each glued hinge, away from the hinge line, so glue reaches the hinge without stiffening the part that bends. | hinge, tpu, ca-glue, glue-hole, control-surface, assembly | draft |
 | RULE-FUS-001 | [Keep bulkheads thin and thicken them only locally](rules/structure/thin-bulkheads-local-blocks.md) | Make bulkheads thin, and add a small block only where a screw or other point load needs material. | bulkhead, fuselage, weight, screw-block | draft |
 | RULE-GEAR-001 | [Point the main wheels straight ahead](rules/landing-gear/main-wheels-straight-ahead.md) | Mount the main landing gear so that both wheels roll straight ahead with the gear down. | landing-gear, main-wheels, toe, alignment | draft |
 | RULE-GEAR-002 | [Make parts that may be damaged or redesigned bolt on](rules/landing-gear/bolt-on-replaceable-parts.md) | Attach landing gear and similar parts with screws and a shared pattern so they can be replaced without rebuilding the airframe. | landing-gear, skid, bolt-on, replaceable, repair, modular | draft |
@@ -36,6 +37,7 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 | RULE-SPAR-002 | [Tie the wing box into the fuselage structure](rules/structure/tie-wing-box-to-fuselage.md) | Connect the wing attachment box directly to the fuselage's main internal members, not only to its skin. | wing-box, longeron, keel, load-path, fuselage | draft |
 | RULE-SRV-001 | [Size the servo bay for a class of servos](rules/servos/size-servo-bay-for-a-class.md) | Leave spare room around the servo so builders can fit different servos of the same size class, route the wire from either side, and glue it in if they choose. | servo, servo-bay, mounting, wiring, glue, compatibility | draft |
 | RULE-WING-001 | [Spread wing bolts fore and aft](rules/structure/wing-bolts-fore-and-aft.md) | Hold each removable wing with one bolt near the front spar and one near the rear, not side by side. | wing, bolt, removable-wing, wing-root | draft |
+| RULE-WING-002 | [Run a small closed channel along the leading edge](rules/structure/leading-edge-channel.md) | Add a small hollow channel just behind the leading edge, so the slicer prints a second closed wall there for very little weight. | wing, leading-edge, slicer, walls, stiffness, layer-adhesion, led, lighting | draft |
 
 ## Concepts
 
@@ -49,12 +51,15 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 |---|---|---|---|---|
 | COMP-AIR-001 | [Parametric pitot mount](components/pitot-mount/pitot-mount.md) | Two-piece mast that holds a 3DR pitot tube, with adjustable height, sweep, tilt, and skin curvature around a fixed barb pocket. | pitot, airspeed, air-data, 3dr, mast, standoff, parametric | draft |
 | COMP-AVI-001 | [Recessed GPS pocket with a flush blank](components/recessed-gps-pocket/recessed-gps-pocket.md) | Round pocket that sets a puck-shaped GPS into the top skin, with a matching blank that fills the pocket when no GPS is fitted. | gps, avionics, pocket, blank, fuselage, optional-equipment | draft |
+| COMP-CTRL-001 | [TPU sheet hinge](components/tpu-hinge/tpu-hinge.md) | Flat eight-sided TPU hinge that is glued into matching pockets in a wing and its control surface. | hinge, tpu, control-surface, aileron, ca-glue | draft |
 | COMP-SPAR-001 | [Multimaterial I-beam](components/multimaterial-i-beam/multimaterial-i-beam.md) | Adjustable I-beam in one material with a skin strip in a second material on each flange, for use as example spar geometry. | i-beam, spar, fillet, multimaterial, parametric | draft |
+| COMP-WING-001 | [Spar clamp wing lock](components/spar-clamp-wing-lock/spar-clamp-wing-lock.md) | Split clamp in the wing root that grips the spar with one M3 screw, so the wing stays on and can still be removed. | wing, wing-joint, spar, clamp, removable, split-clamp | draft |
 
 ## Interfaces
 
 | ID | Title | Summary | Tags | Status |
 |---|---|---|---|---|
+| INTF-CTRL-001 | [Indexing tongue and socket for split control surfaces](interfaces/indexing-tongue-and-socket/indexing-tongue-and-socket.md) | Small tapered tongue and socket that line up two halves of a control surface and help carry load across the glued joint. | control-surface, aileron, joint, tongue, socket, alignment, ca-glue | draft |
 | INTF-WING-001 | [Wing key and socket joint](interfaces/wing-key-and-socket/wing-key-and-socket.md) | Removable wing joint with one wing tube and two rectangular keys that slide into fuselage sockets, each held by one vertical bolt. | wing, wing-joint, key, socket, wing-tube, removable | draft |
 | INTF-WING-002 | [Telescoping wing spar joint](interfaces/telescoping-wing-spar/telescoping-wing-spar.md) | Removable outer wing joint where a smaller spar slides inside the center spar, two pins stop twist, and one screw stops the wing sliding off. | wing, wing-joint, spar, carbon-tube, removable, transport | draft |
 
