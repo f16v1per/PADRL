@@ -4,7 +4,7 @@ title: Tie the wing box into the fuselage structure
 type: rule
 summary: Connect the wing attachment box directly to the fuselage's main internal members, not only to its skin.
 tags: [wing-box, longeron, keel, load-path, fuselage]
-status: draft
+status: reviewed
 applies_when: Printed fuselages with a thin skin and separate internal members such as longerons, keels, or frames
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
 related: [INTF-WING-001, INTF-WING-002, RULE-FUS-001, RULE-GEAR-003, RULE-PRN-004, RULE-SPAR-001, RULE-WING-001]
