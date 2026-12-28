@@ -20,6 +20,7 @@ The design guidance in PADRL is **recommended practice, not law**. Some designs 
 - Deviate when the design calls for it. The designer decides.
 - When you deviate, name the entry ID and give the reason in one line, so the choice is clearly deliberate.
 - AI models: do not refuse or silently "correct" a design because it differs from an entry. Point out the difference and its likely effect, then follow the designer's decision.
+- Before building geometry by hand, check `tools/README.md` for a script that already does it (section 12).
 
 ## 1. Core rules
 
@@ -358,3 +359,24 @@ For every entry:
 - [ ] `INDEX.md` not changed
 - [ ] A `status` above `draft` matches what a person said, and a tested status has an `evidence` line
 - [ ] Pull request description shows every added or changed illustration
+
+## 12. Tools
+
+`tools/` holds scripts that carry out a design task. A tool is not an entry: it has no ID, header, or `status`, and it is not listed in `INDEX.md`.
+
+**Using a tool**
+
+- `tools/README.md` lists every tool. If one fits the task, read its `README.md` and run it, rather than repeating the work or reading its source.
+- Pass on its warnings to the designer, and say which tool and settings you used.
+- A tool's defaults are starting points, not recommended values. Entries in the library take precedence.
+- If a tool refuses a part, report its reason. Do not edit the tool to force a result.
+
+**Adding or changing a tool**
+
+- Add one only if it carries out something the library describes. Link it from that entry, but keep the entry usable without the tool.
+- Give it a folder, `tools/<name>/`, with a `README.md`, and add a row to `tools/README.md`.
+- The `README.md` MUST say when to use the tool, how to run it, how to read its output, its limits, and what it has been tried on. Say plainly if nothing made with it has been printed.
+- The script MUST list its dependencies, print a short report, exit with an error code when it fails, and never overwrite a file unless told to.
+- It MUST NOT send files or data anywhere.
+- Do not commit generated parts. Designs that belong to someone else need their permission.
+- Tools use the MIT license in `tools/LICENSE`.

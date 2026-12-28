@@ -8,7 +8,7 @@ status: draft
 applies_when: Straight, untapered FDM wing panels printed standing on end in one material with one wall, with separate tubes as spars
 sources: ["reference: Danie Conradie, A Guide To 3D Printing Model Aircraft Wings, Hackaday, 2022-08-26, https://hackaday.com/2022/08/26/a-guide-to-3d-printing-model-aircraft-wings/", "measured: Claude (AI model), 2026-12-27, from the VTOL wing STL and the 180 mm NACA 4412 STEP file supplied by the PADRL maintainer", "calculated: line spacing at slits and gaps, inputs shown under Steps", "calculated: test slices in OrcaSlicer with a 0.4 mm nozzle, 0.45 mm line, and 0.2 mm layers"]
 related: [CONC-WING-001, RULE-SPAR-001]                # IDs only
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 ## Goal
 A solid CAD model of a wing panel that a slicer turns into one continuous line per layer. CONC-WING-001 explains how the method works.
@@ -20,6 +20,8 @@ A solid CAD model of a wing panel that a slicer turns into one continuous line p
 - The slicer, and its gap closing setting.
 
 ## Steps
+**Shortcut:** the script in [`tools/vase-wing/`](../tools/vase-wing/README.md) does steps 3 to 9 on a solid wing panel. It is experimental: one wing has been printed, with an earlier version. Its [step-by-step guide](../tools/vase-wing/guide.md) covers slicing and gives the settings to use in place of steps 10 and 11. Steps 12 to 14 still apply.
+
 **Model the solid**
 
 1. Draw the airfoil and extrude it along the span as a **solid** body. Do not shell it. Keep the trailing edge thicker than `w`, or the outline cannot follow it.
