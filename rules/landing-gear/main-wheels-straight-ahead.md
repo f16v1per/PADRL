@@ -4,7 +4,7 @@ title: Point the main wheels straight ahead
 type: rule
 summary: Mount the main landing gear so that both wheels roll straight ahead with the gear down.
 tags: [landing-gear, main-wheels, toe, alignment]
-status: draft
+status: reviewed
 applies_when: Aircraft with fixed or retractable main wheels
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [RULE-GEAR-003]                # IDs only
