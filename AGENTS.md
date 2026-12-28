@@ -260,7 +260,7 @@ If sources support different values, say in the body which value each one suppor
 
 A tested status means **it has been done and it worked**, not that it works everywhere. Say why in `evidence`, one line per item. Any of these is enough:
 
-- **An aircraft:** its name and what was done, such as printed, built, or flown.
+- **An aircraft:** its name and what was done, such as printed, built, or flown. Flights by other people count. Say who flew it, or who reports it.
 - **Established practice:** something the RC, aviation, or 3D printing community has used for a long time. A specific aircraft is not needed.
 - **Geometry or physics:** the rule follows directly from it. Show the reasoning under `## Why`.
 
