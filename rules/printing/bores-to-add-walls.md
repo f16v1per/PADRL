@@ -4,7 +4,7 @@ title: Use fine bores to add walls inside clamped areas
 type: rule
 summary: Cut a grid of fine bores through a lightly filled part where it is clamped or loaded, so the slicer prints extra walls there.
 tags: [slicer, walls, infill, reinforcement, compression, control-horn, control-surface]
-status: draft
+status: reviewed
 applies_when: FDM parts printed with few walls and low infill that are squeezed or loaded in one area, such as between control horn plates
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: share of the area that is plastic, inputs shown under Why"]
 related: [RULE-CTRL-005, RULE-CTRL-006, RULE-WING-002]                # IDs only
