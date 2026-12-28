@@ -9,7 +9,7 @@ applies_when: FDM printed control surfaces that turn on a rod or pin inside a ro
 sources: ["measured: Claude (AI model), 2026-12-27, from the STL files of Stunt Double's Interceptor V2, February 2025 and January 2026 releases: Wing Servo L, Wing Inner L, Wing Outer L, Elevon Inner L, Elevon Outer L", "reference: Stunt Double, Interceptor V2 Instruction Manual, January 6th 2026, pages 5 and 15", "experience: PADRL maintainer, who built the aircraft around May 2025, for the hinges working with minimal cleanup and no sanding", "calculated: smallest gap with the rod play taken up, inputs shown under Why"]
 related: [INTF-CTRL-002, COMP-CTRL-001]                # IDs only
 updated: 2026-12-27
-used_on: ["Interceptor V2: printed and built by the maintainer, not flown by them"]
+evidence: ["Interceptor V2: printed and built by the maintainer, not flown by them"]
 strength: should
 ---
 ## Rule

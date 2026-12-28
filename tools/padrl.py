@@ -190,14 +190,11 @@ def check_entry(path, kind, header, body, known_areas, seen):
     for name, values in (header.get("parameters") or {}).items():
         if isinstance(values, dict) and "TBD" in (str(values.get("min")), str(values.get("max"))):
             error(path, f"parameter '{name}': leave out an unknown min or max")
-    used = header.get("used_on") or []
-    if not isinstance(used, list):
-        error(path, "'used_on' must be a list, such as []")
-        used = []
-    if status in ("print-tested", "flight-tested") and not used:
-        warn(path, f"status '{status}' should name the aircraft in used_on")
-    elif status == "flight-tested" and "flown" not in " ".join(map(str, used)).lower():
-        warn(path, "status 'flight-tested' should say in used_on which aircraft was flown")
+    evidence = header.get("evidence") or []
+    if not isinstance(evidence, list):
+        error(path, "'evidence' must be a list, such as []")
+    elif status in ("print-tested", "flight-tested") and not evidence:
+        error(path, f"status '{status}' needs an evidence line")
     if status not in ("draft", "deprecated"):
         for name, values in (header.get("parameters") or {}).items():
             default = values.get("default") if isinstance(values, dict) else values

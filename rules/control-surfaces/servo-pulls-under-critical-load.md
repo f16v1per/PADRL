@@ -9,6 +9,7 @@ applies_when: Surfaces driven by a single pushrod where one direction of travel 
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: buckling load of an example pushrod, inputs shown under Why"]
 related: [RULE-CTRL-001, RULE-CTRL-002, RULE-CTRL-003]                # IDs only
 updated: 2026-12-27
+evidence: ["Established practice: used on RC aircraft for decades, per the PADRL maintainer"]
 strength: should
 ---
 ## Rule

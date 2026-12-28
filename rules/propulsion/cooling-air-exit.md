@@ -9,6 +9,7 @@ applies_when: Aircraft that take in outside air to cool an ESC or other equipmen
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: inlet and exit areas, and force on a hatch, inputs shown under Why"]
 related: [RULE-PROP-002]                # IDs only
 updated: 2026-12-27
+evidence: ["Physics: air that cannot leave builds up pressure and stops flowing"]
 strength: must
 ---
 ## Rule

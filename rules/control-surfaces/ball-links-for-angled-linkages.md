@@ -9,6 +9,7 @@ applies_when: Control linkages where the horn or pushrod is not perpendicular to
 sources: ["experience: PADRL maintainer", "calculated: rotation of the horn and servo arm about their axes, inputs shown under Why", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [RULE-CTRL-001, RULE-CTRL-002, RULE-CTRL-003, RULE-CTRL-007]                # IDs only
 updated: 2026-12-27
+evidence: ["Geometry: a horn on an angled hinge moves sideways and leans, as calculated under Why"]
 strength: should
 ---
 ## Rule

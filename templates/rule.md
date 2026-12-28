@@ -9,7 +9,7 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []
 related: []                # IDs only
 updated: YYYY-MM-DD
-used_on: []                # aircraft and what was done
+evidence: []               # what a tested status rests on
 strength: should           # must | should | consider
 ---
 ## Rule

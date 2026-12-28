@@ -9,7 +9,7 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []
 related: []                # IDs only
 updated: YYYY-MM-DD
-used_on: []                # aircraft and what was done
+evidence: []               # what a tested status rests on
 parameters:
   parameter_name: {default: TBD, unit: mm, description: What it controls}
 interfaces: []             # INTF IDs this entry uses

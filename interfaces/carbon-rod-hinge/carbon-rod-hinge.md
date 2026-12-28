@@ -9,7 +9,7 @@ applies_when: FDM printed wings and control surfaces with a straight hinge axis 
 sources: ["reference: Stunt Double, Interceptor V2 Instruction Manual, January 6th 2026, pages 3, 5, 6, 15 and 19", "measured: Claude (AI model), 2026-12-27, from the STL files of Stunt Double's Interceptor V2, February 2025 release: Wing Servo L, Wing Inner L, Wing Outer L, Elevon Inner L, Elevon Outer L", "measured: Claude (AI model), 2026-12-27, from the same parts in the January 2026 release, for comparison", "experience: PADRL maintainer, who built the aircraft around May 2025, for the hinge spacing working well and the hinges working with minimal cleanup and no sanding", "calculated: rod length, clearances and distances along the rod, inputs shown under Mating geometry"]
 related: [RULE-CTRL-010, COMP-CTRL-001]                # IDs only
 updated: 2026-12-27
-used_on: ["Interceptor V2: printed and built by the maintainer, not flown by them"]
+evidence: ["Interceptor V2: printed and built by the maintainer, not flown by them"]
 parameters:
   rod_diameter: {default: 3, unit: mm, description: "Carbon rod, nominal diameter"}
   bore_clearance: {default: 0.3, unit: mm, description: "Total clearance between rod and bore, same in the wing and the surface"}

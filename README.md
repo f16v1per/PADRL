@@ -53,13 +53,13 @@ Every written entry has a status:
 |---|---|
 | `draft` | Complete layout, but unchecked. Values may be missing. |
 | `reviewed` | Checked by a person. |
-| `print-tested` | Printed, and it fits. The entry names the aircraft. |
-| `flight-tested` | Flown. The entry names the aircraft. |
+| `print-tested` | It has been printed and it works. |
+| `flight-tested` | It has been flown and it works. |
 | `deprecated` | Do not use. Links to a replacement. |
 
 A status above `draft` records something a person did. An AI model can update it on that person's behalf, when they say it happened.
 
-A tested entry worked on the aircraft it names. It may not work on yours, so ground test before you fly.
+The `evidence` line at the top of a tested entry says why: an aircraft it was used on, a long-established practice, or plain geometry or physics. None of these guarantees that it will work on your aircraft, so ground test before you fly.
 
 ## CAD files
 

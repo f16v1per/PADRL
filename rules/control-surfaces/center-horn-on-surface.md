@@ -9,6 +9,7 @@ applies_when: Hinged control surfaces driven by one control horn, especially fla
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD models of the maintainer's 80 mm EDF jet and twin-pusher canard designs", "calculated: twist of a uniform surface under an even load, method shown under Why"]
 related: [RULE-CTRL-001, RULE-CTRL-005, RULE-PRN-003]                # IDs only
 updated: 2026-12-27
+evidence: ["Established practice: used on RC aircraft for decades, per the PADRL maintainer"]
 strength: should
 ---
 ## Rule

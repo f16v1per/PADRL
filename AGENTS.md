@@ -10,7 +10,7 @@ PADRL records two things: **practices that usually work**, and **geometry that h
 
 - **What matters most** in a part is its geometry: the shape, the dimensions, and the clearances that make it fit.
 - **Do not chase limits.** The largest size, highest load, or hottest temperature a part survives depends on the aircraft, material, and printer. Record a limit only if someone found one.
-- **Say what was done.** "Printed and flown on this aircraft" is useful evidence. It does not need a formal test program.
+- **Say why it can be trusted.** "Printed and flown on this aircraft" or "common RC practice for decades" is enough. It does not need a formal test program.
 
 ## Using the library in a design
 
@@ -28,7 +28,7 @@ The design guidance in PADRL is **recommended practice, not law**. Some designs 
 3. **Store each value once.** Link to it by ID everywhere else.
 4. **`model.sc` is authoritative for geometry, but it is never the only record.** Any dimension needed to use a part MUST appear in text, never only in an image or CAD file.
 5. **Never edit exports by hand.** Change `model.sc` and regenerate.
-6. **`status` records what a person did.** An AI model may change it on a person's behalf when that person says it happened, and the entry says what was done and on which aircraft (section 8). It MUST NOT raise it from its own review, a calculation, or a CAD model.
+6. **`status` records what a person did.** An AI model may change it on a person's behalf when that person says it happened, and the entry's `evidence` line says what the status rests on (section 8). It MUST NOT raise it from its own review, a calculation, or a CAD model.
 7. **Search before creating.** Check `INDEX.md` for an entry to extend or link to.
 
 ## 2. Choose the entry type
@@ -126,7 +126,7 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []                # see section 7
 related: []                # IDs only
 updated: YYYY-MM-DD
-used_on: []                # aircraft and what was done, see section 8
+evidence: []               # what the status rests on, see section 8
 ---
 ```
 
@@ -254,18 +254,24 @@ If sources support different values, say in the body which value each one suppor
 |---|---|
 | `draft` | Complete layout. Values may still be `TBD`. |
 | `reviewed` | A person has checked it. Every parameter has a default value. |
-| `print-tested` | Printed, and it fits. `used_on` names the aircraft. |
-| `flight-tested` | Flown. `used_on` names the aircraft and says it was flown. |
+| `print-tested` | It has been printed and it works. `evidence` says on what basis. |
+| `flight-tested` | It has been flown and it works. `evidence` says on what basis. |
 | `deprecated` | Do not use. The first line of the body links the replacement. |
 
-A tested status means **it was done and it worked on the aircraft named**, not that it works everywhere. Give one line per aircraft in `used_on`:
+A tested status means **it has been done and it worked**, not that it works everywhere. Say why in `evidence`, one line per item. Any of these is enough:
+
+- **An aircraft:** its name and what was done, such as printed, built, or flown.
+- **Established practice:** something the RC, aviation, or 3D printing community has used for a long time. A specific aircraft is not needed.
+- **Geometry or physics:** the rule follows directly from it. Show the reasoning under `## Why`.
 
 ```yaml
-used_on: ["Aircraft name: printed and built", "Another aircraft: printed and flown"]
+evidence: ["Aircraft name: printed and flown"]
+evidence: ["Established practice: used on RC aircraft for decades"]
+evidence: ["Geometry: follows from the arc of the servo arm"]
 ```
 
-- For a rule, `used_on` names an aircraft that follows the rule.
-- A design that exists only in CAD does not count.
+- Components and interfaces need an aircraft or a test print, because their exact sizes and clearances matter.
+- A design that exists only in CAD does not count as an aircraft.
 - An AI model sets `reviewed` only when a person says they checked the entry.
 - `tests.md` is optional. Add it when there is more worth recording.
 
@@ -350,5 +356,5 @@ For entries with CAD:
 For every entry:
 
 - [ ] `INDEX.md` not changed
-- [ ] A `status` above `draft` matches what a person said was done, and `used_on` names the aircraft for a tested status
+- [ ] A `status` above `draft` matches what a person said, and a tested status has an `evidence` line
 - [ ] Pull request description shows every added or changed illustration

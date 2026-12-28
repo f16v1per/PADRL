@@ -9,7 +9,7 @@ applies_when: FDM printed wings that slide onto a round tube spar. The example v
 sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the clamp and fits working well, the 8 mm spar, the glued lock, the M3 hardware, and the loose nut pocket", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing Locks and Wing L 2", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings and carbon tube sizes", "calculated: clearances and grip length, inputs shown under Geometry"]
 related: [INTF-WING-001, INTF-WING-002, RULE-HDW-001, RULE-SPAR-001]                # IDs only
 updated: 2026-12-27
-used_on: ["Scimitar v3: printed and built by the maintainer, not flown by them. They report that others have flown it"]
+evidence: ["Scimitar v3: printed and built by the maintainer, not flown by them. They report that others have flown it"]
 parameters:
   spar_bore: {default: 8.0, unit: mm, description: "Clamping bore. Set to the measured spar diameter"}
   slit_width: {default: 2.0, unit: mm, description: "Slit through the jaws, how far they can close"}

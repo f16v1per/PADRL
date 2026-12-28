@@ -9,7 +9,7 @@ applies_when: FDM printed fuselages with a straight, flat seating plane and room
 sources: ["reference: Stunt Double, Interceptor V2 Instruction Manual, January 6th 2026, pages 2, 3, 6, 10, 11, 12, 17 and 18", "measured: Claude (AI model), 2026-12-27, from the STL files of Stunt Double's Interceptor V2, February 2025 release: Canopy Front, Canopy Rear, Nose, Fuselage Mid, Hatch", "measured: Claude (AI model), 2026-12-27, from the same canopy, nose and fuselage parts in the January 2026 release, for comparison", "experience: PADRL maintainer, who printed and test fitted the canopy, nose and fuselage, for the parts fitting well in PETG", "test: interfaces/sliding-canopy-rail/tests.md, test 1", "calculated: clearances, positions and travel, inputs shown under Mating geometry"]
 related: [RULE-AVI-001, RULE-PRN-001, RULE-PRN-002]                # IDs only
 updated: 2026-12-27
-used_on: ["Interceptor V2: canopy, nose, and fuselage printed and test fitted by the maintainer, not flown by them. See tests.md"]
+evidence: ["Interceptor V2: canopy, nose, and fuselage printed and test fitted by the maintainer, not flown by them. See tests.md"]
 parameters:
   rail_inner_width: {default: 66, unit: mm, description: "Between the inner faces of the two rails, across both sides"}
   rail_stem_width: {default: 71.4, unit: mm, description: "Across the outer faces of the two rail stems"}

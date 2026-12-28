@@ -9,7 +9,7 @@ applies_when: FDM printed control surfaces made in two or more pieces and glued 
 sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the purpose of the joint and the fit working well", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing Ailerons", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings", "calculated: clearances and tongue root area, inputs shown under Mating geometry and Known limits"]
 related: [RULE-PRN-002]                # IDs only
 updated: 2026-12-27
-used_on: ["Scimitar v3: printed and built by the maintainer, not flown by them. They report that others have flown it"]
+evidence: ["Scimitar v3: printed and built by the maintainer, not flown by them. They report that others have flown it"]
 parameters:
   tongue_length: {default: 12.6, unit: mm, description: "Tongue size along X, at its root"}
   tongue_width: {default: 2.8, unit: mm, description: "Widest tongue size along Z, at its root"}
