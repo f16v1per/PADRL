@@ -4,7 +4,7 @@ title: Keep bulkheads thin and thicken them only locally
 type: rule
 summary: Make bulkheads thin, and add a small block only where a screw or other point load needs material.
 tags: [bulkhead, fuselage, weight, screw-block]
-status: draft
+status: reviewed
 applies_when: Printed fuselages, hatches, and fairings with internal walls
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
 related: [RULE-PRN-001, RULE-SPAR-002]
