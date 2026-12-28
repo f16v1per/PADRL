@@ -7,8 +7,8 @@ tags: [landing-gear, skid, bolt-on, replaceable, repair, modular]
 status: draft
 applies_when: Landing gear, skids, pylons, and other parts likely to be damaged or redesigned
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: [INTF-WING-001, INTF-WING-002, RULE-GEAR-003, RULE-HDW-001, RULE-PROP-002, RULE-SRV-001]                # IDs only
-updated: 2026-12-27
+related: [COMP-BAT-001, INTF-WING-001, INTF-WING-002, RULE-GEAR-003, RULE-HDW-001, RULE-PROP-002, RULE-SRV-001]                # IDs only
+updated: 2026-12-28
 strength: should
 ---
 ## Rule

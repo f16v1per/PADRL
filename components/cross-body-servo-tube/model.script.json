@@ -1,0 +1,2905 @@
+{
+  "about": {
+    "design": "cross-body-servo-tube",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tube length across the fuselage, along Y. Cut its ends to the skin",
+        "expression": "59 mm",
+        "name": "tube_span",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Outside size along X",
+        "expression": "37 mm",
+        "name": "tube_chord",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Outside size along Z",
+        "expression": "17 mm",
+        "name": "tube_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Tube walls",
+        "expression": "1.5 mm",
+        "name": "wall_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Outside corners of the tube",
+        "expression": "1.5 mm",
+        "name": "corner_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Inside corners of the tube at the front wall, which is on the bed",
+        "expression": "1.5 mm",
+        "name": "front_corner_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "45 degree slope in the inside corners at the aft wall, which prints last",
+        "expression": "1 mm",
+        "name": "aft_corner_chamfer",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Between the outer faces of the two servo plates, where the lugs sit",
+        "expression": "42 mm",
+        "name": "plate_spacing",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Servo plates",
+        "expression": "4 mm",
+        "name": "plate_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Where the plates meet the walls, on the side facing the center",
+        "expression": "1 mm",
+        "name": "plate_fillet_inner",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Where the plates meet the walls, on the side the lugs sit on",
+        "expression": "0.8 mm",
+        "name": "plate_fillet_lug",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Opening for the servo body, along X",
+        "expression": "23.5 mm",
+        "name": "window_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Opening for the servo body, along Z",
+        "expression": "12.5 mm",
+        "name": "window_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Corners of the servo openings",
+        "expression": "1 mm",
+        "name": "window_corner_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Between the servo screws",
+        "expression": "27.6 mm",
+        "name": "screw_spacing",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Pilot holes for M2 screws",
+        "expression": "1.6 mm",
+        "name": "pilot_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Wire opening in the front wall, along Y",
+        "expression": "16 mm",
+        "name": "wire_opening_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Wire opening in the front wall, along Z",
+        "expression": "8 mm",
+        "name": "wire_opening_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Corners of the wire opening",
+        "expression": "2 mm",
+        "name": "wire_corner_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Diamond openings, tip to tip",
+        "expression": "13 mm",
+        "name": "lattice_opening",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Bars between the diamonds",
+        "expression": "2.6 mm",
+        "name": "lattice_bar",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Corners of the diamonds",
+        "expression": "2 mm",
+        "name": "lattice_corner_radius",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "From the center of the tube to the center of each diamond, worked out from the opening and bar",
+        "expression": "(lattice_opening + lattice_bar*sqrt(2))/2",
+        "name": "lattice_offset",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Servo tube"
+          ],
+          "corner": [
+            "-tube_chord/2",
+            "-tube_span/2",
+            "-tube_height/2"
+          ],
+          "height": "tube_height",
+          "id": 1,
+          "length": "tube_chord",
+          "name": "Tube outside",
+          "operation": "new_body",
+          "param_names": [
+            "d1",
+            "d2",
+            "d3"
+          ],
+          "requested_body_names": [
+            "Servo tube"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "tube_span"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F1:+x|F1:+z",
+            "F1:+x|F1:-z",
+            "F1:+z|F1:-x",
+            "F1:-x|F1:-z"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              18.5,
+              0.0,
+              8.5
+            ],
+            [
+              18.5,
+              0.0,
+              -8.5
+            ],
+            [
+              -18.5,
+              0.0,
+              8.5
+            ],
+            [
+              -18.5,
+              0.0,
+              -8.5
+            ]
+          ],
+          "id": 2,
+          "name": "Outside corners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d4"
+          ],
+          "radius": "corner_radius",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-tube_chord/2 + wall_thickness",
+            "-tube_span/2",
+            "-tube_height/2 + wall_thickness"
+          ],
+          "height": "tube_height - 2*wall_thickness",
+          "id": 3,
+          "length": "tube_chord - 2*wall_thickness",
+          "name": "Tube inside",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "tube_span"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F3:+z|F3:-x",
+            "F3:-x|F3:-z"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              -17.0,
+              0.0,
+              7.0
+            ],
+            [
+              -17.0,
+              0.0,
+              -7.0
+            ]
+          ],
+          "id": 4,
+          "name": "Inside corners, front",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d8"
+          ],
+          "radius": "front_corner_radius",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "distance": "aft_corner_chamfer",
+          "edge_names": [
+            "F3:+x|F3:+z",
+            "F3:+x|F3:-z"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              17.0,
+              0.0,
+              7.0
+            ],
+            [
+              17.0,
+              0.0,
+              -7.0
+            ]
+          ],
+          "id": 5,
+          "measure": "exact",
+          "name": "Inside corners, aft",
+          "param_names": [
+            "d9"
+          ],
+          "suppressed": false,
+          "type": "chamfer"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-(tube_chord - wall_thickness)/2",
+            "plate_spacing/2 - plate_thickness",
+            "-(tube_height - wall_thickness)/2"
+          ],
+          "height": "tube_height - wall_thickness",
+          "id": 6,
+          "length": "tube_chord - wall_thickness",
+          "name": "Servo plate, right",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d10",
+            "d11",
+            "d12"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "plate_thickness"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-(tube_chord - wall_thickness)/2",
+            "-plate_spacing/2",
+            "-(tube_height - wall_thickness)/2"
+          ],
+          "height": "tube_height - wall_thickness",
+          "id": 7,
+          "length": "tube_chord - wall_thickness",
+          "name": "Servo plate, left",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d13",
+            "d14",
+            "d15"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "plate_thickness"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F3:+z#[F1:-y,F6:-y,F7:+y]|F6:-y",
+            "F3:-z#[F1:-y,F6:-y,F7:+y]|F6:-y",
+            "F3:+x#[F1:-y,F6:-y,F7:+y]|F6:-y",
+            "F5:blend(F3:+x|F3:+z)#[F1:-y,F6:-y,F7:+y]|F6:-y",
+            "F5:blend(F3:+x|F3:-z)#[F1:-y,F6:-y,F7:+y]|F6:-y",
+            "F3:+z#[F1:-y,F6:-y,F7:+y]|F7:+y",
+            "F3:-z#[F1:-y,F6:-y,F7:+y]|F7:+y",
+            "F3:+x#[F1:-y,F6:-y,F7:+y]|F7:+y",
+            "F5:blend(F3:+x|F3:+z)#[F1:-y,F6:-y,F7:+y]|F7:+y",
+            "F5:blend(F3:+x|F3:-z)#[F1:-y,F6:-y,F7:+y]|F7:+y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                -0.7071067811865475,
+                0.0,
+                0.7071067811865475
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.707106781186548,
+                0.0,
+                0.707106781186547
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.707106781186548,
+                0.0,
+                -0.707106781186547
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                -0.7071067811865475,
+                0.0,
+                -0.7071067811865475
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.0,
+              18.4,
+              7.0
+            ],
+            [
+              0.0,
+              18.4,
+              -7.0
+            ],
+            [
+              17.0,
+              18.4,
+              0.0
+            ],
+            [
+              16.375,
+              18.4,
+              6.375
+            ],
+            [
+              16.375,
+              18.4,
+              -6.375
+            ],
+            [
+              0.0,
+              -18.4,
+              7.0
+            ],
+            [
+              0.0,
+              -18.4,
+              -7.0
+            ],
+            [
+              17.0,
+              -18.4,
+              0.0
+            ],
+            [
+              16.375,
+              -18.4,
+              6.375
+            ],
+            [
+              16.375,
+              -18.4,
+              -6.375
+            ]
+          ],
+          "id": 8,
+          "name": "Plate roots, inner side",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d16"
+          ],
+          "radius": "plate_fillet_inner",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F3:+z#[F1:+y,F6:+y]|F6:+y",
+            "F3:-z#[F1:+y,F6:+y]|F6:+y",
+            "F3:+x#[F1:+y,F6:+y]|F6:+y",
+            "F5:blend(F3:+x|F3:+z)#[F1:+y,F6:+y]|F6:+y",
+            "F5:blend(F3:+x|F3:-z)#[F1:+y,F6:+y]|F6:+y",
+            "F3:+z#[F1:-y,F6:-y,F7:-y]|F7:-y",
+            "F3:-z#[F1:-y,F6:-y,F7:-y]|F7:-y",
+            "F3:+x#[F1:-y,F6:-y,F7:-y]|F7:-y",
+            "F5:blend(F3:+x|F3:+z)#[F1:-y,F6:-y,F7:-y]|F7:-y",
+            "F5:blend(F3:+x|F3:-z)#[F1:-y,F6:-y,F7:-y]|F7:-y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                -1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.707106781186548,
+                0.0,
+                -0.707106781186547
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                -0.7071067811865475,
+                0.0,
+                -0.7071067811865475
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                -0.7071067811865475,
+                0.0,
+                0.7071067811865475
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.707106781186548,
+                0.0,
+                0.707106781186547
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.0,
+              21.0,
+              7.0
+            ],
+            [
+              0.0,
+              21.0,
+              -7.0
+            ],
+            [
+              17.0,
+              21.0,
+              0.0
+            ],
+            [
+              16.375,
+              21.0,
+              6.375
+            ],
+            [
+              16.375,
+              21.0,
+              -6.375
+            ],
+            [
+              0.0,
+              -21.0,
+              7.0
+            ],
+            [
+              0.0,
+              -21.0,
+              -7.0
+            ],
+            [
+              17.0,
+              -21.0,
+              0.0
+            ],
+            [
+              16.375,
+              -21.0,
+              6.375
+            ],
+            [
+              16.375,
+              -21.0,
+              -6.375
+            ]
+          ],
+          "id": 9,
+          "name": "Plate roots, lug side",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d17"
+          ],
+          "radius": "plate_fillet_lug",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 10,
+          "name": "Window outline",
+          "param_names": [
+            "d18"
+          ],
+          "plane": {
+            "base": {
+              "name": "XZ",
+              "type": "origin"
+            },
+            "distance": "-tube_span/2",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "id": "k1",
+                "l": 0,
+                "type": "horizontal"
+              },
+              {
+                "id": "k2",
+                "l": 2,
+                "type": "horizontal"
+              },
+              {
+                "id": "k3",
+                "l": 1,
+                "type": "vertical"
+              },
+              {
+                "id": "k4",
+                "l": 3,
+                "type": "vertical"
+              }
+            ],
+            "counters": {
+              "k": 4,
+              "l": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-window_length/2",
+                  "y": "-window_height/2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -11.75,
+                  -6.25
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p2",
+                "pos": [
+                  11.75,
+                  -6.25
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "window_length/2",
+                  "y": "window_height/2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  11.75,
+                  6.25
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p4",
+                "pos": [
+                  -11.75,
+                  6.25
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "tube_span"
+          },
+          "id": 11,
+          "name": "Servo windows",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d19"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 10,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F11:side:l1#[F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:+z#[F1:+y,F6:+y]|F6:+y)]|F11:side:l2#[F6:+y,F6:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F6:-y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:+z#[F1:+y,F6:+y]|F6:+y),F9:blend(F3:-z#[F1:+y,F6:+y]|F6:+y)]",
+            "F11:side:l2#[F6:+y,F6:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F6:-y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:+z#[F1:+y,F6:+y]|F6:+y),F9:blend(F3:-z#[F1:+y,F6:+y]|F6:+y)]|F11:side:l3#[F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:-z#[F1:+y,F6:+y]|F6:+y)]",
+            "F11:side:l1#[F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:+z#[F1:+y,F6:+y]|F6:+y)]|F11:side:l4#[F6:+y,F6:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F6:-y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:+z#[F1:+y,F6:+y]|F6:+y),F9:blend(F3:-z#[F1:+y,F6:+y]|F6:+y)]",
+            "F11:side:l3#[F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:-z#[F1:+y,F6:+y]|F6:+y)]|F11:side:l4#[F6:+y,F6:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F6:-y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F6:-y),F9:blend(F3:+z#[F1:+y,F6:+y]|F6:+y),F9:blend(F3:-z#[F1:+y,F6:+y]|F6:+y)]",
+            "F11:side:l1#[F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:+z#[F1:-y,F6:-y,F7:-y]|F7:-y)]|F11:side:l2#[F7:+y,F7:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F7:+y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:+z#[F1:-y,F6:-y,F7:-y]|F7:-y),F9:blend(F3:-z#[F1:-y,F6:-y,F7:-y]|F7:-y)]",
+            "F11:side:l2#[F7:+y,F7:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F7:+y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:+z#[F1:-y,F6:-y,F7:-y]|F7:-y),F9:blend(F3:-z#[F1:-y,F6:-y,F7:-y]|F7:-y)]|F11:side:l3#[F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:-z#[F1:-y,F6:-y,F7:-y]|F7:-y)]",
+            "F11:side:l1#[F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:+z#[F1:-y,F6:-y,F7:-y]|F7:-y)]|F11:side:l4#[F7:+y,F7:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F7:+y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:+z#[F1:-y,F6:-y,F7:-y]|F7:-y),F9:blend(F3:-z#[F1:-y,F6:-y,F7:-y]|F7:-y)]",
+            "F11:side:l3#[F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:-z#[F1:-y,F6:-y,F7:-y]|F7:-y)]|F11:side:l4#[F7:+y,F7:-y,F8:blend(F3:+z#[F1:-y,F6:-y,F7:+y]|F7:+y),F8:blend(F3:-z#[F1:-y,F6:-y,F7:+y]|F7:+y),F9:blend(F3:+z#[F1:-y,F6:-y,F7:-y]|F7:-y),F9:blend(F3:-z#[F1:-y,F6:-y,F7:-y]|F7:-y)]"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              11.75,
+              19.7,
+              6.25
+            ],
+            [
+              11.75,
+              19.7,
+              -6.25
+            ],
+            [
+              -11.75,
+              19.7,
+              6.25
+            ],
+            [
+              -11.75,
+              19.7,
+              -6.25
+            ],
+            [
+              11.75,
+              -19.7,
+              6.25
+            ],
+            [
+              11.75,
+              -19.7,
+              -6.25
+            ],
+            [
+              -11.75,
+              -19.7,
+              6.25
+            ],
+            [
+              -11.75,
+              -19.7,
+              -6.25
+            ]
+          ],
+          "id": 12,
+          "name": "Window corners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d20"
+          ],
+          "radius": "window_corner_radius",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "screw_spacing/2",
+            "-plate_spacing/2",
+            0.0
+          ],
+          "height": "plate_spacing",
+          "id": 13,
+          "name": "Pilot holes, aft",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d21",
+            "d22"
+          ],
+          "radius": "(pilot_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            "-screw_spacing/2",
+            "-plate_spacing/2",
+            0.0
+          ],
+          "height": "plate_spacing",
+          "id": 14,
+          "name": "Pilot holes, front",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d23",
+            "d24"
+          ],
+          "radius": "(pilot_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 15,
+          "name": "Wire opening outline",
+          "param_names": [
+            "d25"
+          ],
+          "plane": {
+            "base": {
+              "name": "YZ",
+              "type": "origin"
+            },
+            "distance": "-tube_chord/2 - 1 mm",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "id": "k1",
+                "l": 0,
+                "type": "horizontal"
+              },
+              {
+                "id": "k2",
+                "l": 2,
+                "type": "horizontal"
+              },
+              {
+                "id": "k3",
+                "l": 1,
+                "type": "vertical"
+              },
+              {
+                "id": "k4",
+                "l": 3,
+                "type": "vertical"
+              }
+            ],
+            "counters": {
+              "k": 4,
+              "l": 4,
+              "p": 4
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-wire_opening_width/2",
+                  "y": "-wire_opening_height/2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -8.0,
+                  -4.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p2",
+                "pos": [
+                  8.0,
+                  -4.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "wire_opening_width/2",
+                  "y": "wire_opening_height/2"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  8.0,
+                  4.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "p4",
+                "pos": [
+                  -8.0,
+                  4.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "wall_thickness + 2 mm"
+          },
+          "id": 16,
+          "name": "Wire opening",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d26"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 15,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F16:side:l2|F16:side:l3",
+            "F16:side:l1|F16:side:l2",
+            "F16:side:l3|F16:side:l4",
+            "F16:side:l1|F16:side:l4"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.500000000000004,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              -17.75,
+              8.0,
+              4.0
+            ],
+            [
+              -17.75,
+              8.0,
+              -4.0
+            ],
+            [
+              -17.75,
+              -8.0,
+              4.0
+            ],
+            [
+              -17.75,
+              -8.0,
+              -4.0
+            ]
+          ],
+          "id": 17,
+          "name": "Wire opening corners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d27"
+          ],
+          "radius": "wire_corner_radius",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 18,
+          "name": "Lattice outline",
+          "param_names": [
+            "d28"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "-tube_height/2 - 1 mm",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [],
+            "counters": {
+              "l": 16,
+              "p": 16
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l7",
+                "type": "line"
+              },
+              {
+                "a": 8,
+                "b": 5,
+                "construction": false,
+                "id": "l8",
+                "type": "line"
+              },
+              {
+                "a": 9,
+                "b": 10,
+                "construction": false,
+                "id": "l9",
+                "type": "line"
+              },
+              {
+                "a": 10,
+                "b": 11,
+                "construction": false,
+                "id": "l10",
+                "type": "line"
+              },
+              {
+                "a": 11,
+                "b": 12,
+                "construction": false,
+                "id": "l11",
+                "type": "line"
+              },
+              {
+                "a": 12,
+                "b": 9,
+                "construction": false,
+                "id": "l12",
+                "type": "line"
+              },
+              {
+                "a": 13,
+                "b": 14,
+                "construction": false,
+                "id": "l13",
+                "type": "line"
+              },
+              {
+                "a": 14,
+                "b": 15,
+                "construction": false,
+                "id": "l14",
+                "type": "line"
+              },
+              {
+                "a": 15,
+                "b": 16,
+                "construction": false,
+                "id": "l15",
+                "type": "line"
+              },
+              {
+                "a": 16,
+                "b": 13,
+                "construction": false,
+                "id": "l16",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-lattice_offset - lattice_opening/2",
+                  "y": "lattice_offset*0"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -14.838477631085023,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-lattice_offset",
+                  "y": "-lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -8.338477631085023,
+                  -6.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-lattice_offset + lattice_opening/2",
+                  "y": "lattice_offset*0"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -1.8384776310850235,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-lattice_offset",
+                  "y": "lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  -8.338477631085023,
+                  6.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset - lattice_opening/2",
+                  "y": "lattice_offset*0"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  1.8384776310850235,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset",
+                  "y": "-lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  8.338477631085023,
+                  -6.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset + lattice_opening/2",
+                  "y": "lattice_offset*0"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  14.838477631085023,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset",
+                  "y": "lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  8.338477631085023,
+                  6.5
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-lattice_opening/2",
+                  "y": "-lattice_offset"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  -6.5,
+                  -8.338477631085023
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset*0",
+                  "y": "-lattice_offset - lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p10",
+                "pos": [
+                  0.0,
+                  -14.838477631085023
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_opening/2",
+                  "y": "-lattice_offset"
+                },
+                "fixed": true,
+                "id": "p11",
+                "pos": [
+                  6.5,
+                  -8.338477631085023
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset*0",
+                  "y": "-lattice_offset + lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p12",
+                "pos": [
+                  0.0,
+                  -1.8384776310850235
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-lattice_opening/2",
+                  "y": "lattice_offset"
+                },
+                "fixed": true,
+                "id": "p13",
+                "pos": [
+                  -6.5,
+                  8.338477631085023
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset*0",
+                  "y": "lattice_offset - lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p14",
+                "pos": [
+                  0.0,
+                  1.8384776310850235
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_opening/2",
+                  "y": "lattice_offset"
+                },
+                "fixed": true,
+                "id": "p15",
+                "pos": [
+                  6.5,
+                  8.338477631085023
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "lattice_offset*0",
+                  "y": "lattice_offset + lattice_opening/2"
+                },
+                "fixed": true,
+                "id": "p16",
+                "pos": [
+                  0.0,
+                  14.838477631085023
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "tube_height + 2 mm"
+          },
+          "id": 19,
+          "name": "Lattice openings",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d29"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 18,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "edge_names": [
+            "F19:side:l1#[F1:+z,F3:+z]|F19:side:l4#[F1:+z,F3:+z]",
+            "F19:side:l1#[F1:+z,F3:+z]|F19:side:l2#[F1:+z,F3:+z]",
+            "F19:side:l2#[F1:+z,F3:+z]|F19:side:l3#[F1:+z,F3:+z]",
+            "F19:side:l3#[F1:+z,F3:+z]|F19:side:l4#[F1:+z,F3:+z]",
+            "F19:side:l1#[F1:-z,F3:-z]|F19:side:l4#[F1:-z,F3:-z]",
+            "F19:side:l1#[F1:-z,F3:-z]|F19:side:l2#[F1:-z,F3:-z]",
+            "F19:side:l2#[F1:-z,F3:-z]|F19:side:l3#[F1:-z,F3:-z]",
+            "F19:side:l3#[F1:-z,F3:-z]|F19:side:l4#[F1:-z,F3:-z]",
+            "F19:side:l5#[F1:+z,F3:+z]|F19:side:l8#[F1:+z,F3:+z]",
+            "F19:side:l5#[F1:+z,F3:+z]|F19:side:l6#[F1:+z,F3:+z]",
+            "F19:side:l6#[F1:+z,F3:+z]|F19:side:l7#[F1:+z,F3:+z]",
+            "F19:side:l7#[F1:+z,F3:+z]|F19:side:l8#[F1:+z,F3:+z]",
+            "F19:side:l5#[F1:-z,F3:-z]|F19:side:l8#[F1:-z,F3:-z]",
+            "F19:side:l5#[F1:-z,F3:-z]|F19:side:l6#[F1:-z,F3:-z]",
+            "F19:side:l6#[F1:-z,F3:-z]|F19:side:l7#[F1:-z,F3:-z]",
+            "F19:side:l7#[F1:-z,F3:-z]|F19:side:l8#[F1:-z,F3:-z]",
+            "F19:side:l12#[F1:+z,F3:+z]|F19:side:l9#[F1:+z,F3:+z]",
+            "F19:side:l10#[F1:+z,F3:+z]|F19:side:l9#[F1:+z,F3:+z]",
+            "F19:side:l10#[F1:+z,F3:+z]|F19:side:l11#[F1:+z,F3:+z]",
+            "F19:side:l11#[F1:+z,F3:+z]|F19:side:l12#[F1:+z,F3:+z]",
+            "F19:side:l12#[F1:-z,F3:-z]|F19:side:l9#[F1:-z,F3:-z]",
+            "F19:side:l10#[F1:-z,F3:-z]|F19:side:l9#[F1:-z,F3:-z]",
+            "F19:side:l10#[F1:-z,F3:-z]|F19:side:l11#[F1:-z,F3:-z]",
+            "F19:side:l11#[F1:-z,F3:-z]|F19:side:l12#[F1:-z,F3:-z]",
+            "F19:side:l13#[F1:+z,F3:+z]|F19:side:l16#[F1:+z,F3:+z]",
+            "F19:side:l13#[F1:+z,F3:+z]|F19:side:l14#[F1:+z,F3:+z]",
+            "F19:side:l14#[F1:+z,F3:+z]|F19:side:l15#[F1:+z,F3:+z]",
+            "F19:side:l15#[F1:+z,F3:+z]|F19:side:l16#[F1:+z,F3:+z]",
+            "F19:side:l13#[F1:-z,F3:-z]|F19:side:l16#[F1:-z,F3:-z]",
+            "F19:side:l13#[F1:-z,F3:-z]|F19:side:l14#[F1:-z,F3:-z]",
+            "F19:side:l14#[F1:-z,F3:-z]|F19:side:l15#[F1:-z,F3:-z]",
+            "F19:side:l15#[F1:-z,F3:-z]|F19:side:l16#[F1:-z,F3:-z]"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                18.5,
+                29.5,
+                8.5
+              ],
+              "min": [
+                -18.5,
+                -29.5,
+                -8.5
+              ]
+            }
+          ],
+          "edges": [
+            [
+              -14.83848,
+              0.0,
+              7.75
+            ],
+            [
+              -8.33848,
+              -6.5,
+              7.75
+            ],
+            [
+              -1.83848,
+              0.0,
+              7.75
+            ],
+            [
+              -8.33848,
+              6.5,
+              7.75
+            ],
+            [
+              -14.83848,
+              0.0,
+              -7.75
+            ],
+            [
+              -8.33848,
+              -6.5,
+              -7.75
+            ],
+            [
+              -1.83848,
+              0.0,
+              -7.75
+            ],
+            [
+              -8.33848,
+              6.5,
+              -7.75
+            ],
+            [
+              1.83848,
+              0.0,
+              7.75
+            ],
+            [
+              8.33848,
+              -6.5,
+              7.75
+            ],
+            [
+              14.83848,
+              0.0,
+              7.75
+            ],
+            [
+              8.33848,
+              6.5,
+              7.75
+            ],
+            [
+              1.83848,
+              0.0,
+              -7.75
+            ],
+            [
+              8.33848,
+              -6.5,
+              -7.75
+            ],
+            [
+              14.83848,
+              0.0,
+              -7.75
+            ],
+            [
+              8.33848,
+              6.5,
+              -7.75
+            ],
+            [
+              -6.5,
+              -8.33848,
+              7.75
+            ],
+            [
+              0.0,
+              -14.83848,
+              7.75
+            ],
+            [
+              6.5,
+              -8.33848,
+              7.75
+            ],
+            [
+              0.0,
+              -1.83848,
+              7.75
+            ],
+            [
+              -6.5,
+              -8.33848,
+              -7.75
+            ],
+            [
+              0.0,
+              -14.83848,
+              -7.75
+            ],
+            [
+              6.5,
+              -8.33848,
+              -7.75
+            ],
+            [
+              0.0,
+              -1.83848,
+              -7.75
+            ],
+            [
+              -6.5,
+              8.33848,
+              7.75
+            ],
+            [
+              0.0,
+              1.83848,
+              7.75
+            ],
+            [
+              6.5,
+              8.33848,
+              7.75
+            ],
+            [
+              0.0,
+              14.83848,
+              7.75
+            ],
+            [
+              -6.5,
+              8.33848,
+              -7.75
+            ],
+            [
+              0.0,
+              1.83848,
+              -7.75
+            ],
+            [
+              6.5,
+              8.33848,
+              -7.75
+            ],
+            [
+              0.0,
+              14.83848,
+              -7.75
+            ]
+          ],
+          "id": 20,
+          "name": "Lattice corners",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d30"
+          ],
+          "radius": "lattice_corner_radius",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    }
+  ]
+}

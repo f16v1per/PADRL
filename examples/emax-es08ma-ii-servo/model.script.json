@@ -1,0 +1,297 @@
+{
+  "about": {
+    "design": "emax-es08ma-ii-servo",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "DRAWING: body, along X",
+        "expression": "23 mm",
+        "name": "body_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "DRAWING: body, along Y",
+        "expression": "11.5 mm",
+        "name": "body_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "DRAWING: bottom of the body to the top of the gear housing",
+        "expression": "24 mm",
+        "name": "body_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "DRAWING: bottom of the body to the top of the case beside the gear housing",
+        "expression": "19.65 mm",
+        "name": "lower_case_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "DRAWING: bottom of the body to the underside of the lugs",
+        "expression": "15 mm",
+        "name": "lug_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "DRAWING: between the lug holes",
+        "expression": "27.6 mm",
+        "name": "screw_spacing",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "SCALED from the drawing: shaft axis to the near end of the body",
+        "expression": "5.5 mm",
+        "name": "shaft_to_end",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "SCALED from the drawing: overall, across both lugs",
+        "expression": "31.5 mm",
+        "name": "lug_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "SCALED from the drawing",
+        "expression": "1.7 mm",
+        "name": "lug_thickness",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "SCALED from the drawing",
+        "expression": "2 mm",
+        "name": "lug_hole_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "SCALED from the drawing: gear housing, along X",
+        "expression": "14.5 mm",
+        "name": "housing_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "SCALED from the drawing",
+        "expression": "4 mm",
+        "name": "shaft_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "SCALED from the drawing: bottom of the body to the end of the shaft",
+        "expression": "27.5 mm",
+        "name": "shaft_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Servo"
+          ],
+          "corner": [
+            "-shaft_to_end",
+            "-body_width/2",
+            "-lug_height"
+          ],
+          "height": "lower_case_height",
+          "id": 1,
+          "length": "body_length",
+          "name": "Case",
+          "operation": "new_body",
+          "param_names": [
+            "d1",
+            "d2",
+            "d3"
+          ],
+          "requested_body_names": [
+            "Servo"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "body_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-shaft_to_end",
+            "-body_width/2",
+            "lower_case_height - lug_height"
+          ],
+          "height": "body_height - lower_case_height",
+          "id": 2,
+          "length": "housing_length",
+          "name": "Gear housing",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d4",
+            "d5",
+            "d6"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "body_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "body_length/2 - shaft_to_end - lug_length/2",
+            "-body_width/2",
+            0.0
+          ],
+          "height": "lug_thickness",
+          "id": 3,
+          "length": "lug_length",
+          "name": "Lugs",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d7",
+            "d8",
+            "d9"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "body_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            0.0,
+            0.0,
+            "body_height - lug_height"
+          ],
+          "height": "shaft_height - body_height",
+          "id": 4,
+          "name": "Output shaft",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d10",
+            "d11"
+          ],
+          "radius": "(shaft_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "body_length/2 - shaft_to_end - screw_spacing/2",
+            0.0,
+            0.0
+          ],
+          "height": "lug_thickness",
+          "id": 5,
+          "name": "Lug hole, shaft end",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d12",
+            "d13"
+          ],
+          "radius": "(lug_hole_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "body_length/2 - shaft_to_end + screw_spacing/2",
+            0.0,
+            0.0
+          ],
+          "height": "lug_thickness",
+          "id": 6,
+          "name": "Lug hole, far end",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d14",
+            "d15"
+          ],
+          "radius": "(lug_hole_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    }
+  ]
+}
