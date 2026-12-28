@@ -9,6 +9,7 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []
 related: []                # IDs only
 updated: YYYY-MM-DD
+used_on: []                # aircraft and what was done
 ---
 ## Goal
 What this procedure produces.
@@ -23,4 +24,4 @@ What must be known before starting.
 How to tell the task is complete.
 
 ## Open questions
-- Every `TBD` and untested assumption, or "None".
+- Every `TBD`, and questions whose answer would change the geometry or the advice, or "None".

@@ -4,6 +4,14 @@ Rules for adding or changing entries in the **Printable Aircraft Design Referenc
 
 In this file, **MUST** is mandatory and **SHOULD** is expected unless the entry says why not. These words govern how entries are written, not how aircraft are designed.
 
+## What the library promises
+
+PADRL records two things: **practices that usually work**, and **geometry that has worked or was designed to work**. It does not guarantee that either will work in every aircraft, and it does not try to prove the limits of a part.
+
+- **What matters most** in a part is its geometry: the shape, the dimensions, and the clearances that make it fit.
+- **Do not chase limits.** The largest size, highest load, or hottest temperature a part survives depends on the aircraft, material, and printer. Record a limit only if someone found one.
+- **Say what was done.** "Printed and flown on this aircraft" is useful evidence. It does not need a formal test program.
+
 ## Using the library in a design
 
 The design guidance in PADRL is **recommended practice, not law**. Some designs need to deviate because of what they are, and that is fine.
@@ -15,12 +23,12 @@ The design guidance in PADRL is **recommended practice, not law**. Some designs 
 
 ## 1. Core rules
 
-1. **Never invent a value.** Every dimension, load, or limit MUST have a source (section 7). If a value is unknown, write `TBD` and list it under Open questions. The one exception is an unspecified clearance or tolerance: use the default in `conventions/` and say that you did.
+1. **Never invent a value.** Every dimension, load, or limit MUST have a source (section 7). If a value someone needs to build the part is unknown, such as a dimension or clearance, write `TBD` and list it under Open questions. Leave out other unknowns, such as an untested load limit. The one exception is an unspecified clearance or tolerance: use the default in `conventions/` and say that you did.
 2. **One concept per entry.** If the title needs "and", split it.
 3. **Store each value once.** Link to it by ID everywhere else.
 4. **`model.sc` is authoritative for geometry, but it is never the only record.** Any dimension needed to use a part MUST appear in text, never only in an image or CAD file.
 5. **Never edit exports by hand.** Change `model.sc` and regenerate.
-6. **AI models MUST NOT raise an entry's `status` above `draft`.** Only a person can.
+6. **`status` records what a person did.** An AI model may change it on a person's behalf when that person says it happened, and the entry says what was done and on which aircraft (section 8). It MUST NOT raise it from its own review, a calculation, or a CAD model.
 7. **Search before creating.** Check `INDEX.md` for an entry to extend or link to.
 
 ## 2. Choose the entry type
@@ -90,7 +98,7 @@ components/<name>/
 | `exports/<name>.step` | Required | Required if `model.sc` exists |
 | `exports/<name>.stl` | Required | Optional |
 | `exports/<name>.3mf` | Required if multimaterial | Optional |
-| `tests.md` | Required from `print-tested` up | Required from `print-tested` up |
+| `tests.md` | Optional | Optional |
 
 Do not add other files unless the main Markdown file links to them and says what they are for.
 
@@ -118,6 +126,7 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []                # see section 7
 related: []                # IDs only
 updated: YYYY-MM-DD
+used_on: []                # aircraft and what was done, see section 8
 ---
 ```
 
@@ -126,7 +135,7 @@ Add these fields by type:
 ```yaml
 # component and interface
 parameters:
-  parameter_name: {default: TBD, min: TBD, max: TBD, unit: mm, description: What it controls}
+  parameter_name: {default: TBD, unit: mm, description: What it controls}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: TBD}   # version that last saved model.sc
 
@@ -152,7 +161,7 @@ strength: should           # must | should | consider
 | `should` | Good default for most designs. Deviate when the design calls for it. |
 | `consider` | Worth thinking about. Often depends on the design. |
 
-Parameter names MUST match the user parameter names in `model.sc` exactly.
+Parameter names MUST match the user parameter names in `model.sc` exactly. Add `min` or `max` to a parameter only when there is a known limit, such as one set by the CAD model or a range that was tried. Leave them out otherwise, and never write `TBD` for them.
 
 ### 5.2 Body sections
 
@@ -163,20 +172,20 @@ Use these headings in this order. If a section does not apply, keep the heading 
 **Component**
 
 1. `## Purpose`: the problem it solves, and when not to use it.
-2. `## Geometry`: key dimensions, datum, and clearances. Embed `preview.png`.
+2. `## Geometry`: key dimensions, datum, and clearances. Embed `preview.png`. For every fit, give both sizes, the total clearance, and its source.
 3. `## Interfaces`: what it connects to, and how it is located and retained.
-4. `## Loads and limits`: loads, directions, temperature, and known failure modes.
+4. `## Known limits`: how the part is loaded, what has been tried, what failed, and what to watch for. Do not list untested limits.
 5. `## Printing`: orientation, walls, infill, supports, and material boundaries.
 6. `## Assembly`: order, hardware, adhesive, and tool access.
 7. `## How to check`: pass or fail checks for a design that uses this part.
-8. `## Open questions`: every `TBD` and untested assumption.
+8. `## Open questions`: every `TBD`, and questions whose answer would change the geometry or the advice.
 
 **Interface**
 
 1. `## Purpose`
-2. `## Mating geometry`: datum, dimensions, and tolerances for **both** sides.
+2. `## Mating geometry`: datum, dimensions, and tolerances for **both** sides, with the source of each clearance. This is the most important section.
 3. `## Keep-out zones`: space that other parts must leave clear.
-4. `## Loads and limits`
+4. `## Known limits`: as for a component.
 5. `## Compatibility`: which parts and versions fit.
 6. `## How to check`
 7. `## Open questions`
@@ -245,19 +254,26 @@ If sources support different values, say in the body which value each one suppor
 |---|---|
 | `draft` | Complete layout. Values may still be `TBD`. |
 | `reviewed` | A person has checked it. Every parameter has a default value. |
-| `print-tested` | Printed and fit-checked, recorded in `tests.md`. |
-| `flight-tested` | Flown, with conditions and result in `tests.md`. |
+| `print-tested` | Printed, and it fits. `used_on` names the aircraft. |
+| `flight-tested` | Flown. `used_on` names the aircraft and says it was flown. |
 | `deprecated` | Do not use. The first line of the body links the replacement. |
 
-A parameter's `min` and `max` may stay `TBD` at any status, listed under Open questions. A test proves only the values recorded in `tests.md`, not the whole range.
+A tested status means **it was done and it worked on the aircraft named**, not that it works everywhere. Give one line per aircraft in `used_on`:
+
+```yaml
+used_on: ["Aircraft name: printed and built", "Another aircraft: printed and flown"]
+```
+
+- For a rule, `used_on` names an aircraft that follows the rule.
+- A design that exists only in CAD does not count.
+- An AI model sets `reviewed` only when a person says they checked the entry.
+- `tests.md` is optional. Add it when there is more worth recording.
 
 Concepts use only `draft`, `reviewed`, and `deprecated`.
 
-Rules, procedures, and examples without a `tests.md` MUST link to the test record that supports a tested status.
-
 If a change affects fit, strength, or material, a person MUST decide whether the status still holds. Until then, return it to `draft`.
 
-Each `tests.md` record MUST give: test number, date, person, parameter values, printer, material, settings, method, result, and photos if available.
+If you add a `tests.md` record, give what is known of: test number, date, person, parameter values, printer, material, settings, method, result, and photos if available.
 
 ## 9. CAD source
 
@@ -318,7 +334,7 @@ Run `python tools/padrl.py check` and fix every error. GitHub also runs it on ev
 - [ ] Correct type, location, name, and unique ID
 - [ ] All required files present, or missing CAD listed under Open questions
 - [ ] Header complete, body headings present and in order
-- [ ] Every value has a unit and a source, or is `TBD`
+- [ ] Every value has a unit and a source. Any missing value needed to build the part is `TBD`
 - [ ] Every `TBD` is listed under Open questions
 - [ ] Every linked ID exists
 - [ ] Left and right are the pilot's, and drawings state the view direction where the side matters
@@ -334,5 +350,5 @@ For entries with CAD:
 For every entry:
 
 - [ ] `INDEX.md` not changed
-- [ ] `status` is `draft`, unless a person approved a higher one
+- [ ] A `status` above `draft` matches what a person said was done, and `used_on` names the aircraft for a tested status
 - [ ] Pull request description shows every added or changed illustration

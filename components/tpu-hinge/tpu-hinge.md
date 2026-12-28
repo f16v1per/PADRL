@@ -4,20 +4,21 @@ title: TPU sheet hinge
 type: component
 summary: Flat eight-sided TPU hinge that is glued into matching pockets in a wing and its control surface.
 tags: [hinge, tpu, control-surface, aileron, ca-glue]
-status: draft
+status: print-tested
 applies_when: FDM printed wings and control surfaces thick enough for a 1.2 mm pocket on the hinge line. The example values come from a small flying wing.
 sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the TPU material, the CA glue, the gluing order, and the fits working well", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Hinges TPU, Wing L 2, and Wing Ailerons", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings", "calculated: clearances, inputs shown under Geometry"]
 related: [RULE-CTRL-009, INTF-CTRL-002, RULE-CTRL-010]                # IDs only
 updated: 2026-12-27
+used_on: ["Scimitar v3: printed and built by the maintainer, not flown by them. They report that others have flown it"]
 parameters:
-  hinge_chord: {default: 16, min: TBD, max: TBD, unit: mm, description: "Hinge size across the hinge line, along X"}
-  hinge_span: {default: 19, min: TBD, max: TBD, unit: mm, description: "Hinge size along the hinge line, along Y"}
-  hinge_thickness: {default: 0.8, min: TBD, max: TBD, unit: mm, description: "Hinge sheet thickness"}
-  hinge_corner: {default: 6.5, min: TBD, max: TBD, unit: mm, description: "45 degree corner cut on the hinge"}
-  pocket_depth: {default: 8.8, min: TBD, max: TBD, unit: mm, description: "Pocket depth from the hinge line, each side"}
-  pocket_span: {default: 20.6, min: TBD, max: TBD, unit: mm, description: "Pocket size along the hinge line"}
-  pocket_thickness: {default: 1.2, min: TBD, max: TBD, unit: mm, description: "Pocket height"}
-  pocket_corner: {default: 6.7, min: TBD, max: TBD, unit: mm, description: "45 degree corner cut on the pocket"}
+  hinge_chord: {default: 16, unit: mm, description: "Hinge size across the hinge line, along X"}
+  hinge_span: {default: 19, unit: mm, description: "Hinge size along the hinge line, along Y"}
+  hinge_thickness: {default: 0.8, unit: mm, description: "Hinge sheet thickness"}
+  hinge_corner: {default: 6.5, unit: mm, description: "45 degree corner cut on the hinge"}
+  pocket_depth: {default: 8.8, unit: mm, description: "Pocket depth from the hinge line, each side"}
+  pocket_span: {default: 20.6, unit: mm, description: "Pocket size along the hinge line"}
+  pocket_thickness: {default: 1.2, unit: mm, description: "Pocket height"}
+  pocket_corner: {default: 6.7, unit: mm, description: "45 degree corner cut on the pocket"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 print:
@@ -64,10 +65,8 @@ These differ from the 0.2 mm default in [`conventions/`](../../conventions/READM
 - **Control surface:** the other half sits in a matching pocket in the leading edge.
 - **Hinge line:** both edges are sloped on the top and bottom, so the surface can move both ways without hitting the wing.
 
-## Loads and limits
+## Known limits
 The hinge carries the air load on the surface, and pull from the pushrod. Likely failures are the glue letting go, the TPU tearing at the hinge line, and stiffening if glue reaches the part that bends.
-
-Allowable load, travel, number of bending cycles, and temperature limit: `TBD`.
 
 ## Printing
 Print flat on the bed, without supports. The Scimitar prints nine at once, joined by thin strips that are cut away afterwards.
@@ -91,6 +90,4 @@ Print flat on the bed, without supports. The Scimitar prints nine at once, joine
 ## Open questions
 - How many hinges does a surface need? The Scimitar uses three on an aileron about 225 mm long.
 - `TBD`: gap between the wing and the control surface.
-- `TBD`: minimum and maximum for every parameter.
 - `TBD`: TPU grade and nozzle size.
-- `TBD`: allowable load, travel, number of bending cycles, and temperature limit.

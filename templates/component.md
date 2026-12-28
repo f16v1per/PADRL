@@ -9,8 +9,9 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []
 related: []                # IDs only
 updated: YYYY-MM-DD
+used_on: []                # aircraft and what was done
 parameters:
-  parameter_name: {default: TBD, min: TBD, max: TBD, unit: mm, description: What it controls}
+  parameter_name: {default: TBD, unit: mm, description: What it controls}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: TBD}   # version that last saved model.sc
 print:
@@ -26,15 +27,15 @@ hardware: []               # DATA IDs and quantities
 The problem it solves, and when not to use it.
 
 ## Geometry
-Key dimensions, datum, and clearances.
+Key dimensions, datum, and clearances. For every fit, give both sizes, the total clearance, and its source.
 
 ![Dimensioned view](preview.png)
 
 ## Interfaces
 What it connects to, and how it is located and retained.
 
-## Loads and limits
-Loads, directions, temperature, and known failure modes.
+## Known limits
+How it is loaded, what has been tried, what failed, and what to watch for.
 
 ## Printing
 Orientation, walls, infill, supports, and material boundaries.
@@ -46,4 +47,4 @@ Order, hardware, adhesive, and tool access.
 A pass or fail check.
 
 ## Open questions
-- Every `TBD` and untested assumption, or "None".
+- Every `TBD`, and questions whose answer would change the geometry or the advice, or "None".

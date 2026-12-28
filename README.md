@@ -41,6 +41,8 @@ It is a reference for designing aircraft, not a collection of finished planes to
 
 ## Recommended practice, not law
 
+PADRL collects practices that usually work, and geometry that has worked or was designed to work. It does not guarantee that they will work in every case, and it does not try to find the limits of every part. Check that an entry suits your own aircraft, materials, and printer.
+
 The guidance here is a good starting point, not a set of requirements. Some designs need to do things differently because of what they are, and that is fine. If you deviate, note which entry and why, so the next person knows it was deliberate.
 
 ## How far to trust an entry
@@ -51,13 +53,13 @@ Every written entry has a status:
 |---|---|
 | `draft` | Complete layout, but unchecked. Values may be missing. |
 | `reviewed` | Checked by a person. |
-| `print-tested` | Printed and fit-checked, with records. |
-| `flight-tested` | Flown, with conditions and results recorded. |
+| `print-tested` | Printed, and it fits. The entry names the aircraft. |
+| `flight-tested` | Flown. The entry names the aircraft. |
 | `deprecated` | Do not use. Links to a replacement. |
 
-AI models can only create drafts. A person must approve anything higher.
+A status above `draft` records something a person did. An AI model can update it on that person's behalf, when they say it happened.
 
-Even a flight-tested entry was tested only under its recorded conditions. Check that it suits your aircraft, materials, and printer, and ground test before you fly.
+A tested entry worked on the aircraft it names. It may not work on yours, so ground test before you fly.
 
 ## CAD files
 

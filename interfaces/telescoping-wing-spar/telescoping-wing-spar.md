@@ -10,19 +10,19 @@ sources: ["experience: PADRL maintainer, for removable outer wings with their ow
 related: [COMP-WING-001, INTF-WING-001, RULE-GEAR-002, RULE-HDW-001, RULE-SPAR-001, RULE-SPAR-002]                # IDs only
 updated: 2026-12-27
 parameters:
-  center_spar_od: {default: 14, min: TBD, max: TBD, unit: mm, description: "Center spar outside diameter"}
-  center_spar_id: {default: 12, min: TBD, max: TBD, unit: mm, description: "Center spar inside diameter"}
-  outer_spar_od: {default: 12, min: TBD, max: TBD, unit: mm, description: "Outer spar outside diameter"}
-  spar_overlap: {default: 120, min: TBD, max: TBD, unit: mm, description: "Length of outer spar inside the center spar"}
-  pin_diameter: {default: 4, min: TBD, max: TBD, unit: mm, description: "Anti-twist pin diameter"}
-  pin_clearance: {default: 0.25, min: TBD, max: TBD, unit: mm, description: "Total clearance of the pins in the sliding holes"}
-  pin_engagement: {default: 11, min: TBD, max: TBD, unit: mm, description: "Pin length past the break"}
-  front_pin_x: {default: -56, min: TBD, max: TBD, unit: mm, description: "Front pin, from the spar axis"}
-  rear_pin_x: {default: 59, min: TBD, max: TBD, unit: mm, description: "Rear pin, from the spar axis"}
-  tongue_width: {default: 14, min: TBD, max: TBD, unit: mm, description: "Lock tongue size along X"}
-  tongue_height: {default: 9, min: TBD, max: TBD, unit: mm, description: "Lock tongue size along Z"}
-  tongue_length: {default: 15, min: TBD, max: TBD, unit: mm, description: "Lock tongue projection past the break"}
-  tongue_clearance: {default: 0.6, min: TBD, max: TBD, unit: mm, description: "Total clearance between tongue and socket"}
+  center_spar_od: {default: 14, unit: mm, description: "Center spar outside diameter"}
+  center_spar_id: {default: 12, unit: mm, description: "Center spar inside diameter"}
+  outer_spar_od: {default: 12, unit: mm, description: "Outer spar outside diameter"}
+  spar_overlap: {default: 120, unit: mm, description: "Length of outer spar inside the center spar"}
+  pin_diameter: {default: 4, unit: mm, description: "Anti-twist pin diameter"}
+  pin_clearance: {default: 0.25, unit: mm, description: "Total clearance of the pins in the sliding holes"}
+  pin_engagement: {default: 11, unit: mm, description: "Pin length past the break"}
+  front_pin_x: {default: -56, unit: mm, description: "Front pin, from the spar axis"}
+  rear_pin_x: {default: 59, unit: mm, description: "Rear pin, from the spar axis"}
+  tongue_width: {default: 14, unit: mm, description: "Lock tongue size along X"}
+  tongue_height: {default: 9, unit: mm, description: "Lock tongue size along Z"}
+  tongue_length: {default: 15, unit: mm, description: "Lock tongue projection past the break"}
+  tongue_clearance: {default: 0.6, unit: mm, description: "Total clearance between tongue and socket"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: TBD}   # version that last saved model.sc
 ---
@@ -69,14 +69,12 @@ The maintainer asked for outer wings that come off easily for transport, each wi
 - At least 120 mm of free space outboard to slide the wing off.
 - In the example, the aileron lead crosses the joint through a Ø9 mm hole 36 mm aft of the spar axis, and is unplugged by hand.
 
-## Loads and limits
+## Known limits
 Nothing here has been printed, load tested, or flown.
 
 An AI model's hand calculation gave a center spar stress of about 210 MPa in a one-wheel landing and 150 MPa at 4 g. **It has not been checked**, and it does not cover the glue joints, pins, or printed fittings.
 
 The screw is not meant to carry bending or twist. If the pins or their holes wear, the wing can twist.
-
-Allowable load and temperature limit: `TBD`.
 
 ## Compatibility
 Both sides must use the same tube sizes, pin positions, and tongue. One design uses this joint so far, with its lock screw still turned the other way. No other part has been checked against it.
@@ -95,7 +93,5 @@ Both sides must use the same tube sizes, pin positions, and tongue. One design u
 ## Open questions
 - **What clearance do the real tubes have?** The nominal value is 0 mm. Is sanding or taping the outer spar to fit acceptable, or should the sizes change?
 - `TBD`: the SolidCraft version and these CAD files, which could not be made because SolidCraft was not available: `model.sc`, `model.script.json`, and `exports/telescoping-wing-spar.step`.
-- `TBD`: minimum and maximum for every parameter, including the shortest safe overlap.
-- `TBD`: allowable load and temperature limit.
 - Where should the lock screw go on the twin-pusher canard, so that it is clear of the motor pod?
 - The maintainer has not yet accepted this joint in the example design.

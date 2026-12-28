@@ -9,6 +9,7 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []
 related: []                # IDs only
 updated: YYYY-MM-DD
+used_on: []                # aircraft and what was done
 strength: should           # must | should | consider
 ---
 ## Rule
@@ -24,4 +25,4 @@ When this does not apply.
 A pass or fail check.
 
 ## Open questions
-- Every `TBD` and untested assumption, or "None".
+- Every `TBD`, and questions whose answer would change the geometry or the advice, or "None".

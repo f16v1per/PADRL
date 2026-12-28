@@ -9,27 +9,28 @@ applies_when: FDM printed fuselages with a straight, flat seating plane and room
 sources: ["reference: Stunt Double, Interceptor V2 Instruction Manual, January 6th 2026, pages 2, 3, 6, 10, 11, 12, 17 and 18", "measured: Claude (AI model), 2026-12-27, from the STL files of Stunt Double's Interceptor V2, February 2025 release: Canopy Front, Canopy Rear, Nose, Fuselage Mid, Hatch", "measured: Claude (AI model), 2026-12-27, from the same canopy, nose and fuselage parts in the January 2026 release, for comparison", "experience: PADRL maintainer, who printed and test fitted the canopy, nose and fuselage, for the parts fitting well in PETG", "test: interfaces/sliding-canopy-rail/tests.md, test 1", "calculated: clearances, positions and travel, inputs shown under Mating geometry"]
 related: [RULE-AVI-001, RULE-PRN-001, RULE-PRN-002]                # IDs only
 updated: 2026-12-27
+used_on: ["Interceptor V2: canopy, nose, and fuselage printed and test fitted by the maintainer, not flown by them. See tests.md"]
 parameters:
-  rail_inner_width: {default: 66, min: TBD, max: TBD, unit: mm, description: "Between the inner faces of the two rails, across both sides"}
-  rail_stem_width: {default: 71.4, min: TBD, max: TBD, unit: mm, description: "Across the outer faces of the two rail stems"}
-  rail_lip_width: {default: 76.8, min: TBD, max: TBD, unit: mm, description: "Across the outer edges of the two rail lips"}
-  rail_undercut: {default: 2.7, min: TBD, max: TBD, unit: mm, description: "Seating plane up to the underside of the rail lip"}
-  rail_height: {default: 5.4, min: TBD, max: TBD, unit: mm, description: "Seating plane up to the top of the rail"}
-  side_clearance: {default: 0.16, min: TBD, max: TBD, unit: mm, description: "Total clearance across the canopy, at the stems and at the lips"}
-  lift_clearance: {default: 0.08, min: TBD, max: TBD, unit: mm, description: "Total clearance between the canopy hook and the rail lip above it, along Z"}
-  top_clearance: {default: 0.08, min: TBD, max: TBD, unit: mm, description: "Gap above the rail when the canopy is seated"}
-  rail_length: {default: 122, min: TBD, max: TBD, unit: mm, description: "Front end of the rail to the datum"}
-  slot_end_gap: {default: 3, min: TBD, max: TBD, unit: mm, description: "Front end of the rail to the closed end of the slot"}
-  stop_angle: {default: 35, min: TBD, max: TBD, unit: deg, description: "Slope of the end stop to the seating plane"}
-  magnet_position: {default: 175, min: TBD, max: TBD, unit: mm, description: "Datum forward to the magnet centers"}
-  magnet_spacing: {default: 40, min: TBD, max: TBD, unit: mm, description: "Between the left and right magnet centers"}
-  magnet_pocket_diameter: {default: 6.4, min: TBD, max: TBD, unit: mm, description: "Pocket for a 6 mm magnet"}
-  magnet_pocket_depth: {default: 3.2, min: TBD, max: TBD, unit: mm, description: "Pocket for a 3 mm thick magnet"}
-  sample_width: {default: 100, min: TBD, max: TBD, unit: mm, description: "Width of the modeled sample"}
-  sample_front: {default: 190, min: TBD, max: TBD, unit: mm, description: "Modeled length ahead of the datum"}
-  sample_aft: {default: 30, min: TBD, max: TBD, unit: mm, description: "Modeled fuselage behind the datum"}
-  sample_height: {default: 14, min: TBD, max: TBD, unit: mm, description: "Modeled canopy height"}
-  sample_base: {default: 12, min: TBD, max: TBD, unit: mm, description: "Modeled fuselage depth below the seating plane"}
+  rail_inner_width: {default: 66, unit: mm, description: "Between the inner faces of the two rails, across both sides"}
+  rail_stem_width: {default: 71.4, unit: mm, description: "Across the outer faces of the two rail stems"}
+  rail_lip_width: {default: 76.8, unit: mm, description: "Across the outer edges of the two rail lips"}
+  rail_undercut: {default: 2.7, unit: mm, description: "Seating plane up to the underside of the rail lip"}
+  rail_height: {default: 5.4, unit: mm, description: "Seating plane up to the top of the rail"}
+  side_clearance: {default: 0.16, unit: mm, description: "Total clearance across the canopy, at the stems and at the lips"}
+  lift_clearance: {default: 0.08, unit: mm, description: "Total clearance between the canopy hook and the rail lip above it, along Z"}
+  top_clearance: {default: 0.08, unit: mm, description: "Gap above the rail when the canopy is seated"}
+  rail_length: {default: 122, unit: mm, description: "Front end of the rail to the datum"}
+  slot_end_gap: {default: 3, unit: mm, description: "Front end of the rail to the closed end of the slot"}
+  stop_angle: {default: 35, unit: deg, description: "Slope of the end stop to the seating plane"}
+  magnet_position: {default: 175, unit: mm, description: "Datum forward to the magnet centers"}
+  magnet_spacing: {default: 40, unit: mm, description: "Between the left and right magnet centers"}
+  magnet_pocket_diameter: {default: 6.4, unit: mm, description: "Pocket for a 6 mm magnet"}
+  magnet_pocket_depth: {default: 3.2, unit: mm, description: "Pocket for a 3 mm thick magnet"}
+  sample_width: {default: 100, unit: mm, description: "Width of the modeled sample"}
+  sample_front: {default: 190, unit: mm, description: "Modeled length ahead of the datum"}
+  sample_aft: {default: 30, unit: mm, description: "Modeled fuselage behind the datum"}
+  sample_height: {default: 14, unit: mm, description: "Modeled canopy height"}
+  sample_base: {default: 12, unit: mm, description: "Modeled fuselage depth below the seating plane"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 ---
@@ -94,7 +95,7 @@ On the Interceptor V2, both the canopy and the rails are split into two printed 
 - **Rails and slot:** keep wires, straps, glue, and support remains out of them.
 - **Between the rails:** equipment that stands above the seating plane must clear the inside of the canopy along the whole slide, not only when it is seated.
 
-## Loads and limits
+## Known limits
 | Movement | What stops it |
 |---|---|
 | Up | The rail lips, and the magnets at the front if fitted |
@@ -106,8 +107,6 @@ On the Interceptor V2, both the canopy and the rails are split into two printed 
 - **End stop:** because it slopes, pushing the canopy aft also pushes it up against the rail lips.
 - **Without magnets:** only friction stops the canopy sliding forward. Friction can drop as the rails wear, and it depends on the printer and material. Holding the canopy this way has not been tested in flight.
 - **Likely failures:** a lip or hook cracking at its sharp inner corner, a magnet pulling out of its glue, and the slot binding if a joint is glued out of line.
-
-Allowable lift, magnet holding force, and temperature limit: `TBD`.
 
 ## Compatibility
 - **Releases:** the rail, slot, and end stop are the same size in the February 2025 and January 2026 releases of the Interceptor V2.
@@ -133,5 +132,3 @@ Allowable lift, magnet holding force, and temperature limit: `TBD`.
 - Do the magnets fit their pockets and hold the canopy? The maintainer has not installed them.
 - Do these clearances work in other materials and on other printers, or is the 0.2 mm default safer? No other value has been compared.
 - Would a small fillet at the inner corners of the lip and hook help prevent cracks, as in RULE-PRN-001?
-- `TBD`: minimum and maximum for every parameter.
-- `TBD`: allowable lift, magnet holding force, and temperature limit.
