@@ -4,7 +4,7 @@ title: Mount the ESC near the motor when its phase wires are short
 type: rule
 summary: Put the speed controller next to the motor when the motor and ESC have short phase wires and the battery wires are long.
 tags: [esc, motor, wiring, phase-wires, cooling, pod]
-status: draft
+status: reviewed
 applies_when: Electric aircraft whose motor and ESC phase wires are short and whose battery wires are long
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
 related: [RULE-GEAR-002, RULE-PROP-003]                # IDs only
