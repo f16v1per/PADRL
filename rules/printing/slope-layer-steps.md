@@ -4,7 +4,7 @@ title: Slope the corner where a wide layer steps to a narrow one
 type: rule
 summary: Add a chamfer or fillet where the printed shape jumps from a wide layer to a narrow one, to strengthen the bond between layers.
 tags: [layer-adhesion, z-strength, chamfer, fillet, print-orientation, control-horn, wing-box]
-status: draft
+status: print-tested
 applies_when: Loaded FDM parts where the cross-section changes abruptly from one layer to the next, in any filament that is weaker between layers
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: joint size at the step, and software strength estimates for the control horns, inputs shown under Why"]
 related: [RULE-CTRL-005, RULE-PRN-001, RULE-SPAR-002]                # IDs only
