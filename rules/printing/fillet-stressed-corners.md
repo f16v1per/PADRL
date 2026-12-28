@@ -4,7 +4,7 @@ title: Fillet stressed internal corners
 type: rule
 summary: Round internal corners on loaded printed parts with a 1 mm to 3 mm fillet to help prevent cracks.
 tags: [fillet, stress-concentration, crack, corner]
-status: draft
+status: reviewed
 applies_when: Loaded printed parts with internal corners, such as cradles, bulkhead edges, blocks, and brackets. Not for the corners between the web and flanges of an I-beam, which have their own guidance
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
 related: [RULE-FUS-001, RULE-MM-001, RULE-PRN-004, COMP-AIR-001, INTF-FUS-001]
