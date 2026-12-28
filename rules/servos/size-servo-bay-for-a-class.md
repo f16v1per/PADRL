@@ -4,7 +4,7 @@ title: Size the servo bay for a class of servos
 type: rule
 summary: Leave spare room around the servo so builders can fit different servos of the same size class, route the wire from either side, and glue it in if they choose.
 tags: [servo, servo-bay, mounting, wiring, glue, compatibility]
-status: draft
+status: print-tested
 applies_when: Printed servo bays in designs that other people will build, or where the exact servo may change
 sources: ["experience: PADRL maintainer"]
 related: [RULE-AVI-002, RULE-CTRL-002, RULE-CTRL-007, RULE-GEAR-002]                # IDs only
