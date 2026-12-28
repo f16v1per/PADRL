@@ -4,7 +4,7 @@ title: Give cooling air an exit larger than its inlet
 type: rule
 summary: Cool the ESC with its own air inlet, and give that air an exit larger than the inlet so pressure cannot build up inside the aircraft.
 tags: [esc, cooling, naca-duct, inlet, exit, pressure, hatch]
-status: draft
+status: flight-tested
 applies_when: Aircraft that take in outside air to cool an ESC or other equipment inside a closed bay
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: inlet and exit areas, and force on a hatch, inputs shown under Why"]
 related: [RULE-PROP-002]                # IDs only
