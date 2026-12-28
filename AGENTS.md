@@ -366,7 +366,7 @@ For every entry:
 
 **Using a tool**
 
-- `tools/README.md` lists every tool. If one fits the task, read its `README.md` and run it, rather than repeating the work or reading its source.
+- `tools/README.md` lists every tool. If one fits the task, read its instructions and run it, rather than repeating the work or reading its source.
 - Pass on its warnings to the designer, and say which tool and settings you used.
 - A tool's defaults are starting points, not recommended values. Entries in the library take precedence.
 - If a tool refuses a part, report its reason. Do not edit the tool to force a result.
@@ -374,9 +374,9 @@ For every entry:
 **Adding or changing a tool**
 
 - Add one only if it carries out something the library describes. Link it from that entry, but keep the entry usable without the tool.
-- Give it a folder, `tools/<name>/`, with a `README.md`, and add a row to `tools/README.md`.
+- Give it a folder, `tools/<name>/`, with a `README.md`, and add a row to `tools/README.md`. A larger tool can have its own repository instead. Then add only the row, with a link, and do not keep a copy of its files here.
 - The `README.md` MUST say when to use the tool, how to run it, how to read its output, its limits, and what it has been tried on. Say plainly if nothing made with it has been printed.
 - The script MUST list its dependencies, print a short report, exit with an error code when it fails, and never overwrite a file unless told to.
 - It MUST NOT send files or data anywhere.
 - Do not commit generated parts. Designs that belong to someone else need their permission.
-- Tools use the MIT license in `tools/LICENSE`.
+- Tools in `tools/` use the MIT license in `tools/LICENSE`. A tool in its own repository states its own license.

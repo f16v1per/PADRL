@@ -20,7 +20,7 @@ A solid CAD model of a wing panel that a slicer turns into one continuous line p
 - The slicer, and its gap closing setting.
 
 ## Steps
-**Shortcut:** the script in [`tools/vase-wing/`](../tools/vase-wing/README.md) does steps 3 to 9 on a solid wing panel. It is experimental: one wing has been printed, with an earlier version. Its [step-by-step guide](../tools/vase-wing/guide.md) covers slicing and gives the settings to use in place of steps 10 and 11. Steps 12 to 14 still apply.
+**Shortcut:** [Vase Wing](https://github.com/f16v1per/vase-wing), a separate tool, does steps 3 to 9 on a solid wing panel. It is experimental: one wing has been printed, with an earlier version. Its [step-by-step guide](https://github.com/f16v1per/vase-wing/blob/main/docs/converter-guide.md) covers slicing and gives the settings to use in place of steps 10 and 11. Steps 12 to 14 still apply.
 
 **Model the solid**
 

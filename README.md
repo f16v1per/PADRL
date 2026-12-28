@@ -31,13 +31,13 @@ It is a reference for designing aircraft, not a collection of finished planes to
 | `procedures/` | Step-by-step design tasks |
 | `examples/` | Complete worked designs, including failures |
 | `templates/` | Blank forms for new entries |
-| [`tools/`](tools/README.md) | Scripts that do a design task, such as converting a wing for vase mode, and the script that checks entries |
+| [`tools/`](tools/README.md) | List of tools that do a design task, such as converting a wing for vase mode, and the script that checks entries |
 
 ## How to use it
 
 **Designing a part yourself:** start with `INDEX.md`, which lists every entry by ID, title, and tags. Open the entry you need and follow its related links.
 
-**Designing with an AI model:** give the model access to this repository and have it read `AGENTS.md`, then `INDEX.md`. Ask it to cite the IDs of the entries it used, so you can check its work. `tools/README.md` lists scripts it can run instead of doing the work by hand.
+**Designing with an AI model:** give the model access to this repository and have it read `AGENTS.md`, then `INDEX.md`. Ask it to cite the IDs of the entries it used, so you can check its work. `tools/README.md` lists tools it can run instead of doing the work by hand.
 
 ## Recommended practice, not law
 
