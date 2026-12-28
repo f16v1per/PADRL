@@ -26,9 +26,10 @@ This is a right-handed axis system, seen by a pilot sitting in the aircraft and 
 **Left and right always mean the pilot's left and right,** sitting in the aircraft and facing forward. They never mean the viewer's side or the side of the page. This applies to text, drawings, part names, file names, and CAD features. On an aircraft with no pilot on board, imagine one.
 
 - The right wing is on the pilot's right. It has positive Y, and the left wing has negative Y.
-- **Draw cross-sections looking forward,** from behind the aircraft, so the pilot's right is also on the right of the page. In a view from the front, the sides swap: the aircraft's right wing appears on the left of the page.
+- **Draw cross-sections looking forward if the two sides differ,** from behind the aircraft, so the pilot's right is also on the right of the page. In a view from the front, the sides swap: the aircraft's right wing appears on the left of the page.
 - **In a view from below, the sides also swap** if forward is at the top of the page.
 - State the view direction on any drawing where the side matters.
+- **Symmetrical drawings need neither.** If both sides are the same, leave out left and right labels and the view direction. Call matching parts by one name, such as "Spar" on both sides.
 - For directions on the page, use a labeled arrow, such as "Forward" or "Aft", or name the part. Do not write "forward is left".
 
 ## Datums
