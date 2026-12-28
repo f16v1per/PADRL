@@ -4,7 +4,7 @@ title: Sliding canopy rails
 type: interface
 summary: Removable canopy that slides aft onto two undercut rails on the fuselage, stops against a sloped face, and is held by a tight fit, with optional magnets at the front.
 tags: [canopy, hatch, fuselage, rail, slide, undercut, magnet, access, removable]
-status: draft
+status: print-tested
 applies_when: FDM printed fuselages with a straight, flat seating plane and room to slide the canopy forward. The example values come from a 1 m flying wing with a fuselage about 100 mm wide.
 sources: ["reference: Stunt Double, Interceptor V2 Instruction Manual, January 6th 2026, pages 2, 3, 6, 10, 11, 12, 17 and 18", "measured: Claude (AI model), 2026-12-27, from the STL files of Stunt Double's Interceptor V2, February 2025 release: Canopy Front, Canopy Rear, Nose, Fuselage Mid, Hatch", "measured: Claude (AI model), 2026-12-27, from the same canopy, nose and fuselage parts in the January 2026 release, for comparison", "experience: PADRL maintainer, who printed and test fitted the canopy, nose and fuselage, for the parts fitting well in PETG", "test: interfaces/sliding-canopy-rail/tests.md, test 1", "calculated: clearances, positions and travel, inputs shown under Mating geometry"]
 related: [RULE-AVI-001, RULE-PRN-001, RULE-PRN-002]                # IDs only
