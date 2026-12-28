@@ -45,6 +45,7 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 | ID | Title | Summary | Tags | Status |
 |---|---|---|---|---|
 | CONC-PROP-001 | [Comparing EDF duct areas](concepts/edf-duct-areas.md) | How to compare the intake, duct, and nozzle areas of an EDF aircraft with the open area of its fan. | edf, duct, intake, nozzle, fan-area | draft |
+| CONC-WING-001 | [Vase-mode wings](concepts/vase-mode-wings.md) | How a wing's skin, ribs, and spar tubes can be printed as one unbroken line per layer, and what that gains and costs. | wing, vase-mode, spiral, single-wall, lw-pla, rib, slit, slicer, weight | draft |
 
 ## Components
 
@@ -68,7 +69,9 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 
 ## Procedures
 
-No entries yet.
+| ID | Title | Summary | Tags | Status |
+|---|---|---|---|---|
+| PROC-WING-001 | [Design a vase-mode wing panel](procedures/design-vase-mode-wing.md) | Steps to model a straight wing panel whose skin, ribs, and spar tubes print as one unbroken line per layer. | wing, vase-mode, spiral, single-wall, lw-pla, rib, slit, slicer, gap-closing | draft |
 
 ## Examples
 
