@@ -242,10 +242,12 @@ If sources support different values, say in the body which value each one suppor
 | Status | Requirement |
 |---|---|
 | `draft` | Complete layout. Values may still be `TBD`. |
-| `reviewed` | A person has checked it. No `TBD` in parameters. |
+| `reviewed` | A person has checked it. Every parameter has a default value. |
 | `print-tested` | Printed and fit-checked, recorded in `tests.md`. |
 | `flight-tested` | Flown, with conditions and result in `tests.md`. |
 | `deprecated` | Do not use. The first line of the body links the replacement. |
+
+A parameter's `min` and `max` may stay `TBD` at any status, listed under Open questions. A test proves only the values recorded in `tests.md`, not the whole range.
 
 Concepts use only `draft`, `reviewed`, and `deprecated`.
 

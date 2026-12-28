@@ -190,8 +190,11 @@ def check_entry(path, kind, header, body, known_areas, seen):
     before = body.split("## Open questions", 1)[0]
     if "TBD" in str(header) + before and "TBD" not in questions:
         error(path, "contains TBD, but Open questions does not list it as TBD")
-    if status not in ("draft", "deprecated") and "TBD" in str(header.get("parameters", "")):
-        error(path, f"status '{status}' does not allow TBD parameters")
+    if status not in ("draft", "deprecated"):
+        for name, values in (header.get("parameters") or {}).items():
+            default = values.get("default") if isinstance(values, dict) else values
+            if default is None or "TBD" in str(default):
+                error(path, f"status '{status}' needs a default for parameter '{name}'")
 
     if kind in ("component", "interface", "example"):
         check_files(path, kind, header, questions)

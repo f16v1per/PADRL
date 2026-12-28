@@ -1,8 +1,10 @@
-# Checks every entry when a pull request is opened or updated.
+# Checks every entry when a pull request is opened or updated, and after every change to main.
 name: Check entries
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
