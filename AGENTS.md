@@ -62,6 +62,8 @@ A new part often needs several entries. For example, a servo mount could need a 
 
 To add an area, add it to this table in the same change.
 
+**Left and right** MUST mean the pilot's left and right, facing forward, in text, drawings, names, and CAD. Never use them for the viewer's side or the side of the page. See `conventions/`.
+
 ## 4. Required files
 
 ### Components and interfaces
@@ -273,7 +275,7 @@ Each `tests.md` record MUST give: test number, date, person, parameter values, p
 - Give sketches, features, and bodies descriptive names.
 - For multimaterial parts, model each material as a separate named body in one shared coordinate system, and export 3MF.
 - Place the origin at the part's functional datum, such as a mating face or hole centre, and describe it under Geometry.
-- Until `conventions/` says otherwise: X points aft, Y points to the right wing, Z points up.
+- X points aft, Y points to the right wing, and Z points up, as defined in `conventions/`.
 - After every change to `model.sc`, regenerate the script and all exports in the same change.
 - The script can omit items such as appearances and some configurations. If it reports omissions that affect geometry, list them under Open questions.
 
@@ -319,6 +321,7 @@ Run `python tools/padrl.py check` and fix every error. GitHub also runs it on ev
 - [ ] Every value has a unit and a source, or is `TBD`
 - [ ] Every `TBD` is listed under Open questions
 - [ ] Every linked ID exists
+- [ ] Left and right are the pilot's, and drawings state the view direction where the side matters
 - [ ] Concepts contain no requirements
 
 For entries with CAD:
