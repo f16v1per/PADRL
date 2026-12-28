@@ -4,7 +4,7 @@ title: Add glue holes over hinge pockets
 type: rule
 summary: Put a small hole in the skin over each glued hinge, away from the hinge line, so glue reaches the hinge without stiffening the part that bends.
 tags: [hinge, tpu, ca-glue, glue-hole, control-surface, assembly]
-status: draft
+status: flight-tested
 applies_when: Flexible sheet hinges glued into pockets in a printed wing or control surface
 sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the purpose of the holes, gluing with a few drops of CA, and the holes being meant to reach the pocket", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing L 2", "calculated: distance from the hinge line, inputs shown under Why"]
 related: [COMP-CTRL-001]                # IDs only
