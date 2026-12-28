@@ -4,7 +4,7 @@ title: Fillet the internal corners of I-beams
 type: rule
 summary: Round the internal corners between an I-beam's web and flanges, with a radius of 10% to 35% of the smaller of its flange width and height.
 tags: [i-beam, fillet, stress-concentration, spar, web, flange]
-status: draft
+status: reviewed
 applies_when: FDM printed I-beams that support a skin, with web-to-flange corners of 60° to 120°, in any filament
 sources: ["experience: PADRL maintainer", "calculated: largest fillet that fits, inputs shown under Exceptions"]
 related: [COMP-SPAR-001, RULE-MM-002, RULE-PRN-001]   # IDs only
