@@ -10,18 +10,18 @@ sources: ["experience: PADRL maintainer, for the bolt positions and the chamfers
 related: [COMP-WING-001, INTF-WING-002, RULE-GEAR-002, RULE-HDW-001, RULE-PRN-002, RULE-SPAR-002, RULE-WING-001]                # IDs only
 updated: 2026-12-27
 parameters:
-  key_width: {default: 22.8, min: TBD, max: TBD, unit: mm, description: "Key size along X"}
-  key_height: {default: 10.6, min: TBD, max: TBD, unit: mm, description: "Key size along Z"}
-  key_length: {default: 32.5, min: TBD, max: TBD, unit: mm, description: "Key projection past the seam"}
-  key_clearance: {default: 0.4, min: TBD, max: TBD, unit: mm, description: "Total clearance between key and socket, in width and in height"}
-  socket_depth: {default: 35, min: TBD, max: TBD, unit: mm, description: "Socket depth from the seam"}
-  front_key_x: {default: -98, min: TBD, max: TBD, unit: mm, description: "Front key center, from the wing tube axis"}
-  rear_key_x: {default: 39.5, min: TBD, max: TBD, unit: mm, description: "Rear key center, from the wing tube axis"}
-  tube_diameter: {default: 12, min: TBD, max: TBD, unit: mm, description: "Outside diameter of the wing tube"}
-  tube_clearance: {default: 0.3, min: TBD, max: TBD, unit: mm, description: "Total clearance between wing tube and bore"}
-  bolt_hole: {default: 3.4, min: TBD, max: TBD, unit: mm, description: "Bolt hole diameter, for M3"}
-  bolt_offset: {default: 12, min: TBD, max: TBD, unit: mm, description: "Bolt axis, inboard of the seam"}
-  edge_chamfer: {default: 0.5, min: TBD, max: TBD, unit: mm, description: "Chamfer on the key edges and socket mouths"}
+  key_width: {default: 22.8, unit: mm, description: "Key size along X"}
+  key_height: {default: 10.6, unit: mm, description: "Key size along Z"}
+  key_length: {default: 32.5, unit: mm, description: "Key projection past the seam"}
+  key_clearance: {default: 0.4, unit: mm, description: "Total clearance between key and socket, in width and in height"}
+  socket_depth: {default: 35, unit: mm, description: "Socket depth from the seam"}
+  front_key_x: {default: -98, unit: mm, description: "Front key center, from the wing tube axis"}
+  rear_key_x: {default: 39.5, unit: mm, description: "Rear key center, from the wing tube axis"}
+  tube_diameter: {default: 12, unit: mm, description: "Outside diameter of the wing tube"}
+  tube_clearance: {default: 0.3, unit: mm, description: "Total clearance between wing tube and bore"}
+  bolt_hole: {default: 3.4, unit: mm, description: "Bolt hole diameter, for M3"}
+  bolt_offset: {default: 12, unit: mm, description: "Bolt axis, inboard of the seam"}
+  edge_chamfer: {default: 0.5, unit: mm, description: "Chamfer on the key edges and socket mouths"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: TBD}   # version that last saved model.sc
 ---
@@ -64,7 +64,7 @@ These clearances differ from the 0.2 mm default in [`conventions/`](../../conven
 - Clear space of at least the key length outboard of the fuselage, so the wing can slide straight off.
 - In the example design, the wing's electrical plug sits between the wing tube and the rear key, centered at X = +19.5 mm and Z = +4.2 mm.
 
-## Loads and limits
+## Known limits
 Nothing here has been printed, load tested, or flown.
 
 An AI model's software estimates for the example fuselage frame, not verified by any test:
@@ -73,8 +73,6 @@ An AI model's software estimates for the example fuselage frame, not verified by
 - **3 g landing on one wheel:** about 0.5 times the needed strength, so **the estimate fails**. This is unresolved in the example design.
 
 The socket walls alone are 1.5 mm thick above and below. Tie the sockets into the fuselage structure, not only to the skin.
-
-Allowable load and temperature limit: `TBD`.
 
 ## Compatibility
 Both sides must use the same key centers, tube diameter, and bolt offset. One design uses this joint so far. No other part has been checked against it.
@@ -90,7 +88,5 @@ Both sides must use the same key centers, tube diameter, and bolt offset. One de
 
 ## Open questions
 - `TBD`: the SolidCraft version and these CAD files, which could not be made because SolidCraft was not available: `model.sc`, `model.script.json`, and `exports/wing-key-and-socket.step`.
-- `TBD`: minimum and maximum for every parameter.
-- `TBD`: allowable load and temperature limit.
 - Should the key clearance be the 0.2 mm default, or is 0.4 mm needed for a key this long? A test print would settle it.
 - Does the joint need a different socket design to survive a one-wheel landing?

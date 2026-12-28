@@ -9,6 +9,7 @@ applies_when: Loaded FDM parts where the cross-section changes abruptly from one
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: joint size at the step, and software strength estimates for the control horns, inputs shown under Why"]
 related: [RULE-CTRL-005, RULE-PRN-001, RULE-SPAR-002]                # IDs only
 updated: 2026-12-27
+evidence: ["Established practice: a common 3D printing consideration for decades, per the PADRL maintainer"]
 strength: should
 ---
 ## Rule

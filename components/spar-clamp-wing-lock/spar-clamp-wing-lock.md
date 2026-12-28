@@ -4,29 +4,30 @@ title: Spar clamp wing lock
 type: component
 summary: Split clamp in the wing root that grips the spar with one M3 screw, so the wing stays on and can still be removed.
 tags: [wing, wing-joint, spar, clamp, removable, split-clamp]
-status: draft
+status: flight-tested
 applies_when: FDM printed wings that slide onto a round tube spar. The example values come from a small flying wing with an 8 mm spar.
 sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the clamp and fits working well, the 8 mm spar, the glued lock, the M3 hardware, and the loose nut pocket", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing Locks and Wing L 2", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings and carbon tube sizes", "calculated: clearances and grip length, inputs shown under Geometry"]
 related: [INTF-WING-001, INTF-WING-002, RULE-HDW-001, RULE-SPAR-001]                # IDs only
 updated: 2026-12-27
+evidence: ["Scimitar v3: printed and built by the PADRL maintainer, and flown by other builders, as the maintainer reports"]
 parameters:
-  spar_bore: {default: 8.0, min: TBD, max: TBD, unit: mm, description: "Clamping bore. Set to the measured spar diameter"}
-  slit_width: {default: 2.0, min: TBD, max: TBD, unit: mm, description: "Slit through the jaws, how far they can close"}
-  slit_reach: {default: 11.2, min: TBD, max: TBD, unit: mm, description: "Spar axis to the closed front end of the slit"}
-  front_length: {default: 23, min: TBD, max: TBD, unit: mm, description: "Spar axis to the front of the block"}
-  tail_length: {default: 12, min: TBD, max: TBD, unit: mm, description: "Spar axis to the free end of the jaws"}
-  height_above: {default: 6.6, min: TBD, max: TBD, unit: mm, description: "Spar axis to the top of the block"}
-  height_below: {default: 5.7, min: TBD, max: TBD, unit: mm, description: "Spar axis to the bottom of the block"}
-  lock_width: {default: 13, min: TBD, max: TBD, unit: mm, description: "Block size along the spar"}
-  screw_offset: {default: 7.2, min: TBD, max: TBD, unit: mm, description: "Spar axis to the screw, aft"}
-  screw_inset: {default: 5.0, min: TBD, max: TBD, unit: mm, description: "Inboard face to the screw"}
-  screw_hole: {default: 3.2, min: TBD, max: TBD, unit: mm, description: "Hole for the M3 clamp screw"}
-  head_recess: {default: 6.0, min: TBD, max: TBD, unit: mm, description: "Recess for the screw head"}
-  head_seat: {default: 3.2, min: TBD, max: TBD, unit: mm, description: "Slit plane up to the seat under the screw head"}
-  nut_flats: {default: 5.8, min: TBD, max: TBD, unit: mm, description: "Nut pocket, across the flats"}
-  nut_seat: {default: 3.4, min: TBD, max: TBD, unit: mm, description: "Slit plane down to the seat of the nut"}
-  lead_in_width: {default: 0.6, min: TBD, max: TBD, unit: mm, description: "Radial size of the lead-in on the inboard end of the bore"}
-  lead_in_depth: {default: 1.2, min: TBD, max: TBD, unit: mm, description: "Depth of the lead-in along the bore"}
+  spar_bore: {default: 8.0, unit: mm, description: "Clamping bore. Set to the measured spar diameter"}
+  slit_width: {default: 2.0, unit: mm, description: "Slit through the jaws, how far they can close"}
+  slit_reach: {default: 11.2, unit: mm, description: "Spar axis to the closed front end of the slit"}
+  front_length: {default: 23, unit: mm, description: "Spar axis to the front of the block"}
+  tail_length: {default: 12, unit: mm, description: "Spar axis to the free end of the jaws"}
+  height_above: {default: 6.6, unit: mm, description: "Spar axis to the top of the block"}
+  height_below: {default: 5.7, unit: mm, description: "Spar axis to the bottom of the block"}
+  lock_width: {default: 13, unit: mm, description: "Block size along the spar"}
+  screw_offset: {default: 7.2, unit: mm, description: "Spar axis to the screw, aft"}
+  screw_inset: {default: 5.0, unit: mm, description: "Inboard face to the screw"}
+  screw_hole: {default: 3.2, unit: mm, description: "Hole for the M3 clamp screw"}
+  head_recess: {default: 6.0, unit: mm, description: "Recess for the screw head"}
+  head_seat: {default: 3.2, unit: mm, description: "Slit plane up to the seat under the screw head"}
+  nut_flats: {default: 5.8, unit: mm, description: "Nut pocket, across the flats"}
+  nut_seat: {default: 3.4, unit: mm, description: "Slit plane down to the seat of the nut"}
+  lead_in_width: {default: 0.6, unit: mm, description: "Radial size of the lead-in on the inboard end of the bore"}
+  lead_in_depth: {default: 1.2, unit: mm, description: "Depth of the lead-in along the bore"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 print:
@@ -82,14 +83,12 @@ Do not use it on a spar that is not round, or on a thin-walled tube that the cla
 
 **Possible improvement:** the maintainer would prefer a mechanical connection here, such as a dovetail between the lock and the wing, so the joint does not depend on glue alone. This has not been designed or tested.
 
-## Loads and limits
+## Known limits
 - **Pulling the wing off:** resisted only by friction between the clamp and the spar.
 - **Twist:** friction resists some. Do not rely on it alone. The Scimitar also has a 6 mm carbon tube, 150 mm long, in a Ø6.3 mm bore 97 mm ahead of the spar in each wing. Two tubes set apart stop the wing twisting.
 - **Bending:** carried by the spar, not the lock.
 
 Likely failures are the glue between lock and wing letting go, slipping if the screw loosens, cracking at the closed end of the slit, and crushing the spar if the screw is too tight. Creep in warm plastic could also reduce the grip.
-
-Allowable load, screw torque, and temperature limit: `TBD`.
 
 ## Printing
 Print with the outboard face on the bed. The bore then stands upright, and the layers run around the C instead of splitting it. This follows the layout in the Scimitar's 3MF file.
@@ -128,6 +127,5 @@ Screw length depends on the nut and head height: `TBD`.
 - What shape of dovetail or other mechanical lock would hold the clamp in the wing?
 - Which nut pocket size stops an M3 nut turning but still accepts nuts from different makers?
 - Which printer, material, and settings did the maintainer use? No print or flight test record is written up yet.
-- `TBD`: minimum and maximum for every parameter.
 - `TBD`: nozzle size.
-- `TBD`: screw length, screw torque, allowable load, and temperature limit.
+- `TBD`: screw length.

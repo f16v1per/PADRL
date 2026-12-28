@@ -9,6 +9,7 @@ applies_when: Aircraft scale, materials, process, and other limits on use
 sources: []
 related: []                # IDs only
 updated: YYYY-MM-DD
+evidence: []               # what a tested status rests on
 ---
 ## Requirements
 What the design had to do.
@@ -26,4 +27,4 @@ What was measured, including failures.
 What to repeat or change.
 
 ## Open questions
-- Every `TBD` and untested assumption, or "None".
+- Every `TBD`, and questions whose answer would change the geometry or the advice, or "None".

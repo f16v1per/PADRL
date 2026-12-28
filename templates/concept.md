@@ -23,4 +23,4 @@ What improves and what gets worse with each choice.
 IDs of the rules that apply this concept.
 
 ## Open questions
-- Every `TBD` and untested assumption, or "None".
+- Every `TBD`, and questions whose answer would change the geometry or the advice, or "None".

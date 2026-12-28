@@ -10,25 +10,25 @@ sources: ["experience: PADRL maintainer, for the 68 mm GPS diameter, the recesse
 related: [RULE-AVI-001, RULE-AVI-002]                # IDs only
 updated: 2026-12-27
 parameters:
-  gps_diameter: {default: 68, min: TBD, max: TBD, unit: mm, description: "Diameter of the GPS. 68 mm is the Here 3"}
-  pocket_clearance: {default: 1.0, min: TBD, max: TBD, unit: mm, description: "Total clearance between GPS and pocket"}
-  blank_clearance: {default: 0.5, min: TBD, max: TBD, unit: mm, description: "Total clearance between blank and pocket"}
-  wall_thickness: {default: 1.4, min: TBD, max: TBD, unit: mm, description: "Pocket wall"}
-  floor_thickness: {default: 1.2, min: TBD, max: TBD, unit: mm, description: "Pocket floor"}
-  pocket_depth: {default: 19.7, min: TBD, max: TBD, unit: mm, description: "Skin to pocket floor, at the center"}
-  skin_radius: {default: 120.4, min: TBD, max: TBD, unit: mm, description: "Radius of the outer skin across the fuselage, at the pocket"}
-  screw_spacing: {default: 54, min: TBD, max: TBD, unit: mm, description: "Distance between the two blank screws, along Y"}
-  screw_hole_diameter: {default: 3.4, min: TBD, max: TBD, unit: mm, description: "Screw hole through the blank"}
-  screw_seat_height: {default: 14.3, min: TBD, max: TBD, unit: mm, description: "Pocket floor to the underside of the screw head"}
-  head_recess_diameter: {default: 6.4, min: TBD, max: TBD, unit: mm, description: "Recess for the screw head in the blank"}
-  insert_hole_diameter: {default: 4, min: TBD, max: TBD, unit: mm, description: "Hole for the heat-set insert"}
-  insert_hole_depth: {default: 5.8, min: TBD, max: TBD, unit: mm, description: "Insert hole depth, from the top of the floor"}
-  boss_diameter: {default: 9, min: TBD, max: TBD, unit: mm, description: "Boss around each insert"}
-  boss_depth: {default: 6.2, min: TBD, max: TBD, unit: mm, description: "Top of the floor to the bottom of the boss"}
-  cable_hole_x: {default: 27, min: TBD, max: TBD, unit: mm, description: "Cable hole center, aft of the pocket center"}
-  cable_hole_length: {default: 14, min: TBD, max: TBD, unit: mm, description: "Cable hole size along Y"}
-  cable_hole_width: {default: 10, min: TBD, max: TBD, unit: mm, description: "Cable hole size along X"}
-  cable_hole_corner_radius: {default: 2, min: TBD, max: TBD, unit: mm, description: "Corner radius of the cable hole"}
+  gps_diameter: {default: 68, unit: mm, description: "Diameter of the GPS. 68 mm is the Here 3"}
+  pocket_clearance: {default: 1.0, unit: mm, description: "Total clearance between GPS and pocket"}
+  blank_clearance: {default: 0.5, unit: mm, description: "Total clearance between blank and pocket"}
+  wall_thickness: {default: 1.4, unit: mm, description: "Pocket wall"}
+  floor_thickness: {default: 1.2, unit: mm, description: "Pocket floor"}
+  pocket_depth: {default: 19.7, unit: mm, description: "Skin to pocket floor, at the center"}
+  skin_radius: {default: 120.4, unit: mm, description: "Radius of the outer skin across the fuselage, at the pocket"}
+  screw_spacing: {default: 54, unit: mm, description: "Distance between the two blank screws, along Y"}
+  screw_hole_diameter: {default: 3.4, unit: mm, description: "Screw hole through the blank"}
+  screw_seat_height: {default: 14.3, unit: mm, description: "Pocket floor to the underside of the screw head"}
+  head_recess_diameter: {default: 6.4, unit: mm, description: "Recess for the screw head in the blank"}
+  insert_hole_diameter: {default: 4, unit: mm, description: "Hole for the heat-set insert"}
+  insert_hole_depth: {default: 5.8, unit: mm, description: "Insert hole depth, from the top of the floor"}
+  boss_diameter: {default: 9, unit: mm, description: "Boss around each insert"}
+  boss_depth: {default: 6.2, unit: mm, description: "Top of the floor to the bottom of the boss"}
+  cable_hole_x: {default: 27, unit: mm, description: "Cable hole center, aft of the pocket center"}
+  cable_hole_length: {default: 14, unit: mm, description: "Cable hole size along Y"}
+  cable_hole_width: {default: 10, unit: mm, description: "Cable hole size along X"}
+  cable_hole_corner_radius: {default: 2, unit: mm, description: "Corner radius of the cable hole"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 print:
@@ -108,12 +108,12 @@ GPS heights are listed values, not measurements.
 - **Blank:** drops into the same pocket, in place of the GPS. Its top follows the skin.
 - **Fuselage:** the pocket wall meets the skin around its whole edge, and the floor ties into the structure.
 
-## Loads and limits
+## Known limits
 Nothing here has been printed, load tested, or flown.
 
 Loads are expected to be small, but none has been calculated. The pocket removes a large circle from the top skin, so the wall and floor have to replace that strength.
 
-Allowable load and temperature limit: `TBD`. Magnetic interference with the GPS's compass has not been tested on either aircraft.
+Magnetic interference with the GPS's compass has not been tested on either aircraft.
 
 ## Printing
 Print the blank flat face down. The pocket is printed as part of the fuselage, in the same orientation.
@@ -153,8 +153,6 @@ Store the cable end inside the fuselage when the blank is fitted.
 - The insert holes leave only 0.4 mm of material at the bottom of each boss (6.2 − 5.8 mm). Is that enough?
 - The blank in `model.sc` rests directly on the pocket floor. The preview shows a gap of about 0.3 mm. Which is intended?
 - The canard's blank has no screws, but `model.sc` always includes the screw holes and bosses. For a taped blank, suppress those features.
-- `TBD`: minimum and maximum for every parameter.
 - `TBD`: nozzle, layer height, and supports.
-- `TBD`: allowable load and temperature limit.
 - Is an 11.5 mm step at the canard's edges acceptable, or should it have a fairing?
 - How far should the GPS be from battery and motor wires?

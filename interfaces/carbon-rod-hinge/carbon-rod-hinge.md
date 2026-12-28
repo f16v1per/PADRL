@@ -4,24 +4,25 @@ title: Carbon rod hinge for control surfaces
 type: interface
 summary: Full-length hinge where a 3 mm carbon rod runs through the round nose of a control surface and three supports in the wing.
 tags: [hinge, carbon-rod, control-surface, elevon, aileron, cove, removable]
-status: draft
+status: print-tested
 applies_when: FDM printed wings and control surfaces with a straight hinge axis and enough thickness for a 3.3 mm bore. The example values come from a 1 m flying wing with a 230 mm elevon.
 sources: ["reference: Stunt Double, Interceptor V2 Instruction Manual, January 6th 2026, pages 3, 5, 6, 15 and 19", "measured: Claude (AI model), 2026-12-27, from the STL files of Stunt Double's Interceptor V2, February 2025 release: Wing Servo L, Wing Inner L, Wing Outer L, Elevon Inner L, Elevon Outer L", "measured: Claude (AI model), 2026-12-27, from the same parts in the January 2026 release, for comparison", "experience: PADRL maintainer, who built the aircraft around May 2025, for the hinge spacing working well and the hinges working with minimal cleanup and no sanding", "calculated: rod length, clearances and distances along the rod, inputs shown under Mating geometry"]
 related: [RULE-CTRL-010, COMP-CTRL-001]                # IDs only
 updated: 2026-12-27
+evidence: ["Interceptor V2: printed and built by the maintainer, not flown by them"]
 parameters:
-  rod_diameter: {default: 3, min: TBD, max: TBD, unit: mm, description: "Carbon rod, nominal diameter"}
-  bore_clearance: {default: 0.3, min: TBD, max: TBD, unit: mm, description: "Total clearance between rod and bore, same in the wing and the surface"}
-  nose_radius: {default: 3.6, min: TBD, max: TBD, unit: mm, description: "Rounded front of the control surface, from the hinge axis"}
-  skin_gap: {default: 0.55, min: TBD, max: TBD, unit: mm, description: "Gap between the nose and the cove, on one side, not a total"}
-  lug_length: {default: 5, min: TBD, max: TBD, unit: mm, description: "Center support size along the hinge axis"}
-  lug_overhang: {default: 0.4, min: TBD, max: TBD, unit: mm, description: "How much larger the rounded end of the center support is than nose_radius"}
-  lug_side_clearance: {default: 1, min: TBD, max: TBD, unit: mm, description: "Total clearance between the center support and its notch, along the hinge axis"}
-  notch_gap: {default: 0.55, min: TBD, max: TBD, unit: mm, description: "Gap between the aft end of the center support and the notch floor"}
-  skin_slope: {default: 4.5, min: TBD, max: TBD, unit: deg, description: "Slope of the upper and lower skins to the chord line"}
-  sample_span: {default: 30, min: TBD, max: TBD, unit: mm, description: "Length of the modeled sample along the hinge axis"}
-  sample_wing_chord: {default: 16, min: TBD, max: TBD, unit: mm, description: "Modeled wing ahead of the hinge axis"}
-  sample_surface_chord: {default: 22, min: TBD, max: TBD, unit: mm, description: "Modeled control surface behind the hinge axis"}
+  rod_diameter: {default: 3, unit: mm, description: "Carbon rod, nominal diameter"}
+  bore_clearance: {default: 0.3, unit: mm, description: "Total clearance between rod and bore, same in the wing and the surface"}
+  nose_radius: {default: 3.6, unit: mm, description: "Rounded front of the control surface, from the hinge axis"}
+  skin_gap: {default: 0.55, unit: mm, description: "Gap between the nose and the cove, on one side, not a total"}
+  lug_length: {default: 5, unit: mm, description: "Center support size along the hinge axis"}
+  lug_overhang: {default: 0.4, unit: mm, description: "How much larger the rounded end of the center support is than nose_radius"}
+  lug_side_clearance: {default: 1, unit: mm, description: "Total clearance between the center support and its notch, along the hinge axis"}
+  notch_gap: {default: 0.55, unit: mm, description: "Gap between the aft end of the center support and the notch floor"}
+  skin_slope: {default: 4.5, unit: deg, description: "Slope of the upper and lower skins to the chord line"}
+  sample_span: {default: 30, unit: mm, description: "Length of the modeled sample along the hinge axis"}
+  sample_wing_chord: {default: 16, unit: mm, description: "Modeled wing ahead of the hinge axis"}
+  sample_surface_chord: {default: 22, unit: mm, description: "Modeled control surface behind the hinge axis"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 ---
@@ -89,14 +90,12 @@ The January 2026 release keeps the same bores and end clearances, but has only 0
 - **Bores:** keep horn screws, glue, and wires out of them.
 - **Cove:** keep hinge tape, glue, and brim remains out of the gap.
 
-## Loads and limits
+## Known limits
 The rod carries the air load on the surface into the three supports, and bends between them. The horn also pushes and pulls on the hinge line, so place it near a support where possible. On the Interceptor V2 it is at the root end of the elevon, next to the root support.
 
 Likely failures are the center support breaking off along its print layers, the rod wearing the bores, and the surface binding if the wing bends.
 
 **Travel:** with the manual's largest roll, pitch, and reflex added together, the elevon moves about 25 mm (14 + 8 + 3). At the root, where the trailing edge is 49 mm behind the axis, that is about 31°. The skin gap changes by less than 0.1 mm up to 35° each way.
-
-Allowable load, longest safe clear length, and temperature limit: `TBD`.
 
 ## Compatibility
 A wing and surface fit each other when they use the same hinge axis, nose radius, gap, and support positions. Parts from the February 2025 and January 2026 releases of the Interceptor V2 do not mix, because the sweep and lengths differ.
@@ -116,5 +115,3 @@ A wing and surface fit each other when they use the same hinge axis, nose radius
 - How far apart can supports be before the rod bends too much? Only this spacing is recorded.
 - Do the tighter gaps of the January 2026 release work without sanding? Nobody has reported a build here.
 - Is 0.3 mm of bore clearance the best value? No other value has been compared.
-- `TBD`: minimum and maximum for every parameter.
-- `TBD`: allowable load, longest safe clear length, and temperature limit.

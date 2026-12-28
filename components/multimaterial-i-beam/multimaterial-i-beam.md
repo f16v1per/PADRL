@@ -6,17 +6,17 @@ summary: Adjustable I-beam in one material with a skin strip in a second materia
 tags: [i-beam, spar, fillet, multimaterial, parametric]
 status: draft
 applies_when: FDM multimaterial printing, I-beams at least 5 mm high and 5 mm wide, in any filament
-sources: ["experience: PADRL maintainer, for the minimum sizes and fillet range", "measured: Claude (AI model), 2026-12-27, cross-sections of the mesh of the maintainer's existing wing spar design, for the default sizes", "calculated: fillet fit limit, inputs shown under Loads and limits"]
+sources: ["experience: PADRL maintainer, for the minimum sizes and fillet range", "measured: Claude (AI model), 2026-12-27, cross-sections of the mesh of the maintainer's existing wing spar design, for the default sizes", "calculated: fillet fit limit, inputs shown under Known limits"]
 related: [RULE-MM-001, RULE-MM-002]     # IDs only
 updated: 2026-12-27
 parameters:
-  height: {default: 13.5, min: 5, max: TBD, unit: mm, description: "Overall I-beam height, outer flange face to outer flange face, without the skin strips"}
-  flange_width: {default: 10, min: 5, max: TBD, unit: mm, description: Width of both flanges and both skin strips}
-  flange_thickness: {default: 0.9, min: TBD, max: TBD, unit: mm, description: Thickness of each flange}
-  web_thickness: {default: 1.4, min: TBD, max: TBD, unit: mm, description: Thickness of the web}
+  height: {default: 13.5, min: 5, unit: mm, description: "Overall I-beam height, outer flange face to outer flange face, without the skin strips"}
+  flange_width: {default: 10, min: 5, unit: mm, description: Width of both flanges and both skin strips}
+  flange_thickness: {default: 0.9, unit: mm, description: Thickness of each flange}
+  web_thickness: {default: 1.4, unit: mm, description: Thickness of the web}
   fillet_radius: {default: 1.5, min: "0.10 * min(height, flange_width)", max: "0.35 * min(height, flange_width), or the fit limit if smaller", unit: mm, description: Radius of the four web-to-flange fillets}
-  length: {default: 95, min: TBD, max: TBD, unit: mm, description: Length along the span}
-  skin_thickness: {default: 0.9, min: TBD, max: TBD, unit: mm, description: Thickness of each skin strip}
+  length: {default: 95, unit: mm, description: Length along the span}
+  skin_thickness: {default: 0.9, unit: mm, description: Thickness of each skin strip}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 print:
@@ -59,12 +59,10 @@ The section is the same above and below the X axis, and on both sides of the web
 ## Interfaces
 Not applicable: the beam is example geometry with no standard interface. Each skin strip touches the full outer face of its flange. There is no mechanical lock between them, so they hold only by the bond between the two materials.
 
-## Loads and limits
+## Known limits
 **Load direction:** the skin presses on the flanges along Z, and the web supports them.
 
-**Allowable load:** `TBD`. **Temperature limit:** `TBD`. Both depend on the materials chosen.
-
-**Known failure modes:** `TBD`. No part has been tested. RULE-MM-001 explains the stress concentration at the internal corners.
+**What to watch for:** no part has been tested yet. RULE-MM-001 explains the stress concentration at the internal corners.
 
 **Fillet fit limit:** `fillet_radius` cannot be larger than either of these:
 
@@ -103,9 +101,5 @@ The model was rebuilt at these sizes on 2026-12-27 in SolidCraft 0.75.0. All oth
 This table tests whether the shape builds. Some of these radii are outside the RULE-MM-001 range for their size.
 
 ## Open questions
-- `TBD`: maximum `height` and `flange_width`.
-- `TBD`: minimum and maximum `flange_thickness`, `web_thickness`, `length`, and `skin_thickness`.
-- `TBD`: allowable load, temperature limit, and known failure modes.
 - The strength of the bond between the skin strips and flanges is untested.
 - The spar used for the default sizes has fillets of about 1.1 mm at three corners, which is within the RULE-MM-001 range. The fourth is 0.5 mm to 0.6 mm, which is below it. Both were measured in the chordwise plane. It is not known whether the smaller fillet is intentional.
-- Nothing has been printed or load tested.

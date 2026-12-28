@@ -9,6 +9,7 @@ applies_when: Hinged control surfaces driven by a horn and pushrod
 sources: ["experience: PADRL maintainer", "calculated: horn geometry, inputs shown under Why and Exceptions"]
 related: [RULE-CTRL-002, RULE-CTRL-004, RULE-CTRL-005, RULE-CTRL-006, RULE-CTRL-008]                # IDs only
 updated: 2026-12-27
+evidence: ["Established practice: used on RC aircraft for decades, per the PADRL maintainer"]
 strength: should
 ---
 ## Rule

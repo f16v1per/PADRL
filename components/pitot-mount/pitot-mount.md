@@ -11,45 +11,45 @@ related: [EXMP-AIR-001, DATA-AIR-001, RULE-PRN-001]                # IDs only
 updated: 2026-12-27
 parameters:
   bore_diameter: {default: 4.1, min: 4.1, max: 4.3, unit: mm, description: "Pocket: bore for the 4.0 mm probe body"}
-  bore_length: {default: 17.2, min: TBD, max: TBD, unit: mm, description: "Pocket: length of the bore"}
-  chamber_diameter: {default: 6.6, min: TBD, max: TBD, unit: mm, description: "Pocket: barb chamber"}
-  chamber_taper_start: {default: 20.8, min: TBD, max: TBD, unit: mm, description: "Pocket: datum to the start of the end taper"}
-  chamber_length: {default: 30.3, min: TBD, max: TBD, unit: mm, description: "Pocket: datum to the end of the chamber"}
-  chamber_end_diameter: {default: 4.6, min: TBD, max: TBD, unit: mm, description: "Pocket: chamber diameter at its aft end"}
-  stop_start: {default: 1.4, min: TBD, max: TBD, unit: mm, description: "Pocket: datum to the front of the stop rib"}
-  stop_thickness: {default: 1.2, min: TBD, max: TBD, unit: mm, description: "Pocket: stop rib, along X"}
-  stop_height: {default: 1.3, min: TBD, max: TBD, unit: mm, description: "Pocket: probe axis up to the stop rib"}
-  exit_top: {default: 2, min: TBD, max: TBD, unit: mm, description: "Pocket: probe axis down to the top of the tube exit"}
-  exit_depth: {default: 8.5, min: TBD, max: TBD, unit: mm, description: "Pocket: probe axis down to the bottom of the tube exit"}
-  exit_front_top: {default: 2.5, min: TBD, max: TBD, unit: mm, description: "Pocket: front of the tube exit at its top"}
-  exit_front_bottom: {default: 10.8, min: TBD, max: TBD, unit: mm, description: "Pocket: front of the tube exit at its bottom"}
-  exit_aft_top: {default: 25, min: TBD, max: TBD, unit: mm, description: "Pocket: aft end of the tube exit at its top"}
-  exit_aft_bottom: {default: 30, min: TBD, max: TBD, unit: mm, description: "Pocket: aft end of the tube exit at its bottom"}
-  duct_width: {default: 5.2, min: TBD, max: TBD, unit: mm, description: "Tube duct along Y, in the pocket, mast, and spigot"}
+  bore_length: {default: 17.2, unit: mm, description: "Pocket: length of the bore"}
+  chamber_diameter: {default: 6.6, unit: mm, description: "Pocket: barb chamber"}
+  chamber_taper_start: {default: 20.8, unit: mm, description: "Pocket: datum to the start of the end taper"}
+  chamber_length: {default: 30.3, unit: mm, description: "Pocket: datum to the end of the chamber"}
+  chamber_end_diameter: {default: 4.6, unit: mm, description: "Pocket: chamber diameter at its aft end"}
+  stop_start: {default: 1.4, unit: mm, description: "Pocket: datum to the front of the stop rib"}
+  stop_thickness: {default: 1.2, unit: mm, description: "Pocket: stop rib, along X"}
+  stop_height: {default: 1.3, unit: mm, description: "Pocket: probe axis up to the stop rib"}
+  exit_top: {default: 2, unit: mm, description: "Pocket: probe axis down to the top of the tube exit"}
+  exit_depth: {default: 8.5, unit: mm, description: "Pocket: probe axis down to the bottom of the tube exit"}
+  exit_front_top: {default: 2.5, unit: mm, description: "Pocket: front of the tube exit at its top"}
+  exit_front_bottom: {default: 10.8, unit: mm, description: "Pocket: front of the tube exit at its bottom"}
+  exit_aft_top: {default: 25, unit: mm, description: "Pocket: aft end of the tube exit at its top"}
+  exit_aft_bottom: {default: 30, unit: mm, description: "Pocket: aft end of the tube exit at its bottom"}
+  duct_width: {default: 5.2, unit: mm, description: "Tube duct along Y, in the pocket, mast, and spigot"}
   mast_height: {default: 38, min: 14, max: 80, unit: mm, description: "Probe axis to the skin, at the duct center"}
   mast_offset: {default: 32.5, min: 0, max: 60, unit: mm, description: "Datum to the duct center at the skin, aft is positive. Sets the sweep"}
   base_pitch: {default: 0, min: -10, max: 20, unit: deg, description: "Skin tilt from the probe axis. Positive when the skin drops toward the tail"}
   skin_radius: {default: 5000, min: 20, max: 5000, unit: mm, description: "Skin radius across the base. 5000 is effectively flat"}
   wall_thickness: {default: 1, min: 0.8, max: 1.6, unit: mm, description: "Wall around the pocket and duct"}
-  head_length: {default: 46, min: TBD, max: TBD, unit: mm, description: "Datum to the tail tip of the head"}
-  mast_tail: {default: 16, min: TBD, max: TBD, unit: mm, description: "Length of the tapered tail behind the duct"}
-  trailing_edge_width: {default: 1.6, min: TBD, max: TBD, unit: mm, description: "Thickness of the mast trailing edge"}
-  root_chamfer: {default: 2, min: TBD, max: TBD, unit: mm, description: "Chamfer where the mast meets the flange"}
-  flange_length: {default: 44, min: TBD, max: TBD, unit: mm, description: "Flange along X"}
-  flange_width: {default: 22, min: TBD, max: TBD, unit: mm, description: "Flange along Y"}
-  flange_thickness: {default: 2, min: TBD, max: TBD, unit: mm, description: "Flange thickness"}
-  flange_corner_radius: {default: 4, min: TBD, max: TBD, unit: mm, description: "Flange corners"}
-  screw_spacing_x: {default: 32, min: TBD, max: TBD, unit: mm, description: "Screw spacing along X"}
-  screw_spacing_y: {default: 14, min: TBD, max: TBD, unit: mm, description: "Screw spacing along Y"}
-  screw_hole_diameter: {default: 3.4, min: TBD, max: TBD, unit: mm, description: "Four screw holes"}
+  head_length: {default: 46, unit: mm, description: "Datum to the tail tip of the head"}
+  mast_tail: {default: 16, unit: mm, description: "Length of the tapered tail behind the duct"}
+  trailing_edge_width: {default: 1.6, unit: mm, description: "Thickness of the mast trailing edge"}
+  root_chamfer: {default: 2, unit: mm, description: "Chamfer where the mast meets the flange"}
+  flange_length: {default: 44, unit: mm, description: "Flange along X"}
+  flange_width: {default: 22, unit: mm, description: "Flange along Y"}
+  flange_thickness: {default: 2, unit: mm, description: "Flange thickness"}
+  flange_corner_radius: {default: 4, unit: mm, description: "Flange corners"}
+  screw_spacing_x: {default: 32, unit: mm, description: "Screw spacing along X"}
+  screw_spacing_y: {default: 14, unit: mm, description: "Screw spacing along Y"}
+  screw_hole_diameter: {default: 3.4, unit: mm, description: "Four screw holes"}
   duct_length: {default: 8.8, min: 8.8, max: 14, unit: mm, description: "Duct along X, where it passes through the skin"}
   spigot_length: {default: 20, min: 3, max: 20, unit: mm, description: "Depth of the spigot below the skin"}
-  spigot_wall: {default: 0.9, min: TBD, max: TBD, unit: mm, description: "Wall of the spigot"}
-  pin_hole_diameter: {default: 1.9, min: TBD, max: TBD, unit: mm, description: "Holes for the 1.75 mm locating pins"}
-  pin_hole_depth: {default: 1.35, min: TBD, max: TBD, unit: mm, description: "Pin hole depth in each half"}
-  head_pin_x: {default: 36.3, min: TBD, max: TBD, unit: mm, description: "Datum to the pin in the head"}
-  mast_pin_offset: {default: 6, min: TBD, max: TBD, unit: mm, description: "Center of the duct's round aft end to the pin in the mast"}
-  mast_pin_height: {default: 6, min: TBD, max: TBD, unit: mm, description: "Approximate height of the mast pin above the skin"}
+  spigot_wall: {default: 0.9, unit: mm, description: "Wall of the spigot"}
+  pin_hole_diameter: {default: 1.9, unit: mm, description: "Holes for the 1.75 mm locating pins"}
+  pin_hole_depth: {default: 1.35, unit: mm, description: "Pin hole depth in each half"}
+  head_pin_x: {default: 36.3, unit: mm, description: "Datum to the pin in the head"}
+  mast_pin_offset: {default: 6, unit: mm, description: "Center of the duct's round aft end to the pin in the mast"}
+  mast_pin_height: {default: 6, unit: mm, description: "Approximate height of the mast pin above the skin"}
 interfaces: []             # INTF IDs this entry uses
 cad: {tool: SolidCraft, version: 0.75.0}   # version that last saved model.sc
 print:
@@ -106,10 +106,10 @@ For a nose, a wing leading edge, or a mast of your own shape, do not use this ma
 - **Airframe:** the flange sits on the skin and the spigot passes through it. At the defaults the spigot is 10.6 × 7 mm, so with the 0.2 mm default clearance the skin needs a 10.8 × 7.2 mm slot with round ends.
 - **Halves:** two pins locate them on the Y = 0 plane.
 
-## Loads and limits
+## Known limits
 Nothing here has been printed, load tested, or flown.
 
-Allowable load, airspeed, and temperature: `TBD`. A longer mast puts more bending load on its base.
+A longer mast puts more bending load on its base.
 
 The airspeed error caused by the mount and the nearby airframe has not been measured. Keep the probe out of propeller wash, and calibrate airspeed after fitting it.
 
@@ -144,8 +144,5 @@ Adhesive and screw length: `TBD`.
 ## Open questions
 - What size tubing is used, and does it fit beside the barbs and through the 5.2 mm wide duct?
 - Should the mast root have a fillet?
-- `TBD`: minimum and maximum for most parameters.
 - `TBD`: material, nozzle, layer height, walls, infill, and supports.
 - `TBD`: adhesive and screw length.
-- `TBD`: allowable load, airspeed, and temperature.
-- `TBD`: airspeed error caused by the mount.

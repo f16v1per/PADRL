@@ -9,6 +9,7 @@ applies_when: Bolts that pass vertically, or nearly so, through a joint and are 
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [COMP-WING-001, INTF-WING-001, INTF-WING-002, RULE-GEAR-002, RULE-WING-001]
 updated: 2026-12-27
+evidence: ["Established practice: standard in aviation for over a century, per the PADRL maintainer"]
 strength: should
 ---
 ## Rule

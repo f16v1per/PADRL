@@ -9,6 +9,7 @@ applies_when: Control linkages with a pushrod that runs close to the skin, espec
 sources: ["experience: PADRL maintainer", "calculated: drop of the servo arm's end, inputs shown under Why"]
 related: [RULE-CTRL-002, RULE-CTRL-003, RULE-CTRL-008, RULE-SRV-001]                # IDs only
 updated: 2026-12-27
+evidence: ["Geometry: a part that touches the airframe during its travel can bind"]
 strength: must
 ---
 ## Rule
@@ -56,4 +57,3 @@ The channel drawing is based on one printed aircraft. On it, the servo sits well
 - `TBD`: the smallest gap to leave at full travel, allowing for flex and print variation.
 - `TBD`: the depth and length of the example channel. "Several millimeters" is the maintainer's description, not a measurement.
 - How thin can the skin under the channel be before it needs reinforcement?
-- Has the example aircraft been flown? No test record is linked.

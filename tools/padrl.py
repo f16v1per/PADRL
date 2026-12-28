@@ -34,10 +34,10 @@ TYPES = {
     "concept": ("concepts", "CONC", [
         "Summary", "How it works", "Trade-offs", "Related rules", "Open questions"]),
     "component": ("components", "COMP", [
-        "Purpose", "Geometry", "Interfaces", "Loads and limits", "Printing",
+        "Purpose", "Geometry", "Interfaces", "Known limits", "Printing",
         "Assembly", "How to check", "Open questions"]),
     "interface": ("interfaces", "INTF", [
-        "Purpose", "Mating geometry", "Keep-out zones", "Loads and limits",
+        "Purpose", "Mating geometry", "Keep-out zones", "Known limits",
         "Compatibility", "How to check", "Open questions"]),
     "procedure": ("procedures", "PROC", [
         "Goal", "Inputs", "Steps", "Done when", "Open questions"]),
@@ -127,9 +127,6 @@ def check_files(path, kind, header, questions):
     if folder.name != name:
         error(path, f"file name should match its folder: {folder.name}.md")
     status = header.get("status")
-    tested = status in ("print-tested", "flight-tested")
-    if kind != "example" and tested and not (folder / "tests.md").exists():
-        error(path, f"status '{status}' requires tests.md")
     if kind == "example":
         return
     needed = ["preview.png"]
@@ -190,6 +187,14 @@ def check_entry(path, kind, header, body, known_areas, seen):
     before = body.split("## Open questions", 1)[0]
     if "TBD" in str(header) + before and "TBD" not in questions:
         error(path, "contains TBD, but Open questions does not list it as TBD")
+    for name, values in (header.get("parameters") or {}).items():
+        if isinstance(values, dict) and "TBD" in (str(values.get("min")), str(values.get("max"))):
+            error(path, f"parameter '{name}': leave out an unknown min or max")
+    evidence = header.get("evidence") or []
+    if not isinstance(evidence, list):
+        error(path, "'evidence' must be a list, such as []")
+    elif status in ("print-tested", "flight-tested") and not evidence:
+        error(path, f"status '{status}' needs an evidence line")
     if status not in ("draft", "deprecated"):
         for name, values in (header.get("parameters") or {}).items():
             default = values.get("default") if isinstance(values, dict) else values

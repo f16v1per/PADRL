@@ -9,6 +9,7 @@ applies_when: Printed servo bays in designs that other people will build, or whe
 sources: ["experience: PADRL maintainer"]
 related: [RULE-AVI-002, RULE-CTRL-002, RULE-CTRL-007, RULE-GEAR-002]                # IDs only
 updated: 2026-12-27
+evidence: ["Established practice: general practice on RC aircraft, per the PADRL maintainer"]
 strength: should
 ---
 ## Rule
@@ -46,4 +47,3 @@ The cost is a larger hole in the wing, which removes material and may need a str
 - `TBD`: how much spare depth and width to leave for each servo size class. The example bay has not been measured.
 - `TBD`: which screw hole spacings the ledges should allow for.
 - Which adhesive holds the servo well but still lets it be removed?
-- Has the example aircraft been flown? No test record is linked.

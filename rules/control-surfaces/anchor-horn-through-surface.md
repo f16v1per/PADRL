@@ -9,6 +9,7 @@ applies_when: Printed control surfaces with a horn, especially those with foamed
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [RULE-CTRL-001, RULE-CTRL-006, RULE-PRN-003, RULE-PRN-004]                # IDs only
 updated: 2026-12-27
+evidence: ["Established practice: used on RC aircraft for decades, per the PADRL maintainer"]
 strength: should
 ---
 ## Rule
