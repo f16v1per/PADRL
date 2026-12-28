@@ -4,7 +4,7 @@ title: Use a ball link when the linkage is not square to the hinge
 type: rule
 summary: Connect the pushrod with a ball link instead of a clevis at any end where the linkage is not perpendicular to the hinge axis or the servo shaft.
 tags: [ball-link, clevis, pushrod, control-horn, hinge, swept-hinge, linkage]
-status: draft
+status: print-tested
 applies_when: Control linkages where the horn or pushrod is not perpendicular to the hinge axis, such as a fore-and-aft pushrod on a swept hinge
 sources: ["experience: PADRL maintainer", "calculated: rotation of the horn and servo arm about their axes, inputs shown under Why", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [RULE-CTRL-001, RULE-CTRL-002, RULE-CTRL-003, RULE-CTRL-007]                # IDs only
