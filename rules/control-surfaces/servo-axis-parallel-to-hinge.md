@@ -4,7 +4,7 @@ title: Set the servo shaft parallel to the hinge axis
 type: rule
 summary: Turn the servo so its output shaft is parallel to the hinge axis and its arm swings in the same plane as the control horn.
 tags: [servo, pushrod, hinge, linkage, control-surface]
-status: draft
+status: flight-tested
 applies_when: Control surfaces driven by a servo arm, pushrod, and horn, including swept hinge lines
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "calculated: sideways arm movement, inputs shown under Why"]
 related: [RULE-CTRL-001, RULE-CTRL-003, RULE-CTRL-004, RULE-CTRL-007, RULE-CTRL-008, RULE-SRV-001]                # IDs only
