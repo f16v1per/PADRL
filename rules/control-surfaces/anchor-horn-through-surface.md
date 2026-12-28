@@ -4,7 +4,7 @@ title: Anchor the control horn through the surface
 type: rule
 summary: Attach a control horn through the full thickness of the control surface instead of to one skin.
 tags: [control-horn, control-surface, backing-plate, attachment, linkage]
-status: draft
+status: print-tested
 applies_when: Printed control surfaces with a horn, especially those with foamed or thin skins
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [RULE-CTRL-001, RULE-CTRL-006, RULE-PRN-003, RULE-PRN-004]                # IDs only
