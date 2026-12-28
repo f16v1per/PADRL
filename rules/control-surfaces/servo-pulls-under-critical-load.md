@@ -4,7 +4,7 @@ title: Place the servo so the critical load pulls the pushrod
 type: rule
 summary: When one direction of control matters most, place the servo so moving the surface that way pulls on the pushrod.
 tags: [servo, pushrod, tension, canard, control-surface]
-status: draft
+status: flight-tested
 applies_when: Surfaces driven by a single pushrod where one direction of travel is clearly more critical
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design", "calculated: buckling load of an example pushrod, inputs shown under Why"]
 related: [RULE-CTRL-001, RULE-CTRL-002, RULE-CTRL-003]                # IDs only
