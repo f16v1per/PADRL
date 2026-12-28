@@ -4,7 +4,7 @@ title: Keep pushrods clear through their full travel
 type: rule
 summary: Make sure a pushrod and its clevises cannot touch the airframe anywhere in their travel, by removing skin under them if needed.
 tags: [pushrod, clevis, servo, binding, clearance, skin, linkage]
-status: draft
+status: flight-tested
 applies_when: Control linkages with a pushrod that runs close to the skin, especially with a recessed servo or a short servo arm
 sources: ["experience: PADRL maintainer", "calculated: drop of the servo arm's end, inputs shown under Why"]
 related: [RULE-CTRL-002, RULE-CTRL-003, RULE-CTRL-008, RULE-SRV-001]                # IDs only
