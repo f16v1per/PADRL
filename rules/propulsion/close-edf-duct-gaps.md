@@ -4,7 +4,7 @@ title: Close the gaps between the duct and the fan
 type: rule
 summary: Make the intake duct, fan, and exhaust duct one continuous air passage with no open gaps.
 tags: [edf, duct, fan, intake, exhaust]
-status: draft
+status: reviewed
 applies_when: Aircraft with an electric ducted fan inside the fuselage
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [CONC-PROP-001, RULE-PROP-004, RULE-PROP-005]                # IDs only
