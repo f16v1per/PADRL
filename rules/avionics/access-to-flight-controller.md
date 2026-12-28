@@ -7,7 +7,7 @@ tags: [flight-controller, autopilot, hatch, tray, access]
 status: draft
 applies_when: Aircraft that carry a flight controller
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: [COMP-AVI-001, RULE-AVI-002]                # IDs only
+related: [COMP-AVI-001, INTF-FUS-001, RULE-AVI-002]                # IDs only
 updated: 2026-12-27
 strength: should
 ---

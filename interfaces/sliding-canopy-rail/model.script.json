@@ -1,0 +1,1134 @@
+{
+  "about": {
+    "design": "model",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Between the inner faces of the two rails, across both sides",
+        "expression": "66 mm",
+        "name": "rail_inner_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Across the outer faces of the two rail stems",
+        "expression": "71.4 mm",
+        "name": "rail_stem_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Across the outer edges of the two rail lips",
+        "expression": "76.8 mm",
+        "name": "rail_lip_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Seating plane up to the underside of the rail lip",
+        "expression": "2.7 mm",
+        "name": "rail_undercut",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Seating plane up to the top of the rail",
+        "expression": "5.4 mm",
+        "name": "rail_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Total clearance across the canopy, at the stems and at the lips",
+        "expression": "0.16 mm",
+        "name": "side_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Total clearance between the canopy hook and the rail lip above it, along Z",
+        "expression": "0.08 mm",
+        "name": "lift_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Gap above the rail when the canopy is seated",
+        "expression": "0.08 mm",
+        "name": "top_clearance",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Front end of the rail to the datum",
+        "expression": "122 mm",
+        "name": "rail_length",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Front end of the rail to the closed end of the slot",
+        "expression": "3 mm",
+        "name": "slot_end_gap",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Slope of the end stop to the seating plane",
+        "expression": "35 deg",
+        "name": "stop_angle",
+        "unit": "deg"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Datum forward to the magnet centers",
+        "expression": "175 mm",
+        "name": "magnet_position",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Between the left and right magnet centers",
+        "expression": "40 mm",
+        "name": "magnet_spacing",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Pocket for a 6 mm magnet",
+        "expression": "6.4 mm",
+        "name": "magnet_pocket_diameter",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Pocket for a 3 mm thick magnet",
+        "expression": "3.2 mm",
+        "name": "magnet_pocket_depth",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Width of the modeled sample",
+        "expression": "100 mm",
+        "name": "sample_width",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Modeled length ahead of the datum",
+        "expression": "190 mm",
+        "name": "sample_front",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Modeled fuselage behind the datum",
+        "expression": "30 mm",
+        "name": "sample_aft",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Modeled canopy height",
+        "expression": "14 mm",
+        "name": "sample_height",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "comment": "Modeled fuselage depth below the seating plane",
+        "expression": "12 mm",
+        "name": "sample_base",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Fuselage"
+          ],
+          "corner": [
+            "-sample_front",
+            "-sample_width/2",
+            "-sample_base"
+          ],
+          "height": "sample_base",
+          "id": 1,
+          "length": "sample_front + sample_aft",
+          "name": "Fuselage deck",
+          "operation": "new_body",
+          "param_names": [
+            "d1",
+            "d2",
+            "d3"
+          ],
+          "requested_body_names": [
+            "Fuselage"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "sample_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 2,
+          "name": "End stop profile",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "id": "k1",
+                "p": 0,
+                "q": 4,
+                "type": "coincident"
+              }
+            ],
+            "counters": {
+              "k": 1,
+              "l": 4,
+              "p": 3
+            },
+            "curves": [
+              {
+                "a": 4,
+                "b": 1,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "sample_height/tan(stop_angle)",
+                  "y": "-(sample_height)"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  19.994072094389605,
+                  -14.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "sample_aft",
+                  "y": "-(sample_height)"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  30.0,
+                  -14.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "sample_aft"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  30.0,
+                  0.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "l1.start",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "sample_width"
+          },
+          "id": 3,
+          "name": "End stop",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d4"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 2,
+          "suppressed": false,
+          "targets": [
+            "Fuselage"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-(magnet_position - 20 mm)",
+            "-rail_inner_width/2",
+            "-sample_base - 1 mm"
+          ],
+          "height": "sample_base + sample_height + 2 mm",
+          "id": 4,
+          "length": "magnet_position - 20 mm + sample_aft + 1 mm",
+          "name": "Fuselage opening",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "participants": [
+            "Fuselage"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "rail_inner_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-rail_length",
+            "rail_inner_width/2",
+            0.0
+          ],
+          "height": "rail_height",
+          "id": 5,
+          "length": "rail_length + rail_height/tan(stop_angle)",
+          "name": "Rail stem right",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d8",
+            "d9",
+            "d10"
+          ],
+          "participants": [
+            "Fuselage"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "(rail_stem_width - rail_inner_width)/2"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-rail_length",
+            "-rail_stem_width/2",
+            0.0
+          ],
+          "height": "rail_height",
+          "id": 6,
+          "length": "rail_length + rail_height/tan(stop_angle)",
+          "name": "Rail stem left",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d11",
+            "d12",
+            "d13"
+          ],
+          "participants": [
+            "Fuselage"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "(rail_stem_width - rail_inner_width)/2"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 7,
+          "name": "Rail lip outline",
+          "param_names": [
+            "d14"
+          ],
+          "plane": {
+            "base": {
+              "name": "XY",
+              "type": "origin"
+            },
+            "distance": "rail_undercut",
+            "type": "offset"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "c": 0,
+                "id": "k1",
+                "p": 3,
+                "type": "point_on_curve"
+              },
+              {
+                "c": 4,
+                "id": "k2",
+                "p": 11,
+                "type": "point_on_curve"
+              }
+            ],
+            "counters": {
+              "a": 2,
+              "k": 2,
+              "l": 6,
+              "p": 14
+            },
+            "curves": [
+              {
+                "a": 2,
+                "b": 1,
+                "c": 4,
+                "construction": false,
+                "id": "a1",
+                "reversed": true,
+                "type": "arc"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 6,
+                "b": 7,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 7,
+                "b": 8,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 9,
+                "b": 10,
+                "c": 12,
+                "construction": false,
+                "id": "a2",
+                "type": "arc"
+              },
+              {
+                "a": 13,
+                "b": 14,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              },
+              {
+                "a": 14,
+                "b": 15,
+                "construction": false,
+                "id": "l5",
+                "type": "line"
+              },
+              {
+                "a": 15,
+                "b": 16,
+                "construction": false,
+                "id": "l6",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length",
+                  "y": "rail_stem_width/2"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -122.0,
+                  35.7
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length + (rail_lip_width - rail_stem_width)/2",
+                  "y": "rail_lip_width/2"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  -119.30000000000001,
+                  38.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length + (rail_lip_width - rail_stem_width)/2*(1 - sqrt(0.5))",
+                  "y": "(rail_stem_width/2 + (rail_lip_width - rail_stem_width)/2*sqrt(0.5))"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -121.20918830920368,
+                  37.60918830920368
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a1.center",
+                "pos": [
+                  -119.30000000000001,
+                  35.7
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length + (rail_lip_width - rail_stem_width)/2",
+                  "y": "rail_lip_width/2"
+                },
+                "fixed": true,
+                "id": "p4",
+                "pos": [
+                  -119.30000000000001,
+                  38.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "rail_height/tan(stop_angle)",
+                  "y": "rail_lip_width/2"
+                },
+                "fixed": true,
+                "id": "p5",
+                "pos": [
+                  7.7119992364074195,
+                  38.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "rail_height/tan(stop_angle)",
+                  "y": "rail_stem_width/2"
+                },
+                "fixed": true,
+                "id": "p6",
+                "pos": [
+                  7.7119992364074195,
+                  35.7
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length",
+                  "y": "rail_stem_width/2"
+                },
+                "fixed": true,
+                "id": "p7",
+                "pos": [
+                  -122.0,
+                  35.7
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length",
+                  "y": "-rail_stem_width/2"
+                },
+                "fixed": true,
+                "id": "p8",
+                "pos": [
+                  -122.0,
+                  -35.7
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length + (rail_lip_width - rail_stem_width)/2",
+                  "y": "-rail_lip_width/2"
+                },
+                "fixed": true,
+                "id": "p9",
+                "pos": [
+                  -119.30000000000001,
+                  -38.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length + (rail_lip_width - rail_stem_width)/2*(1 - sqrt(0.5))",
+                  "y": "-(rail_stem_width/2 + (rail_lip_width - rail_stem_width)/2*sqrt(0.5))"
+                },
+                "fixed": true,
+                "id": "p10",
+                "pos": [
+                  -121.20918830920368,
+                  -37.60918830920368
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "a2.center",
+                "pos": [
+                  -119.30000000000001,
+                  -35.70000000000001
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length + (rail_lip_width - rail_stem_width)/2",
+                  "y": "-rail_lip_width/2"
+                },
+                "fixed": true,
+                "id": "p11",
+                "pos": [
+                  -119.30000000000001,
+                  -38.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "rail_height/tan(stop_angle)",
+                  "y": "-rail_lip_width/2"
+                },
+                "fixed": true,
+                "id": "p12",
+                "pos": [
+                  7.7119992364074195,
+                  -38.4
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "rail_height/tan(stop_angle)",
+                  "y": "-rail_stem_width/2"
+                },
+                "fixed": true,
+                "id": "p13",
+                "pos": [
+                  7.7119992364074195,
+                  -35.7
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-rail_length",
+                  "y": "-rail_stem_width/2"
+                },
+                "fixed": true,
+                "id": "p14",
+                "pos": [
+                  -122.0,
+                  -35.7
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "extent": {
+            "convention": "total_distance",
+            "direction": "positive",
+            "distance": "rail_height - rail_undercut"
+          },
+          "id": 8,
+          "name": "Rail lips",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d15"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "sketch": 7,
+          "suppressed": false,
+          "targets": [
+            "Fuselage"
+          ],
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "id": 9,
+          "name": "Canopy profile",
+          "plane": {
+            "name": "XZ",
+            "type": "origin"
+          },
+          "sketch": {
+            "constraints": [
+              {
+                "id": "k1",
+                "p": 0,
+                "q": 4,
+                "type": "coincident"
+              }
+            ],
+            "counters": {
+              "k": 1,
+              "l": 4,
+              "p": 3
+            },
+            "curves": [
+              {
+                "a": 1,
+                "b": 4,
+                "construction": false,
+                "id": "l1",
+                "type": "line"
+              },
+              {
+                "a": 4,
+                "b": 2,
+                "construction": false,
+                "id": "l2",
+                "type": "line"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "construction": false,
+                "id": "l3",
+                "type": "line"
+              },
+              {
+                "a": 3,
+                "b": 1,
+                "construction": false,
+                "id": "l4",
+                "type": "line"
+              }
+            ],
+            "points": [
+              {
+                "fixed": true,
+                "id": "origin",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-sample_front"
+                },
+                "fixed": true,
+                "id": "p1",
+                "pos": [
+                  -190.0,
+                  0.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "sample_height/tan(stop_angle)",
+                  "y": "-(sample_height)"
+                },
+                "fixed": true,
+                "id": "p2",
+                "pos": [
+                  19.994072094389605,
+                  -14.0
+                ]
+              },
+              {
+                "exprs": {
+                  "x": "-sample_front",
+                  "y": "-(sample_height)"
+                },
+                "fixed": true,
+                "id": "p3",
+                "pos": [
+                  -190.0,
+                  -14.0
+                ]
+              },
+              {
+                "fixed": false,
+                "id": "l1.end",
+                "pos": [
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "suppressed": false,
+          "type": "sketch"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Canopy"
+          ],
+          "extent": {
+            "convention": "total_distance",
+            "direction": "symmetric",
+            "distance": "sample_width"
+          },
+          "id": 10,
+          "name": "Canopy block",
+          "operation": "new_body",
+          "param_names": [
+            "d16"
+          ],
+          "profiles": {
+            "type": "all"
+          },
+          "requested_body_names": [
+            "Canopy"
+          ],
+          "sketch": 9,
+          "suppressed": false,
+          "type": "extrude"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-(magnet_position - 20 mm)",
+            "-rail_inner_width/2",
+            "-1 mm"
+          ],
+          "height": "sample_height + 2 mm",
+          "id": 11,
+          "length": "magnet_position - 20 mm + sample_height/tan(stop_angle) + 1 mm",
+          "name": "Canopy opening",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d17",
+            "d18",
+            "d19"
+          ],
+          "participants": [
+            "Canopy"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "rail_inner_width"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-(rail_length + slot_end_gap)",
+            "-(rail_stem_width + side_clearance)/2",
+            "-1 mm"
+          ],
+          "height": "rail_undercut - lift_clearance + 1 mm",
+          "id": 12,
+          "length": "rail_length + slot_end_gap + sample_height/tan(stop_angle) + 1 mm",
+          "name": "Slot mouth",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d20",
+            "d21",
+            "d22"
+          ],
+          "participants": [
+            "Canopy"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "rail_stem_width + side_clearance"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "corner": [
+            "-(rail_length + slot_end_gap)",
+            "-(rail_lip_width + side_clearance)/2",
+            "rail_undercut - lift_clearance"
+          ],
+          "height": "rail_height + top_clearance - rail_undercut + lift_clearance",
+          "id": 13,
+          "length": "rail_length + slot_end_gap + sample_height/tan(stop_angle) + 1 mm",
+          "name": "Slot undercut",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d23",
+            "d24",
+            "d25"
+          ],
+          "participants": [
+            "Canopy"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "rail_lip_width + side_clearance"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "-magnet_position",
+            "magnet_spacing/2",
+            "-magnet_pocket_depth"
+          ],
+          "height": "magnet_pocket_depth",
+          "id": 14,
+          "name": "Fuselage magnet pocket right",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d26",
+            "d27"
+          ],
+          "participants": [
+            "Fuselage"
+          ],
+          "radius": "(magnet_pocket_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "-magnet_position",
+            "-magnet_spacing/2",
+            "-magnet_pocket_depth"
+          ],
+          "height": "magnet_pocket_depth",
+          "id": 15,
+          "name": "Fuselage magnet pocket left",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d28",
+            "d29"
+          ],
+          "participants": [
+            "Fuselage"
+          ],
+          "radius": "(magnet_pocket_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "-magnet_position",
+            "magnet_spacing/2",
+            0.0
+          ],
+          "height": "magnet_pocket_depth",
+          "id": 16,
+          "name": "Canopy magnet pocket right",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d30",
+            "d31"
+          ],
+          "participants": [
+            "Canopy"
+          ],
+          "radius": "(magnet_pocket_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            "-magnet_position",
+            "-magnet_spacing/2",
+            0.0
+          ],
+          "height": "magnet_pocket_depth",
+          "id": 17,
+          "name": "Canopy magnet pocket left",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d32",
+            "d33"
+          ],
+          "participants": [
+            "Canopy"
+          ],
+          "radius": "(magnet_pocket_diameter) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    }
+  ]
+}
