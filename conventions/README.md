@@ -15,11 +15,21 @@
 
 ## Axes
 
-Right-handed, viewed as if sitting in the aircraft:
+This is a right-handed axis system, seen by a pilot sitting in the aircraft and facing forward:
 
 - **X** points aft
-- **Y** points to the right wing
+- **Y** points to the pilot's right, toward the right wing
 - **Z** points up
+
+### Left and right
+
+**Left and right always mean the pilot's left and right,** sitting in the aircraft and facing forward. They never mean the viewer's side or the side of the page. This applies to text, drawings, part names, file names, and CAD features. On an aircraft with no pilot on board, imagine one.
+
+- The right wing is on the pilot's right. It has positive Y, and the left wing has negative Y.
+- **Draw cross-sections looking forward,** from behind the aircraft, so the pilot's right is also on the right of the page. In a view from the front, the sides swap: the aircraft's right wing appears on the left of the page.
+- **In a view from below, the sides also swap** if forward is at the top of the page.
+- State the view direction on any drawing where the side matters.
+- For directions on the page, use a labeled arrow, such as "Forward" or "Aft", or name the part. Do not write "forward is left".
 
 ## Datums
 
@@ -40,7 +50,7 @@ Wings, fuselages, tails, and other large airframe parts do not have to be interc
 ### Aircraft origin
 
 - **X = 0:** the forward-most point of the fuselage, not counting the propeller, spinner, or pitot probe. On a flying wing with no fuselage, use the leading edge at the centerline.
-- **Y = 0:** the aircraft's left-right plane of symmetry.
+- **Y = 0:** the plane of symmetry between the aircraft's left and right sides.
 - **Z = 0:** the fuselage reference line, a straight line parallel to the X axis through the origin.
 - **The origin is fixed once a design starts.** If the nose is later lengthened or shortened, the origin stays where it was, and X positions ahead of it are negative.
 - **Record the firewall as a named station** on powered aircraft, for example `firewall_x_mm`. Measure motor and cowl parts from it where that is clearer.
@@ -60,7 +70,7 @@ Wings, fuselages, tails, and other large airframe parts do not have to be interc
 - **Origin:** on the hinge axis, at the inboard end of the surface. For a vertical surface such as a rudder, use the lower end.
 - **Measure from the hinge axis:** deflection angles, horn positions, and clearances.
 - **Model the surface at neutral.** Record trim or reflex as an angle from neutral.
-- **Deflection sign:** trailing edge down is positive. For a rudder, trailing edge left is positive.
+- **Deflection sign:** trailing edge down is positive. For a rudder, trailing edge to the pilot's left is positive.
 - **Control horn position** is measured from the hinge axis, perpendicular to the local chord line at the horn. Do not use the skin as the reference, because it slopes toward the trailing edge.
 
 ## Reference lines

@@ -16,7 +16,7 @@ Run one unbroken main spar through the fuselage, from one side of the center sec
 
 Put any wing break outboard of the fuselage, where outer panels can connect with their own spars.
 
-![Front view of a spar interrupted at a center block and a spar that runs through](continuous-center-spar-front-view.png)
+![Spars that end at a center block and a spar that runs through, looking forward](continuous-center-spar-looking-forward.png)
 
 *Illustration only. The sketch shows relative position, and its shapes and sizes are not design recommendations.*
 
@@ -29,7 +29,7 @@ Example: the maintainer's twin-pusher canard first had two tubes ending at a pri
 **No room for a through spar.** Something else may occupy the space, such as a duct. Document how the bending load crosses the fuselage instead.
 
 ## How to check
-1. View the center section from the front.
+1. View the center section from behind, looking forward.
 2. Follow the main spar from the left side of the fuselage to the right.
 3. **Pass:** the spar is one piece across the full fuselage width, or the design documents the alternative load path.
 
