@@ -4,7 +4,7 @@ title: Align the control horn hole with the hinge axis
 type: rule
 summary: Place the pushrod hole directly above or below the hinge axis, perpendicular to the local chord line.
 tags: [control-horn, pushrod, hinge, linkage, control-surface]
-status: draft
+status: print-tested
 applies_when: Hinged control surfaces driven by a horn and pushrod
 sources: ["experience: PADRL maintainer", "calculated: horn geometry, inputs shown under Why and Exceptions"]
 related: [RULE-CTRL-002, RULE-CTRL-004, RULE-CTRL-005, RULE-CTRL-006, RULE-CTRL-008]                # IDs only
