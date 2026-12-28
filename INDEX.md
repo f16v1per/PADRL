@@ -8,6 +8,7 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 |---|---|---|---|---|
 | RULE-AVI-001 | [Provide access to the flight controller](rules/avionics/access-to-flight-controller.md) | Design a way to install, reach, and remove the flight controller without taking the airframe apart. | flight-controller, autopilot, hatch, tray, access | draft |
 | RULE-AVI-002 | [Provide a blank for optional equipment](rules/avionics/blank-for-optional-equipment.md) | Give every opening for optional equipment a flush blank, so the aircraft can fly without the equipment. | gps, pocket, plug, blank, modular, optional-equipment | draft |
+| RULE-AVI-003 | [Keep motor wires walled off from carbon](rules/avionics/wall-off-motor-wires-from-carbon.md) | Run motor and battery wires in their own duct, with a printed wall between them and any carbon tube, rod, or sheet, because carbon conducts and can wear through the insulation. | wiring, motor-wires, phase-wires, carbon-tube, spar, short-circuit, fire, chafing, duct | draft |
 | RULE-CTRL-001 | [Align the control horn hole with the hinge axis](rules/control-surfaces/control-horn-hole-position.md) | Place the pushrod hole directly above or below the hinge axis, perpendicular to the local chord line. | control-horn, pushrod, hinge, linkage, control-surface | print-tested |
 | RULE-CTRL-002 | [Set the servo shaft parallel to the hinge axis](rules/control-surfaces/servo-axis-parallel-to-hinge.md) | Turn the servo so its output shaft is parallel to the hinge axis and its arm swings in the same plane as the control horn. | servo, pushrod, hinge, linkage, control-surface | flight-tested |
 | RULE-CTRL-003 | [Leave room for an adjustable pushrod](rules/control-surfaces/pushrod-length-for-adjustment.md) | Place the servo so the arm and horn holes are at least 50 mm apart when the pushrod is a threaded rod with a clevis at each end. | servo, pushrod, clevis, linkage, control-surface | flight-tested |
@@ -29,8 +30,9 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 | RULE-PRN-002 | [Chamfer the edges of sliding fits](rules/printing/chamfer-sliding-fits.md) | Chamfer the corners of keys, tongues, and sockets by 0.5 mm so they slide together without catching. | chamfer, fit, key, socket, tolerance | reviewed |
 | RULE-PRN-003 | [Use fine bores to add walls inside clamped areas](rules/printing/bores-to-add-walls.md) | Cut a grid of fine bores through a lightly filled part where it is clamped or loaded, so the slicer prints extra walls there. | slicer, walls, infill, reinforcement, compression, control-horn, control-surface | reviewed |
 | RULE-PRN-004 | [Slope the corner where a wide layer steps to a narrow one](rules/printing/slope-layer-steps.md) | Add a chamfer or fillet where the printed shape jumps from a wide layer to a narrow one, to strengthen the bond between layers. | layer-adhesion, z-strength, chamfer, fillet, print-orientation, control-horn, wing-box | print-tested |
+| RULE-PRN-005 | [Skeletonize lightly loaded walls with a diamond lattice](rules/printing/diamond-lattice-in-light-walls.md) | Save weight in lightly loaded walls by cutting rounded diamond openings between the loaded areas, so the bars that remain brace the wall and print without supports. | skeletonize, lightening-holes, lattice, weight, supports, overhang | draft |
 | RULE-PROP-001 | [Close the gaps between the duct and the fan](rules/propulsion/close-edf-duct-gaps.md) | Make the intake duct, fan, and exhaust duct one continuous air passage with no open gaps. | edf, duct, fan, intake, exhaust | reviewed |
-| RULE-PROP-002 | [Mount the ESC near the motor when its phase wires are short](rules/propulsion/esc-near-motor-short-phase-wires.md) | Put the speed controller next to the motor when the motor and ESC have short phase wires and the battery wires are long. | esc, motor, wiring, phase-wires, cooling, pod | reviewed |
+| RULE-PROP-002 | [Mount the ESC near the motor when its phase wires are short](rules/propulsion/esc-near-motor-short-phase-wires.md) | Put the speed controller next to the motor when the motor and ESC have short phase wires and the battery wires are long. | esc, 4-in-1-esc, motor, wiring, phase-wires, cooling, pod | reviewed |
 | RULE-PROP-003 | [Give cooling air an exit larger than its inlet](rules/propulsion/cooling-air-exit.md) | Cool the ESC with its own air inlet, and give that air an exit larger than the inlet so pressure cannot build up inside the aircraft. | esc, cooling, naca-duct, inlet, exit, pressure, hatch | flight-tested |
 | RULE-PROP-004 | [Stiffen thin duct walls with stringers](rules/propulsion/duct-stringers.md) | Add stringers along the outside of a thin air duct, some tied to the fuselage skin, so suction does not deform the duct. | edf, duct, intake, stringer, stiffener, suction | reviewed |
 | RULE-PROP-005 | [Keep the EDF tail pipe short](rules/propulsion/short-exhaust-duct.md) | Keep the exhaust duct behind an electric ducted fan as short as the design allows, because air rubbing on its walls costs thrust. | edf, exhaust, tail-pipe, thrust-tube, friction, thrust | draft |
@@ -53,8 +55,10 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 |---|---|---|---|---|
 | COMP-AIR-001 | [Parametric pitot mount](components/pitot-mount/pitot-mount.md) | Two-piece mast that holds a 3DR pitot tube, with adjustable height, sweep, tilt, and skin curvature around a fixed barb pocket. | pitot, airspeed, air-data, 3dr, mast, standoff, parametric | draft |
 | COMP-AVI-001 | [Recessed GPS pocket with a flush blank](components/recessed-gps-pocket/recessed-gps-pocket.md) | Round pocket that sets a puck-shaped GPS into the top skin, with a matching blank that fills the pocket when no GPS is fitted. | gps, avionics, pocket, blank, fuselage, optional-equipment | draft |
+| COMP-BAT-001 | [Sliding battery tray with numbered stops](components/sliding-battery-tray/sliding-battery-tray.md) | Battery sled that slides in a railed tray and locks at numbered, evenly spaced stops, so the battery can be moved to adjust the balance and put back in the same place. | battery, tray, sled, rail, balance, center-of-gravity, adjustable, access | draft |
 | COMP-CTRL-001 | [TPU sheet hinge](components/tpu-hinge/tpu-hinge.md) | Flat eight-sided TPU hinge that is glued into matching pockets in a wing and its control surface. | hinge, tpu, control-surface, aileron, ca-glue | flight-tested |
 | COMP-SPAR-001 | [Multimaterial I-beam](components/multimaterial-i-beam/multimaterial-i-beam.md) | Adjustable I-beam in one material with a skin strip in a second material on each flange, for use as example spar geometry. | i-beam, spar, fillet, multimaterial, parametric | draft |
+| COMP-SRV-001 | [Servo tube across the fuselage](components/cross-body-servo-tube/cross-body-servo-tube.md) | Rectangular tube that runs across a thin-skinned fuselage and holds two servos back to back, so their loads go into a stiff part instead of the skin. | servo, tail, elevator, rudder, fuselage, mounting, thin-skin, load-path | draft |
 | COMP-WING-001 | [Spar clamp wing lock](components/spar-clamp-wing-lock/spar-clamp-wing-lock.md) | Split clamp in the wing root that grips the spar with one M3 screw, so the wing stays on and can still be removed. | wing, wing-joint, spar, clamp, removable, split-clamp | flight-tested |
 
 ## Interfaces
@@ -78,9 +82,11 @@ Rebuilt automatically after every merge to `main`. Do not edit by hand.
 | ID | Title | Summary | Tags | Status |
 |---|---|---|---|---|
 | EXMP-AIR-001 | [3DR pitot tube and example standoff](examples/3dr-pitot-standoff/3dr-pitot-standoff.md) | Reference geometry of the 3DR pitot tube and a two-piece standoff that holds it, for designing or checking a pitot mount. | pitot, airspeed, air-data, 3dr, standoff, reference-geometry | draft |
+| EXMP-SRV-001 | [EMAX ES08MA II servo](examples/emax-es08ma-ii-servo/emax-es08ma-ii-servo.md) | Reference geometry of the EMAX ES08MA II servo, for designing or checking a servo bay, mount, or linkage. | servo, emax, es08ma-ii, reference-geometry, mounting | draft |
 
 ## Data
 
 | ID | Name | Table | Verified |
 |---|---|---|---|
 | DATA-AIR-001 | 3DR pitot tube | [air-data.csv](data/air-data.csv) | unverified |
+| DATA-SRV-001 | ES08MA II servo | [servos.csv](data/servos.csv) | datasheet |
