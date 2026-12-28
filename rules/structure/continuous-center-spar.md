@@ -7,7 +7,7 @@ tags: [spar, wing-box, center-section, carbon-tube]
 status: reviewed
 applies_when: Aircraft whose wing bending is carried by a tube or rod spar
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
-related: [COMP-WING-001, INTF-WING-002, RULE-GEAR-003, RULE-SPAR-002]
+related: [COMP-WING-001, CONC-WING-001, INTF-WING-002, PROC-WING-001, RULE-GEAR-003, RULE-SPAR-002]
 updated: 2026-12-27
 strength: should
 ---

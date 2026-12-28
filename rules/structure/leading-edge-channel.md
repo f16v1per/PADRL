@@ -7,7 +7,7 @@ tags: [wing, leading-edge, slicer, walls, stiffness, layer-adhesion, led, lighti
 status: flight-tested
 applies_when: FDM printed wings with thin skins and low infill, printed standing on end so the channel runs along the print direction
 sources: ["reference: Oliver C, Rifter, Sabre, Scimitar mini-sized FPV cruisers, RC Groups thread 4223695, https://www.rcgroups.com/forums/showthread.php?4223695-Rifter-Sabre-Scimitar-mini-sized-FPV-cruisers", "experience: PADRL maintainer, who built the aircraft, for the wing panels standing on end in their slicer project, the reinforcement, resistance to layer splitting, added twist stiffness, and LED use", "measured: Claude (AI model), 2026-12-27, from the 3MF files of Oliver C's Scimitar v3 flying wing: Wing L 2", "reference: Oliver C, Scimitar 3 parts sheet, supplied with the design files, for print settings", "calculated: added plastic and share of twist stiffness, inputs shown under Why"]
-related: [RULE-PRN-003]                # IDs only
+related: [CONC-WING-001, RULE-PRN-003]                # IDs only
 updated: 2026-12-27
 evidence: ["Scimitar v3: printed and built by the PADRL maintainer, and flown by other builders, as the maintainer reports"]
 strength: consider
