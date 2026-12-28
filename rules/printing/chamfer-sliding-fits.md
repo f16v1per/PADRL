@@ -4,7 +4,7 @@ title: Chamfer the edges of sliding fits
 type: rule
 summary: Chamfer the corners of keys, tongues, and sockets by 0.5 mm so they slide together without catching.
 tags: [chamfer, fit, key, socket, tolerance]
-status: draft
+status: reviewed
 applies_when: Printed parts that slide into one another, such as wing keys, tongues, and sockets
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's 80 mm EDF jet design"]
 related: [INTF-CTRL-001, INTF-FUS-001, INTF-WING-001, RULE-WING-001]
