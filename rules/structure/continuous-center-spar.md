@@ -4,7 +4,7 @@ title: Run the center spar through the fuselage
 type: rule
 summary: Use one unbroken spar across the fuselage instead of two spars that stop at a center block.
 tags: [spar, wing-box, center-section, carbon-tube]
-status: draft
+status: reviewed
 applies_when: Aircraft whose wing bending is carried by a tube or rod spar
 sources: ["experience: PADRL maintainer", "measured: Claude (AI model), 2026-12-27, from the CAD model of the maintainer's twin-pusher canard design"]
 related: [COMP-WING-001, INTF-WING-002, RULE-GEAR-003, RULE-SPAR-002]
