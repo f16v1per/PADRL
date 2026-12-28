@@ -7,8 +7,8 @@ tags: [servo, servo-bay, mounting, wiring, glue, compatibility]
 status: print-tested
 applies_when: Printed servo bays in designs that other people will build, or where the exact servo may change
 sources: ["experience: PADRL maintainer"]
-related: [RULE-AVI-002, RULE-CTRL-002, RULE-CTRL-007, RULE-GEAR-002]                # IDs only
-updated: 2026-12-27
+related: [COMP-SRV-001, DATA-SRV-001, EXMP-SRV-001, RULE-AVI-002, RULE-CTRL-002, RULE-CTRL-007, RULE-GEAR-002]                # IDs only
+updated: 2026-12-28
 evidence: ["Established practice: general practice on RC aircraft, per the PADRL maintainer"]
 strength: should
 ---
